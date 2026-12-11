@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">AL RED LINE</string>
+    <string name="brand_sublabel">from SD GENESIS</string>
+    <string name="hero_statement_en">EVERYTHING HAS A PLACE IN HISTORY.</string>
+    <string name="hero_statement_ar">كل شيء له مكان في التاريخ.</string>
+    <string name="demo_mode_banner_ar">نموذج تصميم تفاعلي (المرحلة الأولى) · بيانات تجريبية للعرض</string>
+    <string name="demo_mode_banner_en">Interactive UI Prototype (Phase 1) · Sample Preview Data</string>
+    <string name="cd_open_menu">Open navigation menu</string>
+    <string name="cd_toggle_language">Switch between Arabic and English</string>
+    <string name="cd_spatial_shortcut">Open spatial ranking map</string>
+    <string name="cd_notifications">Open notifications</string>
+    <string name="cd_profile">Open personal account</string>
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_global_search">Global search</string>
+    <string name="cd_video_play_pause">Play or pause video</string>
+    <string name="cd_video_rewind_10">Rewind 10 seconds</string>
+    <string name="cd_video_forward_10">Forward 10 seconds</string>
+    <string name="cd_video_mute_toggle">Mute or unmute audio</string>
+    <string name="cd_video_fullscreen_toggle">Toggle fullscreen theater mode</string>
+    <string name="cd_video_resize_mode">Switch video aspect ratio fit mode</string>
+    <string name="cd_video_previous">Previous video in queue</string>
+    <string name="cd_video_next">Next video in queue</string>
+    <string name="cd_video_stream_url">Load custom stream URL</string>
+</resources>

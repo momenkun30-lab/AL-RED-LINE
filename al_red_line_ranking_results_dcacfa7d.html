@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL RED LINE — نتائج التصنيف</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#1A1400',
+        'primary-container': '#4A3A00',
+        'on-primary-container': '#FFE89E',
+        'red-line': '#F5D061',
+        'secondary': '#8D919A',
+        'on-secondary': '#0B0B0E',
+        'secondary-container': '#2C3138',
+        'on-secondary-container': '#DFE2EC',
+        'tertiary': '#FFE082',
+        'on-tertiary': '#241A00',
+        'tertiary-container': '#574500',
+        'on-tertiary-container': '#FFF0B8',
+        'background': '#111114',
+        'on-background': '#F2EFE9',
+        'surface': '#111114',
+        'surface-container-lowest': '#0A0A0D',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1C1C21',
+        'surface-container-high': '#25252B',
+        'surface-container-highest': '#303038',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#C8C5CA',
+        'outline': '#6E6550',
+        'outline-variant': '#332E22',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Cairo', 'PT Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-surface-container-lowest text-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top Persistent Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-primary px-page-margin py-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../temporal-ranking/TemporalRanking.html" aria-label="رجوع" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-on-surface tracking-wide" dir="ltr" data-design-text-token="title-lg">AL RED LINE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" dir="ltr" data-design-text-token="mono-sm">TOP 100</span>
+        <a href="#profile" aria-label="الحساب الشخصي" class="w-9 h-9 rounded-full overflow-hidden border border-tertiary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmaJPgmhuc6269yom_m-O2yuZK7c6SqqbJbzkqI12krBW1nCsKlyuRHTlGcTIuVg7rJYUEp0F4MwfA-Axcfmv0BJpRglFS2wI0YeoU7b9urThs_14L-6XmG5eX_zkQzEBUnoPSBcmEMgteTSV9yPxr-5A5l9dPDHNSd79uXueMfzcqUkOWskt0aCXtZkjb3LzEy-sQ0Z9Ejg5k1_pdwj0mVNsZHHCgXJvnW2xn0U2TnUn3OC4" alt="صورة الحساب الشخصي" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-section px-page-margin py-gutter-md pb-gutter-xl">
+
+    <!-- Ranking Ledger Header -->
+    <section class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant border-s-2 border-s-primary flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-mono-sm text-red-line" dir="ltr" data-design-text-token="mono-sm">VERIFIED LEDGER</span>
+        <span class="font-mono text-mono-sm text-secondary tabular-nums" dir="ltr" data-design-text-token="mono-sm">UPDATED 2026-11-24</span>
+      </div>
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+        أفضل 100 لاعب Free Fire في أوروبا خلال عام 2026
+      </h1>
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <a href="../spatial-ranking/SpatialRanking.html" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">
+          <span class="material-symbols-outlined text-red-line text-label-lg" aria-hidden="true">public</span>
+          <span data-design-text-token="label-md">أوروبا</span>
+        </a>
+        <a href="../temporal-ranking/TemporalRanking.html" class="inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant font-label text-label-md text-on-surface">
+          <span class="material-symbols-outlined text-red-line text-label-lg" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md">عام 2026</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Rank #1 Imperial Gold Crown Spotlight -->
+    <section class="flex flex-col gap-gutter-sm">
+      <article class="p-gutter-md rounded-lg bg-surface-container border-2 border-tertiary flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-tertiary text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">workspace_premium</span>
+            <span class="font-mono text-mono-md text-tertiary tabular-nums" data-design-text-token="mono-md">المركز #01</span>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-tertiary-container text-on-tertiary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">99.4 PTS</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS8GbSgZ9x-6N5m0tOe-E_-46uH0xJVXGPJO4XTHNt-cNmEHQhTijlFMQoj0QUV2Of-DUAeXkSisZlwX_CRfwbvQxlPsUbhwdPv-bxkXFqKvEsgIWz51Lx_ASV6zjBr2ihtZzfvg5lZWC-ZIPaeYgXcU8JFw2RKLprnziDsfjWeYOgNxxeMfjcGR3-6_Ycy8wOflAT3GyNFW3j-se3I5JG48_2W5R1t9pGTzUIgRLZvM4WU3x6j4r1" alt="أليكس فالكو" class="w-16 h-16 rounded-full object-cover border-2 border-tertiary">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">أليكس فالكو (Alex Falco)</h2>
+            <p class="font-body text-body-md text-on-surface-variant text-balance" data-design-text-token="body-md">بطل السلسلة الأوروبية · 4 بطولات كبرى موثقة</p>
+            <div class="flex items-center gap-1 text-success">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">إثبات موثق: سجل البطولة الرسمي #EU-2026-01</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Rank #2 and #3 Podium Cards -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <article class="p-gutter-sm rounded-lg bg-surface-container-low border border-primary flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-red-line tabular-nums" data-design-text-token="mono-md">#02</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">96.8 PTS</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmaJPgmhuc6269yom_m-O2yuZK7c6SqqbJbzkqI12krBW1nCsKlyuRHTlGcTIuVg7rJYUEp0F4MwfA-Axcfmv0BJpRglFS2wI0YeoU7b9urThs_14L-6XmG5eX_zkQzEBUnoPSBcmEMgteTSV9yPxr-5A5l9dPDHNSd79uXueMfzcqUkOWskt0aCXtZkjb3LzEy-sQ0Z9Ejg5k1_pdwj0mVNsZHHCgXJvnW2xn0U2TnUn3OC4" alt="ماركوس ريد" class="w-10 h-10 rounded-full object-cover border border-primary">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">ماركوس ريد</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">ألمانيا</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-red-line" data-design-text-token="label-md">324 إقصاء موثق</span>
+        </article>
+
+        <article class="p-gutter-sm rounded-lg bg-surface-container-low border border-secondary flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">#03</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">94.2 PTS</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHNd2JVwGzaZW1BwJUAAja18gkw-SXKzqOzHqNAYstSJlZRqtipIULkcMX8srQNc3Llre2yNUL59SkV39Z0dhVtdIOwPl-hmY-0xzLExUHV3zDZG1eL2reeQT0V8zZYtXSyMV5m_jDw7p7kULr1igq4rXHfWEMIdQNWJYHP_VSMOQlUX-Jz707ocj4xvUPsUAVuUX_HV177TRbsNSILlp4OyEksP7h1YyW88hmL_O96rY8Thg" alt="إيلينا نوفا" class="w-10 h-10 rounded-full object-cover border border-secondary">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">إيلينا نوفا</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">فرنسا</p>
+            </div>
+          </div>
+          <span class="font-label text-label-md text-secondary" data-design-text-token="label-md">أعلى نسبة فوز</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ranks #4–#6 Structured Ledger -->
+    <section class="flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-title-lg text-on-surface border-s-2 border-s-primary ps-gutter-sm" data-design-text-token="title-lg">ترتيب الكيانات (#04 – #100)</h2>
+
+      <div class="flex flex-col divide-y divide-outline-variant rounded-lg bg-surface-container border border-outline-variant overflow-hidden">
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary tabular-nums w-8" data-design-text-token="mono-md">#04</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA15jxDKLi5luGISJBLfb-180UqdKo3O3mbaD2tYXkhmDxNvK9NkkWlsAIR4KLheJtU8AhC_tTZrC6So4X-embTTtNO1s0wjYVXwiKnEN4nxGJLnfC4xssYoup_QNdAHk0u3T1-M937m6iWRtt6xF9pFnX69wHzQoF23ReFnTbITnuNdEjkDp_ZdvPP9wROy7xa9D39IuxJF8jsthEeLuR5rJZD1sEIraEG_quh-cuOtaUehtc" alt="طارق زين" class="w-10 h-10 rounded-full object-cover border border-outline">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">طارق زين</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">إسبانيا · إثبات موثق</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-red-line tabular-nums" data-design-text-token="mono-sm">91.7</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary tabular-nums w-8" data-design-text-token="mono-md">#05</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS8GbSgZ9x-6N5m0tOe-E_-46uH0xJVXGPJO4XTHNt-cNmEHQhTijlFMQoj0QUV2Of-DUAeXkSisZlwX_CRfwbvQxlPsUbhwdPv-bxkXFqKvEsgIWz51Lx_ASV6zjBr2ihtZzfvg5lZWC-ZIPaeYgXcU8JFw2RKLprnziDsfjWeYOgNxxeMfjcGR3-6_Ycy8wOflAT3GyNFW3j-se3I5JG48_2W5R1t9pGTzUIgRLZvM4WU3x6j4r1" alt="لوكاس كين" class="w-10 h-10 rounded-full object-cover border border-outline">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">لوكاس كين</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">إيطاليا · إثبات موثق</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-red-line tabular-nums" data-design-text-token="mono-sm">89.5</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-mono-md text-secondary tabular-nums w-8" data-design-text-token="mono-md">#06</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHNd2JVwGzaZW1BwJUAAja18gkw-SXKzqOzHqNAYstSJlZRqtipIULkcMX8srQNc3Llre2yNUL59SkV39Z0dhVtdIOwPl-hmY-0xzLExUHV3zDZG1eL2reeQT0V8zZYtXSyMV5m_jDw7p7kULr1igq4rXHfWEMIdQNWJYHP_VSMOQlUX-Jz707ocj4xvUPsUAVuUX_HV177TRbsNSILlp4OyEksP7h1YyW88hmL_O96rY8Thg" alt="صوفيا أرت" class="w-10 h-10 rounded-full object-cover border border-outline">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">صوفيا أرت</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">السويد · إثبات موثق</p>
+            </div>
+          </div>
+          <span class="font-mono text-mono-sm text-red-line tabular-nums" data-design-text-token="mono-sm">88.1</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Persistent Navigation Bar -->
+  <nav aria-label="التنقل الرئيسي" class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-5 items-center text-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الرئيسية</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">استكشاف</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" aria-label="تصنيف مكاني وزماني" class="flex items-center justify-center mx-auto w-11 h-11 rounded-full bg-primary text-on-primary border border-red-line">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../temporal-ranking/TemporalRanking.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الزمان</span>
+      </a>
+      <a href="../ranking-results/RankingResults.html" class="flex flex-col items-center gap-1 py-1 text-red-line">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">النتائج</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>

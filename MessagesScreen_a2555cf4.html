@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — الرسائل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — Messages screen (same identity as Home)
+   Black · Gold · Silver · Green
+   ========================================================== */
+:root{
+  --k0:#000;--k1:#050506;--k2:#0a0b0d;--k3:#111216;--k4:#181a1f;
+  --g:#d4af37;--g-hi:#f3d67c;--g-lo:#8c6a16;
+  --s:#c4c8ce;--s-hi:#eceef1;--s-lo:#878d96;--s-dim:#4a4f57;
+  --n:#1fe07a;--n-hi:#8dffbf;--n-lo:#0b6e3c;
+  --line:rgba(196,200,206,.12);--line-2:rgba(196,200,206,.2);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,serif;
+  --bar-h:58px;--tab-h:64px;--nav-h:76px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{min-height:100dvh;font-family:var(--font-ar);color:var(--s-hi);overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 40% at 50% -6%,rgba(212,175,55,.10),transparent 62%),radial-gradient(90% 40% at 50% 108%,rgba(31,224,122,.05),transparent 70%),var(--k1)}
+html[lang="en"] body{font-family:var(--font-en)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.app{max-width:520px;margin-inline:auto;min-height:100dvh;position:relative}
+
+/* ---------- App bar (identical to Home) ---------- */
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;
+  background:linear-gradient(180deg,rgba(5,5,6,.92),rgba(5,5,6,.78));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.appbar::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),rgba(196,200,206,.35),rgba(212,175,55,.55),transparent)}
+.ab-start,.ab-end{display:flex;align-items:center;gap:6px}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:6px 4px;direction:ltr;font:700 16.5px/1 var(--font-brand);letter-spacing:.12em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 30%,var(--s-hi) 45%,var(--g) 60%,var(--g-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{width:7px;height:7px;border-radius:50%;background:var(--n);animation:ping 2.4s ease-out infinite;flex:none}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s,transform .15s}
+.icon-btn .i{width:20px;height:20px}
+.icon-btn:hover{border-color:rgba(212,175,55,.55);box-shadow:0 0 16px -6px rgba(212,175,55,.6)}
+.icon-btn:active,.pill-btn:active,.avatar-btn:active{transform:scale(.94)}
+.pill-btn{height:38px;min-width:42px;padding-inline:10px;border-radius:999px;font:700 12.5px/1 var(--font-en);color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2)}
+.badge{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding-inline:5px;border-radius:999px;display:grid;place-items:center;
+  font:800 10.5px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 2px var(--k1),0 0 10px rgba(212,175,55,.6)}
+.avatar-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(var(--g),var(--n),var(--g-hi),var(--g))}
+.avatar-btn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24262b,#0b0c0e);font:700 12.5px/1 var(--font-en);color:var(--g-hi)}
+
+/* ---------- Page ---------- */
+.page{padding:calc(18px + env(safe-area-inset-top)) 14px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column}
+.reveal{animation:rise .6s var(--ease) both;animation-delay:var(--d,0s)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.head h1{font-size:clamp(19px,5.6vw,23px);font-weight:800;line-height:1.35;color:var(--s-hi)}
+.head h1 bdi{font:700 .9em/1.2 var(--font-brand);letter-spacing:.06em;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 35%,var(--s-hi) 50%,var(--g) 65%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.head p{margin-top:6px;font-size:12.5px;line-height:1.7;color:var(--s-lo)}
+.head p bdi{font-family:var(--font-en);font-weight:600;color:var(--n)}
+.head-tools{display:flex;gap:8px;flex:none}
+.round{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:var(--g-hi);
+  background:radial-gradient(circle at 34% 26%,#2a2c31,#0d0e10 72%);
+  box-shadow:inset 0 1px 0 rgba(236,238,241,.25),inset 0 -6px 10px rgba(0,0,0,.6),0 0 0 1.5px rgba(212,175,55,.5),0 8px 16px -8px rgba(0,0,0,.9);transition:transform .18s var(--ease),box-shadow .25s}
+.round .i{width:21px;height:21px}
+.round:hover{box-shadow:inset 0 1px 0 rgba(236,238,241,.3),inset 0 -6px 10px rgba(0,0,0,.6),0 0 0 1.5px var(--g-hi),0 0 20px -2px rgba(212,175,55,.6)}
+.round:active{transform:scale(.92)}
+.round.green{color:var(--n);box-shadow:inset 0 1px 0 rgba(236,238,241,.25),inset 0 -6px 10px rgba(0,0,0,.6),0 0 0 1.5px rgba(31,224,122,.55),0 8px 16px -8px rgba(0,0,0,.9)}
+
+/* search — same as Home */
+.search{margin-top:16px}
+.search-ctl{position:relative;display:flex;align-items:center;height:52px;border-radius:999px;background:rgba(12,13,15,.9);border:1px solid var(--line-2);transition:border-color .3s,box-shadow .3s}
+.search-ctl .i{margin-inline:16px 10px;width:20px;height:20px;color:var(--g)}
+.search-ctl input{flex:1;height:100%;border:0;outline:0;background:transparent;font-size:15px;color:var(--s-hi);caret-color:var(--g-hi);padding-inline-end:18px}
+.search-ctl input::placeholder{color:var(--s-dim)}
+.search-ctl input::-webkit-search-cancel-button{display:none}
+.search-ctl:focus-within{border-color:rgba(212,175,55,.4);box-shadow:0 0 0 4px rgba(212,175,55,.06),0 0 26px -10px rgba(31,224,122,.5)}
+.trace{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none;opacity:0;transition:opacity .4s}
+.search-ctl:focus-within .trace{opacity:1}
+.trace rect{fill:none;stroke-linecap:round;animation:trace 3.6s linear infinite;animation-play-state:paused}
+.search-ctl:focus-within .trace rect{animation-play-state:running}
+.trace .t1{stroke:var(--g-hi);stroke-width:1.8;stroke-dasharray:12 88;animation-delay:-.45s}
+.trace .t2{stroke:var(--n);stroke-width:1.8;stroke-dasharray:9 91}
+.trace .w1{stroke:var(--g);stroke-width:5;opacity:.2;stroke-dasharray:12 88;animation-delay:-.45s}
+
+/* filter chips — same style as the Reels feed tabs */
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding:2px 2px 14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding-inline:18px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--s);white-space:nowrap;background:rgba(17,18,22,.85);border:1px solid var(--line-2);transition:all .2s}
+.chip:hover{color:var(--s-hi);border-color:rgba(212,175,55,.45)}
+.chip[aria-selected="true"]{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi);box-shadow:0 0 16px -4px rgba(212,175,55,.65)}
+.chip .cnt{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-inline-start:6px;padding-inline:5px;border-radius:999px;font:800 10.5px/1 var(--font-en);color:#06140c;background:var(--n)}
+
+/* conversations */
+.list{display:flex;flex-direction:column;margin-top:6px}
+.conv{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);text-align:start;border-radius:14px;transition:background .2s}
+.conv:hover{background:rgba(196,200,206,.04)}
+.conv-av{position:relative;flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--g-lo))}
+.conv-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid var(--k1);background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:700 15px/1 var(--font-en);color:var(--g-hi)}
+.conv-av.group{background:conic-gradient(from 200deg,var(--n-lo),var(--n),var(--s-hi),var(--n-lo))}
+.conv-av .on{position:absolute;bottom:2px;inset-inline-end:2px;width:12px;height:12px;border-radius:50%;background:var(--n);box-shadow:0 0 0 2.5px var(--k1)}
+.conv-main{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.conv-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.conv-name{font-size:15px;font-weight:800;color:var(--s-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-time{flex:none;font:500 11.5px/1 var(--font-en);color:var(--s-lo)}
+.conv-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.conv-last{font-size:13px;color:var(--s-lo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.unread .conv-last{color:var(--s-hi);font-weight:600}
+.conv.unread .conv-time{color:var(--n)}
+.conv-unread{flex:none;min-width:20px;height:20px;padding-inline:6px;border-radius:999px;display:grid;place-items:center;font:800 11px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 10px rgba(212,175,55,.5)}
+
+/* empty state */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 8px 24px}
+.empty-ico{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:var(--g-hi);
+  background:radial-gradient(circle,rgba(212,175,55,.16),rgba(31,224,122,.05) 55%,transparent 72%)}
+.empty-ico::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(212,175,55,.45);animation:spin 30s linear infinite}
+.empty-ico .i{width:44px;height:44px;stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(212,175,55,.5))}
+.empty h2{margin-top:18px;font-size:16.5px;font-weight:700;color:var(--s-hi)}
+.empty-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:400px;margin-top:22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:8px 14px;border-radius:999px;font-size:14.5px;font-weight:800;transition:transform .16s var(--ease),box-shadow .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn .i{width:19px;height:19px}
+.btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-gold{color:#070707;background:linear-gradient(180deg,var(--g-hi) 0%,var(--g) 55%,#b08a22 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 24px -12px rgba(212,175,55,.75)}
+.btn-gold:hover{box-shadow:inset 0 1px 0 rgba(255,250,230,.55),0 0 26px -4px rgba(212,175,55,.75),0 0 30px -10px rgba(31,224,122,.6)}
+.btn-ghost{color:var(--s-hi);background:rgba(14,15,18,.9);border:1px solid var(--line-2)}
+.btn-ghost .i{color:var(--n)}
+.btn-ghost:hover{border-color:rgba(31,224,122,.5);box-shadow:0 0 22px -8px rgba(31,224,122,.6)}
+
+/* ---------- Tab bar (identical to Home) ---------- */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);
+  height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(7,7,8,.82),rgba(4,4,5,.96));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tabbar::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),rgba(196,200,206,.3),rgba(212,175,55,.5),transparent)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--s-lo);font-size:11.5px;font-weight:700}
+.tab .i{width:23px;height:23px}
+.tab[aria-current="page"]{color:var(--g-hi)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--g),var(--n));box-shadow:0 0 12px rgba(212,175,55,.7)}
+
+/* ---------- New bottom bar, fixed at the end of the screen (same buttons as the reference bar): menu · rankings · Reels · notifications · publish ---------- */
+.topnav{position:fixed;bottom:0;left:0;right:0;margin-inline:auto;z-index:30;width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;
+  height:calc(var(--nav-h) + env(safe-area-inset-bottom));padding:0 6px env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(5,5,6,.92),rgba(3,3,4,.98));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.topnav::after{content:"";position:absolute;inset-inline:0;top:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--g-lo),var(--g-hi) 28%,#fffaf0 50%,var(--n-hi) 70%,var(--n) 86%,var(--n-lo));box-shadow:0 0 12px rgba(212,175,55,.45),0 0 18px rgba(31,224,122,.25)}
+.nb{position:relative;display:grid;place-items:center;justify-self:center;width:58px;height:58px;border-radius:50%}
+.fx{--c1:var(--g-hi);--c2:var(--s-hi);--c3:var(--n);--glow:rgba(212,175,55,.55);--spd:8s;
+  position:relative;isolation:isolate;display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 0 16px -5px var(--glow),0 5px 12px -6px rgba(0,0,0,.95);transition:transform .16s var(--ease),box-shadow .3s}
+.fx-ring{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;pointer-events:none;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.fx-ring::before{content:"";position:absolute;inset:-50%;animation:spin var(--spd) linear infinite;
+  background:conic-gradient(from 0deg,var(--c1),#3a3d43 13%,#1c1e22 21%,var(--c2) 36%,#3a3d43 47%,#1c1e22 55%,var(--c3) 70%,#3a3d43 81%,#1c1e22 90%,var(--c1))}
+.fx::after{content:"";position:absolute;inset:1.75px;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 44%),radial-gradient(circle at 32% 22%,#2c2e34,#0d0e11 58%,#040405);
+  box-shadow:inset 0 1px 0 rgba(236,238,241,.28),inset 0 -6px 10px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.6)}
+.fx::before{content:"";position:absolute;inset:1.75px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 28%,rgba(255,252,240,.6) 47%,rgba(141,255,191,.32) 57%,transparent 72%);background-size:260% 100%;background-position:110% 0}
+.fx>.i{position:relative;z-index:1;filter:drop-shadow(0 0 4px var(--glow))}
+.fx.zap{animation:fxZap .55s var(--ease)}
+.fx.zap .fx-ring{animation:fxRing .55s var(--ease)}
+.fx.zap::before{animation:fxSweep .55s var(--ease)}
+@keyframes fxZap{0%{transform:scale(.9)}35%{transform:scale(.97);box-shadow:0 0 0 2px rgba(255,250,230,.28),0 0 26px 3px var(--glow)}100%{transform:none}}
+@keyframes fxRing{0%,100%{filter:none}30%{filter:brightness(2.1) saturate(1.3)}}
+@keyframes fxSweep{0%{opacity:1;background-position:110% 0}100%{opacity:0;background-position:-40% 0}}
+.nb .fx{width:46px;height:46px}
+.nb .fx>.i{width:21px;height:21px}
+.fx.k-menu{--c1:var(--s-hi);--c2:var(--g-hi);--c3:var(--s);--glow:rgba(236,238,241,.32);--spd:11s;color:var(--s-hi)}
+.fx.k-rank{--c1:var(--g-hi);--c2:#fff6d6;--c3:var(--g);--glow:rgba(212,175,55,.55);--spd:9s;color:var(--g-hi)}
+.fx.k-bell{--c1:var(--s-hi);--c2:var(--g-hi);--c3:var(--n);--glow:rgba(236,238,241,.38);--spd:10s;color:var(--s-hi)}
+.nb .fx.k-reels{width:54px;height:54px;--c1:var(--n-hi);--c2:var(--g-hi);--c3:#10ff8c;--glow:rgba(31,224,122,.7);--spd:4.5s;color:var(--n-hi)}
+.nb .fx.k-reels>.i{width:23px;height:23px;fill:currentColor;stroke-width:1.2;margin-inline-start:2px}
+.nb .fx.k-plus{width:46px;height:46px;border-radius:15px;color:#0a0906;--c1:#fffaf0;--c2:var(--n);--c3:var(--s-hi);--glow:rgba(212,175,55,.7);--spd:6s;box-shadow:0 0 18px -4px var(--glow),0 5px 12px -6px rgba(0,0,0,.95)}
+.fx.k-plus::after{background:linear-gradient(180deg,rgba(255,250,230,.45),rgba(255,250,230,0) 46%),linear-gradient(180deg,var(--g-hi),var(--g) 58%,#a07d1c)}
+.nb .fx.k-plus>.i{width:22px;height:22px;stroke-width:2.7;filter:none}
+.fx .badge{top:-4px;inset-inline-end:-8px;z-index:2}
+
+/* search row keeps the encryption + add-member buttons */
+.srow{display:flex;align-items:center;gap:8px;margin-top:16px}
+.srow .search{flex:1;margin-top:0}
+
+/* ---------- Members ranked by achievements (horizontal, independent of the chat order) ---------- */
+.leaders{margin:2px -14px 0;padding:4px 0 2px}
+.ld-rail{display:flex;gap:22px;overflow-x:auto;padding:10px 24px 14px;scroll-padding-inline:24px;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain}
+.ld-rail::-webkit-scrollbar{display:none}
+/* tier metal shared by plaque + photo ring */
+.idc{--rim:linear-gradient(155deg,#7a5a10,#f3d67c 16%,#fffaf0 24%,#d4af37 38%,#6b4f0e 54%,#f3d67c 70%,#fff6d6 78%,#a07d1c);--glow:rgba(212,175,55,.55)}
+.idc.t-legend{--rim:linear-gradient(155deg,#7a5a10,#fff6d6 14%,#d4af37 26%,#8dffbf 38%,#0b6e3c 48%,#f3d67c 62%,#fffaf0 72%,#d4af37 84%,#6b4f0e);--glow:rgba(243,214,124,.62)}
+.idc.t-emerald{--rim:linear-gradient(155deg,#3a3d43,#f0f2f5 18%,#8dffbf 32%,#0b6e3c 46%,#c9cdd3 62%,#1fe07a 76%,#3a3d43);--glow:rgba(31,224,122,.5)}
+.idc.t-silver{--rim:linear-gradient(155deg,#3a3d43,#fbfcfd 20%,#9aa0a8 40%,#e6e9ee 60%,#5a5f67 80%,#f0f2f5);--glow:rgba(236,238,241,.36)}
+/* each member = one royal identity piece: name plaque on the frame's top edge · photo locked onto the frame's top-right corner · title inside */
+.idc{--m:68px;--plq:28px;position:relative;flex:none;display:flex;flex-direction:column;width:268px;padding-top:6px;text-align:center;scroll-snap-align:start;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s var(--ease)}
+.idc:active{transform:scale(.97)}
+.idc-top{display:flex;justify-content:flex-end;direction:ltr;height:var(--plq);margin-right:calc(var(--m) - 14px);padding-left:32px}
+.idc-name{position:relative;z-index:3;display:flex;align-items:center;max-width:100%;height:var(--plq);padding:0 13px;border-radius:12px 12px 0 0;
+  font-size:13px;font-weight:800;line-height:1;color:#f4f5f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:rtl;
+  border:3px solid transparent;border-bottom:0;background:linear-gradient(180deg,#2a2c32,#17181c) padding-box,var(--rim) border-box;
+  box-shadow:0 -5px 14px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.12)}
+html[dir=ltr] .idc-name{direction:ltr}
+/* the title frame: thick 3-D metal, wings running down both sides, shield on the bottom edge */
+.idc-fr.rf{--bw:6px;--rad:20px;--ww:32px;--wh:96px;--wo:16px;--hs:16px;--ho:0px;--ss:38px;--so:17px;display:flex;width:100%;max-width:none;padding-top:0}
+.idc-fr.rf.t-legend{--ww:36px;--wh:104px}
+.idc-fr .rf-rim{width:100%}
+.idc-fr .rf-in{justify-content:center;gap:6px;min-height:140px;padding:32px 24px calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 8px);
+  background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--glow) 32%,transparent),transparent 70%),radial-gradient(70% 60% at 0% 100%,rgba(31,224,122,.1),transparent 70%),linear-gradient(180deg,#131418,#050506)}
+.idc-fr .rf-in::before{inset:5px}
+.idc-fr .rf-wing{top:60%}
+.idc-fr .rf-heart.top,.idc-fr .rf-heart.c2{display:none}            /* the photo owns the top-right corner */
+.idc-fr .rf-kind{font-size:11px}
+.idc-fr .rf-label{position:relative;max-width:100%;font-size:15.5px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* the photo: its lower-left part sits over the frame's top-right corner */
+.idc-av{position:absolute;z-index:4;top:0;right:-10px;width:var(--m);height:var(--m);border-radius:50%;padding:4.5px;background:var(--rim);
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.85),0 8px 16px -4px rgba(0,0,0,.95),0 0 22px -4px var(--glow),inset 0 2px 1px rgba(255,255,255,.7),inset 0 -3px 4px rgba(0,0,0,.6)}
+.idc-av>span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;
+  background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:800 18px/1 var(--font-en);color:var(--g-hi)}
+.idc-av>span::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%)}
+.idc-av img{width:100%;height:100%;object-fit:cover;display:block}
+.idc-av::after{content:"";position:absolute;left:2px;bottom:2px;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fffaf0,#f3d67c 40%,#8c6a16 80%);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 8px var(--glow)}   /* the rivet where photo and frame lock */
+.ld-av img,.conv-av img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:350px){.idc{--m:60px;width:240px}.idc-fr.rf{--ww:28px;--wh:86px;--wo:14px}.idc-fr .rf-in{padding-inline:20px;min-height:132px}.idc-fr .rf-label{font-size:14.5px}}
+
+/* ---------- Conversation rows: photo · full name · approved title · last message ---------- */
+.conv{cursor:pointer;align-items:flex-start}
+.conv-av span{overflow:hidden}
+.conv-ttl{display:flex;max-width:100%;margin:1px 0 2px}
+.conv-ttl .rf-chip{max-width:100%}
+.conv-last{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.conv-last>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tick{flex:none;width:16px;height:12px;color:var(--s-lo)}
+.tick.read{color:var(--n)}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,224,122,.6)}80%,100%{box-shadow:0 0 0 8px rgba(31,224,122,0)}}
+@keyframes trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.trace{display:none}}
+@media (max-width:350px){
+  .appbar{padding-inline:8px;gap:4px}.ab-start,.ab-end{gap:3px}.icon-btn,.avatar-btn,.pill-btn{width:32px;height:32px;min-width:32px;padding-inline:0}
+  .icon-btn .i{width:18px;height:18px}.pill-btn{font-size:11px}.brand{font-size:12.5px;letter-spacing:.04em;gap:5px;padding-inline:2px}
+  .page{padding-inline:10px}.round{width:40px;height:40px}.btn{font-size:13px;padding-inline:8px;gap:6px}
+  :root{--nav-h:70px}.nb{width:52px;height:52px}.nb .fx,.nb .fx.k-plus{width:40px;height:40px}.nb .fx.k-reels{width:48px;height:48px}.leaders{margin-inline:-10px}.ld-rail{padding-inline:20px}
+}
+/* @shared titles.css */
+/* ================= ALRL royal titles — one identity everywhere ================= */
+.rf{--bw:4px;--rad:16px;--ww:24px;--wh:56px;--wo:12px;--hs:16px;--ho:7px;--ss:28px;--so:12px;
+  --rim:linear-gradient(155deg,#7a5a10,#f3d67c 16%,#fffaf0 24%,#d4af37 38%,#6b4f0e 54%,#f3d67c 70%,#fff6d6 78%,#a07d1c);
+  --acc:rgba(243,214,124,.4);--glow:rgba(212,175,55,.5);--t1:#fffaf0;--t2:#f3d67c;
+  position:relative;display:inline-flex;max-width:100%;padding:var(--ho) var(--wo) var(--so);isolation:isolate;text-align:center;vertical-align:middle;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+button.rf:active{transform:scale(.97)}
+/* tiers: metal & luxury */
+.rf.t-legend{--rim:linear-gradient(155deg,#7a5a10,#fff6d6 14%,#d4af37 26%,#8dffbf 38%,#0b6e3c 48%,#f3d67c 62%,#fffaf0 72%,#d4af37 84%,#6b4f0e);--glow:rgba(243,214,124,.62);--acc:rgba(141,255,191,.5)}
+.rf.t-emerald{--rim:linear-gradient(155deg,#3a3d43,#f0f2f5 18%,#8dffbf 32%,#0b6e3c 46%,#c9cdd3 62%,#1fe07a 76%,#3a3d43);--glow:rgba(31,224,122,.5);--acc:rgba(141,255,191,.42);--t2:#8dffbf}
+.rf.t-silver{--rim:linear-gradient(155deg,#3a3d43,#fbfcfd 20%,#9aa0a8 40%,#e6e9ee 60%,#5a5f67 80%,#f0f2f5);--glow:rgba(236,238,241,.36);--acc:rgba(236,238,241,.34);--t2:#e6e9ee}
+/* templates: inner accent per kind */
+.rf.k-scientific{--acc:rgba(141,255,191,.5)} .rf.k-geo{--acc:rgba(31,224,122,.5)} .rf.k-time{--acc:rgba(236,238,241,.45)} .rf.k-institution{--acc:rgba(236,238,241,.38)}
+/* thick metal rim with depth + moving reflection */
+.rf-rim{position:relative;z-index:1;display:block;flex:1;min-width:0;border-radius:var(--rad);padding:var(--bw);background:var(--rim);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 18px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+.rf-rim::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:var(--bw);pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:rfShine 6s ease-in-out infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rf.k-historical .rf-rim{box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 0 3px rgba(243,214,124,.35),0 0 20px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+@keyframes rfShine{0%,45%{background-position:120% 0}80%,100%{background-position:-30% 0}}
+.rf-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;border-radius:calc(var(--rad) - var(--bw));padding:10px 10px calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 4px);
+  background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--glow) 35%,transparent),transparent 70%),linear-gradient(180deg,#121317,#050506);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 3px 8px rgba(0,0,0,.85)}
+.rf-in::before{content:"";position:absolute;inset:4px;border-radius:calc(var(--rad) - var(--bw) - 3px);border:1px solid var(--acc);pointer-events:none}
+/* ornaments live on the edges, never over the text */
+.rf-deco{position:absolute;pointer-events:none;line-height:0}
+.rf-deco svg{width:100%;height:100%;overflow:visible}
+.rf-wing{z-index:2;top:50%;width:var(--ww);height:var(--wh);filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px var(--glow))}
+.rf-wing.l{left:0;transform:translateY(-50%)} .rf-wing.r{right:0;transform:translateY(-50%) scaleX(-1)}
+.rf-heart{z-index:4;width:var(--hs);height:calc(var(--hs) * .875);filter:drop-shadow(0 2px 2px rgba(0,0,0,.8)) drop-shadow(0 0 6px var(--glow))}
+.rf-heart.top{top:0;left:50%;transform:translateX(-50%)}
+.rf-heart.corner{width:13px;height:11.4px}
+.rf-heart.c1{top:calc(var(--ho) - 4px);left:calc(var(--wo) - 4px)} .rf-heart.c2{top:calc(var(--ho) - 4px);right:calc(var(--wo) - 4px)}
+.rf-heart.c3{bottom:calc(var(--so) - 5px);left:calc(var(--wo) - 4px)} .rf-heart.c4{bottom:calc(var(--so) - 5px);right:calc(var(--wo) - 4px)}
+.rf-shield{z-index:4;bottom:0;left:50%;width:var(--ss);height:calc(var(--ss) * 1.14);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 8px var(--glow))}
+.rf .fl{animation:rfWing 7s ease-in-out infinite;transform-origin:100% 50%;transform-box:fill-box}
+@keyframes rfWing{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+/* text: light metallic gradient that keeps moving between gold, silver and emerald */
+.rf-txt,.rf-label{background:linear-gradient(90deg,var(--t1),var(--t2) 22%,#f0f2f5 44%,#b8ffd9 64%,var(--t2) 84%,var(--t1));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rfText 11s linear infinite;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+@keyframes rfText{to{background-position:300% 0}}
+/* ---- chip ---- */
+.rf-chip{--bw:2.5px;--rad:11px;--ww:16px;--wh:32px;--wo:9px;--ho:0px;--so:0px;--ss:0px;text-align:start}
+.rf-chip .rf-in{flex-direction:row;align-items:center;gap:6px;padding:4px 10px 4px 8px;background:linear-gradient(180deg,#16171b,#060607)}
+.rf-chip .rf-in::before{inset:2px}
+.rf-hi{flex:none;width:14px;height:12.3px;line-height:0;filter:drop-shadow(0 0 4px var(--glow))}
+.rf-hi svg{width:100%;height:100%}
+.rf-chip .rf-txt{font-size:11.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* ---- card ---- */
+.rf-card{--bw:4px;--rad:16px;--ww:24px;--wh:58px;--wo:11px;--hs:18px;--ho:8px;--ss:30px;--so:13px;display:flex;width:100%}
+.rf-card .rf-in{justify-content:center;gap:5px;min-height:118px;padding-top:14px}
+.rf-kind{position:relative;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--t2);opacity:.85}
+.rf-rank{position:relative;font:700 28px/1 var(--font-brand,'Cinzel',serif);background:linear-gradient(180deg,#fffaf0,var(--t2) 45%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px var(--glow))}
+.rf-card .rf-label{position:relative;font-size:13px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-meta{position:relative;font:700 11px/1.2 var(--font-en,'Inter',sans-serif);color:var(--s-lo,#9aa0a8)}
+/* ---- banner: one title per line, full width, large (used everywhere titles are listed) ---- */
+.rf-stack{display:flex;flex-direction:column;gap:18px;width:100%}
+.rf-banner{--bw:6px;--rad:22px;--ww:38px;--wh:88px;--wo:18px;--hs:22px;--ho:10px;--ss:42px;--so:19px;--av:66px;display:flex;width:100%;max-width:none;text-align:start}
+.rf-banner.t-legend{--bw:7px;--ww:44px;--wh:100px;--wo:20px} .rf-banner.t-silver{--bw:5px;--ww:34px;--wh:78px}
+.rf-banner .rf-rim{width:100%}
+.rf-banner .rf-in{align-items:stretch;gap:0;min-height:128px;padding:18px 24px 0;text-align:start;
+  background:radial-gradient(70% 80% at 100% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+html[dir=ltr] .rf-banner .rf-in{background:radial-gradient(70% 80% at 0% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+.rf-banner .rf-in::before{inset:5px}
+.rf-main{position:relative;flex:1;display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;padding-bottom:12px}
+/* photo / logo at the far right: metal ring in the title's own metal */
+.rf-av{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:50%;padding:3px;background:var(--rim);
+  box-shadow:0 0 0 2px #050506,0 0 18px -4px var(--glow),inset 0 1px 0 rgba(255,255,255,.7)}
+.rf-ph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);color:var(--t2)}
+.rf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rf-ph svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rf-ph.is-emblem svg{width:52%;height:52%}
+.rf-ini{font:800 calc(var(--av) * .3)/1 var(--font-en,'Inter',sans-serif);letter-spacing:.02em;background:linear-gradient(180deg,#fffaf0,var(--t2) 55%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rf-pos{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:2;min-width:30px;padding:3px 7px;border-radius:999px;text-align:center;white-space:nowrap;
+  font:800 12px/1 var(--font-en,'Inter',sans-serif);color:#0b0c0e;background:var(--rim);box-shadow:0 0 0 2px #050506,0 2px 8px rgba(0,0,0,.8),0 0 10px -2px var(--glow)}
+.rf-ver{position:absolute;top:-2px;inset-inline-end:-3px;z-index:2;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#8dffbf,#1fe07a 55%,#0b6e3c);box-shadow:0 0 0 2px #050506,0 0 8px rgba(31,224,122,.6)}
+.rf-ver svg{width:12px;height:12px;fill:none;stroke:#04130b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* name, title directly under it */
+.rf-body{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.rf-banner .rf-kind{font-size:11px;opacity:.9}
+.rf-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;max-width:100%}
+.rf-holder{position:relative;font-size:16px;font-weight:800;line-height:1.45;color:#f4f5f7;text-shadow:0 1px 0 rgba(0,0,0,.9);overflow-wrap:anywhere}
+.rf-note{color:#d6d9de;white-space:nowrap}.rf-dot{font-style:normal;margin-inline:6px;color:var(--t2)}
+.rf-banner .rf-label{font-size:16px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-banner .rf-holder + .rf-label,.rf-banner .rf-name + .rf-label{font-size:15px}
+/* bottom edge: date · shield · hearts */
+.rf-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--ss) + 26px);margin:0 -24px;padding:0 22px;
+  min-height:calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 6px);border-top:1px solid var(--acc);border-radius:0 0 calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw));
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.35))}
+.rf-foot::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--t2),transparent);opacity:.5}
+.rf-date,.rf-likes{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.rf-date svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--t2);stroke-width:1.8;stroke-linecap:round;opacity:.9}
+.rf-foot .rf-meta{font-size:12.5px;color:#d6d9de}
+.rf-foot .rf-hi{width:16px;height:14px}
+.rf-banner .rf-wing{top:46%}
+.rf-banner .rf-heart.c3,.rf-banner .rf-heart.c4{bottom:calc(var(--so) - 6px)}
+/* ---- hero (profile) ---- */
+.rf-hero{--bw:7px;--rad:22px;--ww:40px;--wh:92px;--wo:24px;--hs:28px;--ho:11px;--ss:46px;--so:22px;display:flex;width:100%}
+.rf-hero.t-legend{--ww:46px;--wh:104px} .rf-hero.t-silver{--bw:6px;--ww:36px;--wh:80px}
+.rf-hero .rf-rim{animation:rfGlow 9s ease-in-out infinite}
+@keyframes rfGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(212,175,55,.5))}33%{filter:drop-shadow(0 0 12px rgba(236,238,241,.4))}66%{filter:drop-shadow(0 0 14px rgba(31,224,122,.45))}}
+.rf-hero .rf-heart.top{animation:rfBeat 3.2s ease-in-out infinite}
+@keyframes rfBeat{0%,100%{transform:translateX(-50%) scale(1)}12%{transform:translateX(-50%) scale(1.12)}24%{transform:translateX(-50%) scale(1)}36%{transform:translateX(-50%) scale(1.08)}}
+.rf-hero .rf-in{align-items:stretch;gap:0;padding:14px 16px 0;text-align:start;
+  background:radial-gradient(120% 60% at 50% 135%,#06120d 60%,rgba(31,224,122,.5) 61.4%,rgba(243,214,124,.32) 62.8%,rgba(243,214,124,0) 68%),
+             radial-gradient(80% 60% at 18% 0%,rgba(212,175,55,.14),transparent 70%),linear-gradient(180deg,#0d0e11,#030304 72%)}
+.rf-hero .rf-in::before{inset:6px}
+@media (max-width:350px){.rf-hero{--bw:5px;--ww:32px;--wh:76px;--wo:18px;--hs:24px;--ss:40px;--so:19px}.rf-hero.t-legend{--ww:36px;--wh:86px}.rf-hero .rf-in{padding:12px 12px 0}
+  .rf-card{--ww:20px;--wh:50px;--wo:9px}
+  .rf-banner{--ww:30px;--wh:72px;--wo:14px;--ss:36px;--so:16px;--av:56px}.rf-banner.t-legend{--ww:34px;--wh:80px;--wo:15px}.rf-banner .rf-in{padding-inline:18px;min-height:116px}.rf-main{gap:11px}.rf-foot{margin-inline:-18px;padding-inline:16px;gap:calc(var(--ss) + 18px)}.rf-holder{font-size:15px}.rf-banner .rf-label,.rf-banner .rf-name + .rf-label{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.rf-rim,.rf-rim::after,.rf .fl,.rf-txt,.rf-label,.rf-heart.top{animation:none!important}}
+
+/* @end shared titles.css */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chats" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M7 8h10M7 12h6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-6" stroke-width="3.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.5 8.5 7 12l5-7 5 7 4.5-3.5L19.5 18h-15z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7 2.5c0 5 10 6 10 9.5S7 17 7 21.5M17 2.5c0 5-10 6-10 9.5s10 5 10 9.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.2 2h3.6L13 7.5M16.8 2h-3.6l-1.4 3.4"/><circle cx="12" cy="15" r="6.2"/><path d="m12 12.2.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z"/></symbol>
+  <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- bottom bar (fixed): same buttons as the reference bar; the old top bar and the old bottom bar are removed, only notifications is kept -->
+
+  <main class="page">
+
+    <section class="leaders reveal" id="leaders" data-i18n-aria="a_leaders" hidden><div class="ld-rail" id="ldRail"></div></section>
+
+    <div class="srow reveal" style="--d:.05s">
+      <form class="search" role="search" id="searchForm">
+        <label class="sr-only" for="q" data-i18n="search_ph"></label>
+        <div class="search-ctl"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" data-i18n-ph="search_ph"></div>
+      </form>
+      <div class="head-tools">
+        <button class="round" type="button" data-action="encryption" data-i18n-aria="a_lock"><svg class="i"><use href="#i-lock"/></svg></button>
+        <button class="round green" type="button" data-action="add-member" data-i18n-aria="a_add"><svg class="i"><use href="#i-userplus"/></svg></button>
+      </div>
+    </div>
+
+    <div class="chips reveal" style="--d:.1s" id="chips" role="tablist"></div>
+
+    <div class="list" id="list"></div>
+
+    <section class="empty reveal" style="--d:.15s" id="empty" hidden>
+      <span class="empty-ico" aria-hidden="true"><svg class="i"><use href="#i-chats"/></svg></span>
+      <h2 data-i18n="empty"></h2>
+      <div class="empty-actions">
+        <button class="btn btn-gold" type="button" data-action="new-chat"><svg class="i"><use href="#i-msg"/></svg><span data-i18n="new_chat"></span></button>
+        <button class="btn btn-ghost" type="button" data-action="new-group"><svg class="i"><use href="#i-users"/></svg><span data-i18n="new_group"></span></button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="topnav" id="topnav" data-i18n-aria="a_nav">
+    <button class="nb" type="button" data-action="menu" data-i18n-aria="a_menu"><span class="fx k-menu"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-menu"/></svg></span></button>
+    <button class="nb" type="button" data-action="tab-rankings" data-i18n-aria="t_rankings"><span class="fx k-rank"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-bars"/></svg></span></button>
+    <button class="nb" type="button" data-action="tab-reels" data-i18n-aria="t_reels"><span class="fx k-reels"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-play"/></svg></span></button>
+    <button class="nb" type="button" data-action="notifications" data-i18n-aria="a_notif"><span class="fx k-bell"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge" hidden></span></span></button>
+    <button class="nb" type="button" data-action="publish" data-i18n-aria="a_publish"><span class="fx k-plus"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-plus"/></svg></span></button>
+  </nav>
+</div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+/* @shared titles.js */
+/* ---------- ALRL royal titles: ONE visual identity for every title, achievement and ranking in the app ----------
+   Sizes: hero (profile) · card (grids, rankings) · chip (inline: family, rows, above messages).
+   Template = kind (historical · achievement · scientific · institution · geo · time) → wing style, shield emblem, inner accent.
+   Luxury  = tier (legend > gold > emerald > silver) → metal, feathers, double wings, corner hearts, glow.
+   Hearts replace every decorative star. The shield sits on the bottom edge, wings sit on the side edges. */
+const ALRLTitles = (() => {
+  const KIND = { historical: 'historical', history: 'historical', achievement: 'achievement', scientific: 'scientific', science: 'scientific',
+    institution: 'institution', school: 'institution', institutional: 'institution', geo: 'geo', geographic: 'geo', time: 'time', temporal: 'time' };
+  const TIER = { legend: { n: 6, back: 'mGold', metal: 'mLegend', corners: true }, gold: { n: 5, back: 'mSilver', metal: 'mGold', corners: true },
+                 emerald: { n: 4, back: 'mSilver', metal: 'mEmerald', corners: false }, silver: { n: 3, back: null, metal: 'mSilver', corners: false } };
+  const STYLE = { historical: 'laurel', achievement: 'feather', scientific: 'crystal', institution: 'scroll', geo: 'feather', time: 'crystal' };
+  const EMBLEM = { historical: 'i-crown', achievement: 'i-trophy', scientific: 'i-flask', institution: 'i-book', geo: 'i-globe', time: 'i-hourglass' };
+  const kindOf = (t) => KIND[t && t.kind] || (t && t.ranking ? 'institution' : 'achievement');
+  const tierOf = (t) => TIER[t && t.tier] ? t.tier : 'gold';
+
+  /* the founding title is "أول مؤسس" only — the old wording is removed everywhere, and never shown twice */
+  const ALIAS = [[/العضو\s*المؤسس/g, 'أول مؤسس'], [/founding\s+member/gi, 'First founder']];
+  function cleanText(v){
+    let x = String(v ?? ''); ALIAS.forEach(([re, to]) => { x = x.replace(re, to); });
+    const parts = x.split('·').map(p => p.trim()).filter(Boolean), seen = new Set();
+    return parts.filter(p => { const k = p.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).join(' · ');
+  }
+  const cleanLabel = (l) => l && typeof l === 'object' ? Object.fromEntries(Object.entries(l).map(([k, v]) => [k, cleanText(v)])) : cleanText(l);
+  function normalize(t){ if (!t) return null; return { ...t, label: cleanLabel(t.label), achievement: t.achievement != null ? cleanLabel(t.achievement) : t.achievement }; }
+  function dedupe(list, pick){ const seen = new Set(); return (list || []).map(normalize).filter(t => { const k = String(pick(t.label)).toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }); }
+
+  /* where a title leads: its own source ranking (home entity · historic titles · exact position) */
+  function linkOf(t){
+    if (t && t.familyId != null && !t.ranking) return { entityId: String(t.familyId), rankingId: null, position: null, titleId: t.id != null ? String(t.id) : '', url: `#/entity/${encodeURIComponent(t.familyId)}` };   // family title → family page
+    const r = t && t.ranking; if (!r || r.id == null || r.entityId == null || !(+r.position > 0)) return null;
+    return { entityId: String(r.entityId), rankingId: String(r.id), position: +r.position, titleId: t.id != null ? String(t.id) : '',
+      url: `#/entity/${encodeURIComponent(r.entityId)}/historic/${encodeURIComponent(r.id)}?pos=${+r.position}` };
+  }
+
+  /* shared metals (injected once per page) */
+  function defs(){
+    if (document.getElementById('alrlMetals')) return;
+    const g = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    const d = document.createElement('div'); d.id = 'alrlMetals'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = `<svg width="0" height="0"><defs>${
+      g('mGold', [[0, '#8c6a16'], [.22, '#f3d67c'], [.34, '#fffaf0'], [.5, '#d4af37'], [.72, '#7a5a10'], [.88, '#f3d67c'], [1, '#a07d1c']])}${
+      g('mLegend', [[0, '#8c6a16'], [.2, '#fff6d6'], [.36, '#d4af37'], [.52, '#8dffbf'], [.64, '#1fe07a'], [.8, '#f3d67c'], [1, '#8c6a16']])}${
+      g('mEmerald', [[0, '#4a4f57'], [.22, '#f0f2f5'], [.4, '#8dffbf'], [.55, '#0b6e3c'], [.75, '#c9cdd3'], [1, '#1fe07a']])}${
+      g('mSilver', [[0, '#4a4f57'], [.25, '#fbfcfd'], [.45, '#9aa0a8'], [.65, '#e6e9ee'], [.85, '#6b7078'], [1, '#f0f2f5']])}</defs></svg>`;
+    document.body.prepend(d);
+  }
+
+  /* wings — drawn per template, attached at x=60 (the frame side) */
+  function wing(kind, tier){
+    const T = TIER[tier], style = STYLE[kind];
+    const ray = (k, n, s) => { const a = (-62 + (k * 118) / Math.max(1, n - 1)) * Math.PI / 180, r = (54 - Math.abs(k - (n - 1) / 2) * 6) * s, y0 = 50 + (k - (n - 1) / 2) * 7;
+      return { y0, tx: 60 - Math.cos(a) * r, ty: y0 + Math.sin(a) * r * .9 }; };
+    const f = (v) => v.toFixed(1);
+    function layer(n, s, metal, op){
+      let body = '';
+      for (let k = 0; k < n; k++){
+        const { y0, tx, ty } = ray(k, n, s), w = 9.5 * s;
+        if (style === 'crystal') body += `<path d="M60 ${f(y0 - w * .55)}L${f(tx)} ${f(ty)}L60 ${f(y0 + w * .55)}Z"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".6"/>`;
+        else if (style === 'scroll') body += `<path d="M60 ${f(y0)}C${f(60 - (60 - tx) * .45)} ${f(y0 - 10)} ${f(tx + 12)} ${f(ty - 8)} ${f(tx + 3)} ${f(ty)}a4.6 4.6 0 1 0 5.5 5" fill="none" stroke="url(#${metal})" stroke-width="${f(3.6 * s)}" stroke-linecap="round"/>`;
+        else if (style === 'laurel'){ const cx = (60 + tx) / 2, cy = (y0 + ty) / 2, ang = Math.atan2(ty - y0, tx - 60) * 180 / Math.PI;
+          body += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(Math.hypot(tx - 60, ty - y0) / 2)}" ry="${f(4.4 * s)}" transform="rotate(${f(ang)} ${f(cx)} ${f(cy)})"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".7"/>`; }
+        else body += `<path d="M60 ${f(y0 - w)}Q${f((60 + tx) / 2)} ${f(ty - w * 1.6)} ${f(tx)} ${f(ty)}Q${f((60 + tx) / 2 + 4)} ${f(ty + w * 1.2)} 60 ${f(y0 + w)}Z"/>`;
+      }
+      return `<g class="fl" fill="url(#${metal})" stroke="rgba(0,0,0,.55)" stroke-width=".7" opacity="${op}">${body}</g>`;
+    }
+    const back = T.back ? layer(T.n + 1, 1.13, kind === 'geo' ? 'mEmerald' : T.back, .78) : '';
+    return `<svg viewBox="0 0 64 100" preserveAspectRatio="xMaxYMid meet">${back}${layer(T.n, 1, T.metal, 1)}` +
+      `<circle cx="58" cy="50" r="7" fill="url(#${T.metal})" stroke="rgba(0,0,0,.65)" stroke-width=".9"/>${heartPath(58, 50.6, .26, '#0a0b0d')}</svg>`;
+  }
+  const heartPath = (cx, cy, s, fill) => `<path transform="translate(${cx} ${cy}) scale(${s}) translate(-16 -14.5)" fill="${fill}" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z"/>`;
+  /* metallic, engraved heart (replaces stars) */
+  const heart = (metal) => `<svg viewBox="0 0 32 28"><path d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.65)" stroke-width="1.1"/>` +
+    `<path transform="translate(16 14) scale(.56) translate(-16 -14.5)" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>` +
+    `<path d="M8.6 6.2c-2.2.5-3.6 2.4-3.4 4.7" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  /* shield fixed on the bottom edge */
+  const shield = (metal, icon) => `<svg viewBox="0 0 44 50"><path d="M22 49C10 44 3 35 3 22V7.5L22 1.5l19 6V22c0 13-7 22-19 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.75)" stroke-width="1.2"/>` +
+    `<path d="M22 43.5C12.8 39.4 8 32 8 22V11l14-4.3L36 11v11c0 10-4.8 17.4-14 21.5z" fill="#0b0c0e" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>` +
+    `<use href="#${icon}" x="12" y="13" width="20" height="20" fill="none" stroke="url(#${metal})" stroke-width="2.3"/><path d="M8 9.4 22 5.2" stroke="rgba(255,255,255,.75)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+
+  /* turns any element with .rf-rim > .rf-in into a royal frame */
+  function decorate(root, t, size){
+    defs();
+    const kind = kindOf(t), tier = tierOf(t), T = TIER[tier];
+    root.classList.add('rf', 'rf-' + size, 'k-' + kind, 't-' + tier); root.dataset.kind = kind; root.dataset.tier = tier;
+    root.querySelectorAll(':scope > .rf-deco').forEach(n => n.remove());
+    const add = (cls, html) => { const s = document.createElement('span'); s.className = 'rf-deco ' + cls; s.setAttribute('aria-hidden', 'true'); s.innerHTML = html; root.appendChild(s); };
+    add('rf-wing l', wing(kind, tier)); add('rf-wing r', wing(kind, tier));
+    if (size !== 'chip'){
+      add('rf-heart top', heart(T.metal));
+      if (T.corners && (size === 'hero' || size === 'banner')) ['c1', 'c2', 'c3', 'c4'].forEach(c => add('rf-heart corner ' + c, heart(T.metal)));
+      const ic = t && t.icon && !/^(star|spark|stars)$/.test(t.icon) && document.getElementById('i-' + t.icon) ? 'i-' + t.icon : EMBLEM[kind];   // no decorative stars
+      add('rf-shield', shield(T.metal, ic));
+    }
+    return root;
+  }
+  function wire(el, t){
+    const lk = linkOf(t);
+    if (lk){ el.dataset.action = 'ranking-open'; el.dataset.value = JSON.stringify(lk); el.dataset.href = lk.url; }
+    else { el.dataset.action = 'title-open'; el.dataset.value = String(t && t.id != null ? t.id : ''); }
+  }
+  /* inline title (family members, rows, above messages) */
+  function chip(t, pick, opts = {}){
+    t = normalize(t); const b = document.createElement(opts.static ? 'span' : 'button'); if (!opts.static) b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(TIER[tierOf(t)].metal);
+    const tx = document.createElement('span'); tx.className = 'rf-txt'; tx.textContent = pick(t.label); tx.dir = 'auto';
+    inn.append(h, tx); rim.appendChild(inn); b.appendChild(rim); if (!opts.static) wire(b, t); return decorate(b, t, 'chip');
+  }
+  /* card (titles & achievements grid, ranking tiles) */
+  function card(t, pick, labels = {}){
+    t = normalize(t); const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const kd = document.createElement('span'); kd.className = 'rf-kind'; kd.textContent = labels[kindOf(t)] || ''; if (kd.textContent) inn.appendChild(kd);
+    if (t.ranking && +t.ranking.position > 0){ const r = document.createElement('span'); r.className = 'rf-rank'; r.textContent = String(+t.ranking.position); r.dir = 'ltr'; inn.appendChild(r); }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; inn.appendChild(tx);
+    const meta = t.date || t.year; if (meta){ const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); inn.appendChild(m); }
+    rim.appendChild(inn); b.appendChild(rim); wire(b, t); return decorate(b, t, 'card');
+  }
+  /* BANNER — the one way titles are listed anywhere in the app: full width, large, one per line (never side by side).
+     opts.holder = { name, photo } shows who holds it (family members, notable people) · opts.rank overrides the shown number */
+  /* banner — the ONE royal title card used wherever titles are listed.
+     Layout (RTL): [photo / logo at the far right] [full name] → [title directly under the name]
+     Bottom edge: date · royal shield in the middle · hearts. Nothing is invented: a missing field is simply not shown.
+     opts.holder = { name, photo, initials, note, node } (node = trusted element shown when there is no photo, e.g. an entity-type icon)
+     t.holder is used when the data itself carries the holder. */
+  const NS = 'http://www.w3.org/2000/svg';
+  function initialsOf(n){ return String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join(''); }
+  function safeSrc(u){
+    if (typeof u !== 'string' || !u) return '';
+    if (/^(data:image\/|blob:)/i.test(u)) return u;
+    try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+  }
+  function banner(t, pick, labels = {}, opts = {}){
+    t = normalize(t); const tier = tierOf(t), T = TIER[tier];
+    const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim';
+    const inn = document.createElement('span'); inn.className = 'rf-in';
+    const main = document.createElement('span'); main.className = 'rf-main';
+    const hd = opts.holder || t.holder || null;
+    const hName = hd ? pick(hd.name) : '';
+    // photo / logo — far right (inline-start in Arabic)
+    const av = document.createElement('span'); av.className = 'rf-av';
+    const ph = document.createElement('span'); ph.className = 'rf-ph';
+    const src = hd ? safeSrc(hd.photo || hd.logo) : '';
+    if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
+    else if (hd && hd.node instanceof Node){ ph.appendChild(hd.node); }
+    else if (hName || (hd && hd.initials)){ const s = document.createElement('span'); s.className = 'rf-ini'; s.textContent = (hd && hd.initials) || initialsOf(hName); ph.appendChild(s); }
+    else { ph.classList.add('is-emblem'); ph.innerHTML = '<svg aria-hidden="true"><use href="#' + EMBLEM[kindOf(t)] + '"/></svg>'; }
+    av.appendChild(ph);
+    if (hd && hd.verified){ const v = document.createElement('i'); v.className = 'rf-ver'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'; av.appendChild(v); }
+    const pos = opts.rank != null ? opts.rank : (t.ranking && +t.ranking.position > 0 ? +t.ranking.position : (t.rank != null ? t.rank : null));
+    if (pos != null && pos !== ''){ const r = document.createElement('span'); r.className = 'rf-pos'; r.dir = 'ltr'; r.textContent = '#' + String(pos); av.appendChild(r); }
+    main.appendChild(av);
+    // name, then the title directly under it
+    const body = document.createElement('span'); body.className = 'rf-body';
+    const kd = labels[kindOf(t)], note = hd && pick(hd.note);
+    if (kd || note){ const k = document.createElement('span'); k.className = 'rf-kind'; if (kd) k.append(kd);   // top line: title type · relation
+      if (note){ const n = document.createElement('span'); n.className = 'rf-note'; n.dir = 'auto'; n.textContent = note; if (kd){ const d = document.createElement('i'); d.className = 'rf-dot'; d.setAttribute('aria-hidden', 'true'); d.textContent = '·'; k.appendChild(d); } k.appendChild(n); } body.appendChild(k); }
+    if (hName){
+      const nr = document.createElement('span'); nr.className = 'rf-name';
+      const nm = document.createElement('span'); nm.className = 'rf-holder'; nm.dir = 'auto'; nm.textContent = hName; nr.appendChild(nm);
+      body.appendChild(nr);
+    }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; body.appendChild(tx);
+    main.appendChild(body); inn.appendChild(main);
+    // bottom edge: date · (shield) · hearts
+    const foot = document.createElement('span'); foot.className = 'rf-foot';
+    const dt = document.createElement('span'); dt.className = 'rf-date';
+    const meta = opts.meta != null ? opts.meta : (t.date || t.year);
+    if (meta){ const cal = document.createElementNS(NS, 'svg'); cal.setAttribute('aria-hidden', 'true'); cal.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'; const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); dt.append(cal, m); }
+    const lk = document.createElement('span'); lk.className = 'rf-likes';
+    const hv = t.hearts != null ? t.hearts : (opts.hearts != null ? opts.hearts : null);
+    if (hv != null && hv !== '' && isFinite(+hv)){ const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(T.metal); const n = document.createElement('bdi'); n.className = 'rf-meta'; n.textContent = new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn').format(+hv); lk.append(h, n); }
+    foot.append(dt, lk); inn.appendChild(foot);
+    rim.appendChild(inn); b.appendChild(rim);
+    b.setAttribute('aria-label', [hName, pick(t.label), pos != null && pos !== '' ? '#' + pos : ''].filter(Boolean).join(' — '));
+    wire(b, t); return decorate(b, t, 'banner');
+  }
+  /* stack: vertical list of banners (helper for any screen) */
+  function stack(list, pick, labels, optsFn){ const s = document.createElement('div'); s.className = 'rf-stack'; (list || []).forEach((t, i) => s.appendChild(banner(t, pick, labels, optsFn ? optsFn(t, i) : {}))); return s; }
+  return { normalize, dedupe, cleanText, linkOf, defs, decorate, chip, card, banner, stack, wire, heart, kindOf, tierOf, initialsOf, KINDS: Object.keys(STYLE) };
+})();
+
+/* @end shared titles.js */
+</script>
+<script>
+/* ==========================================================
+   AL RED LINE — Messages controller (UI only)
+   Data:    window.ALRL_MESSAGES.update({ user, filters, filter, conversations, achievers })
+     conversation = { id, group, name, person:{ id, fullName, photo, initials, title }, photo, time, last, lastMine, lastStatus, unread, online }
+     achievers (optional) = [{ id, fullName, photo, title:{ label, kind, tier, score, ranking } }] — when omitted, members are taken from the conversations
+     Rankings strip = by title/achievement value · conversation list = by time of the last message (the two never affect each other)
+   Actions: window.ALRL_MESSAGES_ACTIONS[action](value) or DOM event "alrl:messages-action"
+   ========================================================== */
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+
+const I18N = {
+  ar: { doc_title:'AL RED LINE — الرسائل', a_nav:'الشريط السفلي', a_menu:'القائمة', a_notif:'الإشعارات', a_publish:'نشر', a_leaders:'الأعضاء حسب الإنجازات',
+    a_lock:'التشفير', a_add:'إضافة عضو',
+    search_ph:'ابحث في المحادثات والأعضاء…', empty:'لا توجد محادثات في هذا القسم حالياً', new_chat:'بدء محادثة', new_group:'مجموعة جديدة',
+    t_home:'الرئيسية', t_rankings:'التصنيفات', t_reels:'ريلز', t_messages:'الرسائل', t_profile:'ملفي' },
+  en: { doc_title:'AL RED LINE — Messages', a_nav:'Bottom bar', a_menu:'Menu', a_notif:'Notifications', a_publish:'Publish', a_leaders:'Members by achievements',
+    a_lock:'Encryption', a_add:'Add member',
+    search_ph:'Search chats and members…', empty:'No conversations in this section yet', new_chat:'Start a chat', new_group:'New group',
+    t_home:'Home', t_rankings:'Rankings', t_reels:'Reels', t_messages:'Messages', t_profile:'Profile' }
+};
+/* filters as shown in the app; the app can pass its full list via update({ filters }) */
+let FILTERS = [
+  { id:'all',      ar:'الكل',          en:'All' },
+  { id:'unread',   ar:'غير مقروءة',    en:'Unread' },
+  { id:'groups',   ar:'المجموعات',     en:'Groups' },
+  { id:'requests', ar:'طلبات المراسلة', en:'Message requests' }
+];
+let lang = store.get('alrl.lang') === 'en' ? 'en' : 'ar';
+const t = (k) => (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k;
+const data = { filter:'all', conversations:[], counts:{}, user:{}, achievers:null };
+const pick = (v) => (v && typeof v === 'object') ? (v[lang] ?? v.ar ?? v.en ?? '') : (v ?? '');
+
+function act(action, value){
+  const h = window.ALRL_MESSAGES_ACTIONS || {};
+  if (typeof h[action] === 'function'){ try { h[action](value); } catch (e){ console.error('[ALRL messages]', action, e); } return; }
+  document.dispatchEvent(new CustomEvent('alrl:messages-action', { detail:{ action, value } }));
+}
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function timeLabel(v){
+  if (v == null || v === '') return '';
+  const d = typeof v === 'number' ? new Date(v) : new Date(String(v)); if (isNaN(d)) return String(v);
+  const loc = lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', now = new Date();
+  if (d.toDateString() === now.toDateString()) return d.toLocaleTimeString(loc, { hour:'numeric', minute:'2-digit' });
+  if (now - d < 6 * 864e5) return d.toLocaleDateString(loc, { weekday:'short' });
+  return d.toLocaleDateString(loc, { day:'numeric', month:'short' });
+}
+
+function renderChips(){
+  const host = $('#chips'); host.replaceChildren();
+  FILTERS.forEach(f => {
+    const b = el('button', 'chip'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.filter = f.id;
+    b.setAttribute('aria-selected', String(f.id === data.filter));
+    b.appendChild(document.createTextNode(f[lang] || f.ar || f.id));
+    const c = Number(data.counts[f.id]) || 0; if (c > 0) b.appendChild(el('span', 'cnt', c > 99 ? '99+' : String(c)));
+    host.appendChild(b);
+  });
+}
+/* ---------- shared helpers ---------- */
+function safeImg(u){
+  if (typeof u !== 'string' || !u) return '';
+  if (/^(data:image\/|blob:)/i.test(u)) return u;
+  try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+}
+const fullName = (p) => pick(p && (p.fullName || p.name)) || '';          // the real full name, never the handle
+const initialsOf = (n) => String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('');
+function photoInto(host, p){
+  host.replaceChildren(); const src = safeImg(p && p.photo);
+  if (src){ const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; host.appendChild(im); }
+  else host.textContent = (p && p.initials) || initialsOf(fullName(p));
+}
+const hasTitle = (t) => !!(t && pick(t.label));                            // only an approved title the member raised
+const toTime = (v) => { if (v == null || v === '') return NaN; const d = typeof v === 'number' ? new Date(v) : new Date(String(v)); return d.getTime(); };
+const TICK = { sent:'<path d="M3 12.5l4.5 4.5L17 7.5"/>', delivered:'<path d="M1.5 12.5 6 17l9.5-9.5"/><path d="m11 16 1 1 9.5-9.5"/>' };
+
+/* ---------- members ranked by their title / achievement (independent of the chat list) ---------- */
+const TIER_RANK = { legend:4, gold:3, emerald:2, silver:1 };
+const KIND_LBL = { historical:{ ar:'لقب تاريخي', en:'Historic title' }, achievement:{ ar:'إنجاز', en:'Achievement' }, scientific:{ ar:'تصنيف علمي', en:'Scientific ranking' },
+  institution:{ ar:'تصنيف مؤسسي', en:'Institutional ranking' }, geo:{ ar:'تصنيف جغرافي', en:'Geographic ranking' }, time:{ ar:'تصنيف زمني', en:'Time ranking' } };
+function achieverList(){
+  const src = Array.isArray(data.achievers) ? data.achievers
+    : data.conversations.filter(c => !c.group).map(c => ({ ...(c.person || {}), id: c.personId ?? (c.person && c.person.id) ?? c.id, name: c.person ? (c.person.fullName || c.person.name) : (c.fullName || c.name), photo: (c.person && c.person.photo) || c.photo, initials: (c.person && c.person.initials) || c.initials, title: (c.person && c.person.title) || c.title, conversationId: c.id }));
+  const score = (p) => { const v = p.title && p.title.score != null ? p.title.score : p.score; return v != null && isFinite(+v) ? +v : -Infinity; };
+  const pos = (p) => p.title && p.title.ranking && +p.title.ranking.position > 0 ? +p.title.ranking.position : Infinity;
+  const seen = new Set();
+  return src.map((p, i) => ({ p, i })).filter(({ p }) => p && hasTitle(p.title) && !seen.has(String(p.id)) && seen.add(String(p.id)))
+    .sort((a, b) => (score(b.p) - score(a.p)) || (TIER_RANK[ALRLTitles.tierOf(b.p.title)] - TIER_RANK[ALRLTitles.tierOf(a.p.title)]) || (pos(a.p) - pos(b.p)) || (a.i - b.i))
+    .map(x => x.p);
+}
+function renderLeaders(){
+  const host = $('#ldRail'); host.replaceChildren();
+  const list = achieverList();
+  list.forEach(p => {
+    const conv = p.conversationId != null ? p.conversationId : (data.conversations.find(c => !c.group && String(c.personId ?? (c.person && c.person.id)) === String(p.id)) || {}).id;
+    const b = el('button', 'idc'); b.type = 'button';
+    if (conv != null){ b.dataset.action = 'open-chat'; b.dataset.value = String(conv); } else { b.dataset.action = 'open-person-chat'; b.dataset.value = String(p.id ?? ''); }
+    const t = ALRLTitles.normalize(p.title);
+    b.setAttribute('aria-label', fullName(p) + ' — ' + pick(t.label));
+    // 1 · full name on a plaque resting on the frame's top edge
+    const top = el('span', 'idc-top'), nm = el('span', 'idc-name', fullName(p)); nm.dir = 'auto'; top.appendChild(nm);
+    // 2 · the royal title frame (title inside, wings along the sides, shield on the bottom edge)
+    const fr = el('span', 'idc-fr'), rim = el('span', 'rf-rim'), inn = el('span', 'rf-in');
+    const kd = KIND_LBL[ALRLTitles.kindOf(t)]; if (kd) inn.appendChild(el('span', 'rf-kind', kd[lang] || kd.ar));
+    const tl = el('span', 'rf-label', pick(t.label)); tl.dir = 'auto'; inn.appendChild(tl);
+    rim.appendChild(inn); fr.appendChild(rim); ALRLTitles.decorate(fr, t, 'banner');
+    fr.classList.remove('rf-banner');                                          // keeps the banner ornaments (corner hearts) with this card's own layout
+    // 3 · the real profile photo, locked onto the frame's top-right corner
+    const av = el('span', 'idc-av'), ph = el('span'); photoInto(ph, p); av.appendChild(ph);
+    b.append(top, fr, av);
+    b.classList.add('t-' + ALRLTitles.tierOf(t));
+    host.appendChild(b);
+  });
+  $('#leaders').hidden = !list.length;
+}
+
+/* ---------- conversations: newest contact first (never by achievements) ---------- */
+function renderList(){
+  const host = $('#list'); host.replaceChildren();
+  const rows = data.conversations.map((c, i) => ({ c, i, ts: toTime(c.time) }))
+    .sort((a, b) => ((isNaN(b.ts) ? -Infinity : b.ts) - (isNaN(a.ts) ? -Infinity : a.ts)) || (a.i - b.i));
+  rows.forEach(({ c }) => {
+    const id = String(c.id ?? ''), person = c.person || c, unread = Number(c.unread) || 0;
+    const row = el('div', 'conv' + (unread > 0 ? ' unread' : '')); row.setAttribute('role', 'button'); row.tabIndex = 0;
+    row.dataset.action = 'open-chat'; row.dataset.value = id;
+    const av = el('span', 'conv-av' + (c.group ? ' group' : '')), ph = el('span');
+    photoInto(ph, c.group ? c : person); av.appendChild(ph);
+    if (c.online) av.appendChild(el('i', 'on'));
+    const main = el('span', 'conv-main');
+    const top = el('span', 'conv-top'); const nm = el('span', 'conv-name', c.group ? pick(c.name) : fullName(person)); nm.dir = 'auto';
+    top.append(nm, el('span', 'conv-time', timeLabel(c.time)));
+    main.appendChild(top);
+    const title = c.group ? null : (person.title || c.title);
+    if (hasTitle(title)){ const w = el('span', 'conv-ttl'); w.appendChild(ALRLTitles.chip(title, pick, { static: true })); main.appendChild(w); }
+    const bottom = el('span', 'conv-bottom'); const last = el('span', 'conv-last'); last.dir = 'auto';
+    if (c.lastMine && TICK[c.lastStatus === 'read' ? 'delivered' : c.lastStatus]){ const k = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); k.setAttribute('class', 'tick' + (c.lastStatus === 'read' ? ' read' : '')); k.setAttribute('viewBox', '0 0 24 24'); k.setAttribute('fill', 'none'); k.setAttribute('stroke', 'currentColor'); k.setAttribute('stroke-width', '2.2'); k.setAttribute('stroke-linecap', 'round'); k.innerHTML = TICK[c.lastStatus === 'read' ? 'delivered' : c.lastStatus]; last.appendChild(k); }
+    last.appendChild(el('span', '', pick(c.last) || '')); bottom.appendChild(last);
+    if (unread > 0) bottom.appendChild(el('span', 'conv-unread', unread > 99 ? '99+' : String(unread)));
+    main.appendChild(bottom); row.append(av, main);
+    host.appendChild(row);
+  });
+  $('#empty').hidden = data.conversations.length > 0;
+  renderLeaders();
+}
+function applyLang(){
+  const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('doc_title');
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+  renderChips(); renderList();
+}
+function bind(){
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'trace'); svg.setAttribute('aria-hidden', 'true');
+  ['w1','t2','t1'].forEach(c => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('class', c); r.setAttribute('width', '100%'); r.setAttribute('height', '100%'); r.setAttribute('rx', '26'); r.setAttribute('ry', '26'); r.setAttribute('pathLength', '100'); svg.appendChild(r); });
+  $('.search-ctl').appendChild(svg);
+  document.addEventListener('click', e => {
+    const f = e.target.closest('[data-filter]');
+    if (f){ data.filter = f.dataset.filter; $$('[data-filter]').forEach(b => b.setAttribute('aria-selected', String(b === f))); return act('filter', data.filter); }
+    const tab = e.target.closest('[data-tab]');
+    if (tab){ $$('[data-tab]').forEach(x => x.removeAttribute('aria-current')); tab.setAttribute('aria-current', 'page'); return act('tab-' + tab.dataset.tab); }
+    const a = e.target.closest('[data-action]'); if (!a) return;
+    const fx = a.querySelector(':scope > .fx'); if (fx){ fx.classList.remove('zap'); void fx.offsetWidth; fx.classList.add('zap'); }
+    act(a.dataset.action, a.dataset.value);
+  });
+  document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('.conv[role="button"]'); if (r && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); r.click(); } });
+  document.addEventListener('animationend', e => { if (e.target.classList && e.target.classList.contains('zap')) e.target.classList.remove('zap'); });
+  let deb = 0;
+  $('#q').addEventListener('input', e => { clearTimeout(deb); const v = e.target.value.trim(); deb = setTimeout(() => act('search', v), 250); });
+  $('#searchForm').addEventListener('submit', e => { e.preventDefault(); act('search', $('#q').value.trim()); $('#q').blur(); });
+}
+
+window.ALRL_MESSAGES = Object.freeze({
+  update(p = {}){
+    if (p.user){ Object.assign(data.user, p.user);
+      const n = Number(data.user.notifications) || 0, b = $('#notifBadge'); b.hidden = n <= 0; b.textContent = n > 99 ? '99+' : String(n); }
+    if (Array.isArray(p.achievers)) data.achievers = p.achievers;      // optional: members ranked by the titles system
+    if (Array.isArray(p.filters) && p.filters.length) FILTERS = p.filters;
+    if (p.filter) data.filter = p.filter;
+    if (p.counts) data.counts = p.counts;
+    if (Array.isArray(p.conversations)) data.conversations = p.conversations;
+    renderChips(); renderList();
+  }
+});
+
+bind();
+applyLang();
+if (window.ALRL_MESSAGES_DATA) window.ALRL_MESSAGES.update(window.ALRL_MESSAGES_DATA);
+}
+</script>
+</body>
+</html>

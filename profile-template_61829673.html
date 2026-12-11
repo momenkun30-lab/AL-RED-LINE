@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — ملفي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — Profile screen (same identity as Home)
+   Black · Gold · Silver · Green — tuned for legibility
+   ========================================================== */
+:root{
+  --k0:#000;--k1:#050506;--k2:#0a0b0d;--k3:#111216;--k4:#181a1f;
+  --g:#d4af37;--g-hi:#f3d67c;--g-lo:#8c6a16;
+  --s:#c9cdd3;--s-hi:#f0f2f5;--s-lo:#9aa0a8;--s-dim:#4a4f57;
+  --n:#1fe07a;--n-hi:#8dffbf;--n-lo:#0b6e3c;
+  --line:rgba(196,200,206,.14);--line-2:rgba(196,200,206,.22);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,serif;
+  --bar-h:58px;--tab-h:0px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{min-height:100dvh;font-family:var(--font-ar);color:var(--s-hi);overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(120% 40% at 50% -6%,rgba(212,175,55,.10),transparent 62%),radial-gradient(90% 40% at 50% 108%,rgba(31,224,122,.05),transparent 70%),var(--k1)}
+html[lang="en"] body{font-family:var(--font-en)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir="ltr"] .flip-rtl{transform:scaleX(-1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.en{font-family:var(--font-en)}
+.app{max-width:520px;margin-inline:auto;min-height:100dvh;position:relative}
+
+/* ---------- App bar (identical to Home) ---------- */
+.appbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;
+  background:linear-gradient(180deg,rgba(5,5,6,.92),rgba(5,5,6,.8));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.appbar::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),rgba(196,200,206,.35),rgba(212,175,55,.55),transparent)}
+.ab-start,.ab-end{display:flex;align-items:center;gap:6px}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:6px 4px;direction:ltr;font:700 16.5px/1 var(--font-brand);letter-spacing:.12em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 30%,var(--s-hi) 45%,var(--g) 60%,var(--g-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{width:7px;height:7px;border-radius:50%;background:var(--n);animation:ping 2.4s ease-out infinite;flex:none}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2);transition:border-color .2s,transform .15s}
+.icon-btn .i{width:20px;height:20px}
+.icon-btn:hover{border-color:rgba(212,175,55,.55)}
+.icon-btn:active,.pill-btn:active,.avatar-btn:active{transform:scale(.94)}
+.pill-btn{height:38px;min-width:42px;padding-inline:10px;border-radius:999px;font:700 12.5px/1 var(--font-en);color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2)}
+.badge{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding-inline:5px;border-radius:999px;display:grid;place-items:center;
+  font:800 10.5px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 2px var(--k1),0 0 10px rgba(212,175,55,.6)}
+.avatar-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(var(--g),var(--n),var(--g-hi),var(--g))}
+.avatar-btn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24262b,#0b0c0e);font:700 12.5px/1 var(--font-en);color:var(--g-hi)}
+
+/* ---------- Page ---------- */
+.page{padding:calc(env(safe-area-inset-top) + 14px) 14px calc(var(--tab-h) + env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;gap:18px}
+.reveal{animation:rise .6s var(--ease) both;animation-delay:var(--d,0s)}
+
+/* card frame — same gradient frame as the Home hero */
+.frame{position:relative;border-radius:24px;padding:1px;background:linear-gradient(160deg,rgba(212,175,55,.55),rgba(196,200,206,.14) 30%,rgba(31,224,122,.14) 65%,rgba(212,175,55,.35))}
+.frame-body{position:relative;border-radius:23px;padding:18px 16px;background:linear-gradient(180deg,#101114 0%,#08090b 100%);overflow:hidden}
+.frame-body::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 40% at 50% 0%,rgba(212,175,55,.08),transparent 70%)}
+.frame-body>*{position:relative}
+
+/* ---------- Profile card ---------- */
+.me{display:flex;align-items:flex-start;gap:14px}
+.me-av{position:relative;flex:none;width:96px;height:96px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-lo));box-shadow:0 0 26px -8px rgba(212,175,55,.7)}
+.me-av .ph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:3px solid var(--k2);background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:700 26px/1 var(--font-en);color:var(--g-hi)}
+.me-av img{width:100%;height:100%;object-fit:cover;display:block}
+.cam{position:absolute;bottom:0;inset-inline-end:-2px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#070707;
+  background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 3px var(--k2),0 0 12px rgba(212,175,55,.6);transition:transform .15s}
+.cam .i{width:17px;height:17px;stroke-width:2.2}
+.cam:active{transform:scale(.92)}
+.me-txt{flex:1;display:flex;flex-direction:column;gap:7px;padding-top:4px}
+.name{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:800;line-height:1.35;color:var(--s-hi);overflow-wrap:anywhere}
+.vbadge{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;color:#06140c;background:var(--n);box-shadow:0 0 10px rgba(31,224,122,.6)}
+.vbadge .i{width:13px;height:13px;stroke-width:3.2}
+.email{font:500 14px/1.4 var(--font-en);color:var(--s);direction:ltr;text-align:start;overflow-wrap:anywhere}
+html[dir="rtl"] .email{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.3}
+.tag.gold{color:var(--g-hi);background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.55)}
+.tag.green{color:var(--n-hi);background:rgba(31,224,122,.08);border:1px solid rgba(31,224,122,.45)}
+.tag .en{font-weight:800;letter-spacing:.04em}
+.me-org{margin-top:14px;font:600 14px/1.6 var(--font-en);color:var(--g-hi)}
+.me-bio{margin-top:6px;font-size:14.5px;line-height:1.8;color:var(--s)}
+.me-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 12px;border-radius:999px;font-size:14.5px;font-weight:800;text-align:center;line-height:1.3;transition:transform .16s var(--ease),box-shadow .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn .i{width:19px;height:19px}
+.btn-gold{color:#070707;background:linear-gradient(180deg,var(--g-hi) 0%,var(--g) 55%,#b08a22 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 10px 24px -12px rgba(212,175,55,.75)}
+.btn-gold:hover{box-shadow:inset 0 1px 0 rgba(255,250,230,.55),0 0 26px -4px rgba(212,175,55,.75)}
+.btn-ghost{color:var(--s-hi);background:rgba(14,15,18,.9);border:1px solid var(--line-2)}
+.btn-ghost .i{color:var(--n)}
+.btn-ghost:hover{border-color:rgba(31,224,122,.5);box-shadow:0 0 22px -8px rgba(31,224,122,.6)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:78px;padding:10px 6px;border-radius:16px;text-align:center;
+  background:rgba(14,15,18,.9);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s}
+.stat:hover{border-color:rgba(212,175,55,.5);box-shadow:0 0 18px -8px rgba(212,175,55,.6)}
+.stat b{font:800 22px/1 var(--font-en);color:var(--g-hi)}
+.stat span{font-size:12.5px;font-weight:700;line-height:1.35;color:var(--s)}
+
+/* ---------- Identity tabs ---------- */
+.idtabs{display:flex;flex-wrap:wrap;gap:8px}
+.idtab{min-height:44px;padding:8px 18px;border-radius:999px;font-size:14px;font-weight:700;line-height:1.3;color:var(--s);background:rgba(17,18,22,.85);border:1px solid var(--line-2);transition:all .2s}
+.idtab:hover{color:var(--s-hi);border-color:rgba(212,175,55,.45)}
+.idtab[aria-selected="true"]{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi);box-shadow:0 0 16px -4px rgba(212,175,55,.65)}
+
+/* ---------- Identity card ---------- */
+.idhead{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.idhead-txt{display:flex;flex-direction:column;gap:6px}
+.idlabel{display:flex;align-items:center;gap:8px;font:700 12px/1.3 var(--font-en);letter-spacing:.2em;color:var(--g-hi);direction:ltr}
+html[dir="rtl"] .idlabel{flex-direction:row-reverse;justify-content:flex-end}
+.idlabel::after{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--g),var(--n))}
+.idno{font:800 15px/1.2 var(--font-en);letter-spacing:.08em;color:var(--s-hi);direction:ltr;text-align:start}
+html[dir="rtl"] .idno{text-align:right}
+.qr{flex:none;display:grid;place-items:center;width:92px;height:92px;padding:6px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px var(--g),0 0 18px -4px rgba(212,175,55,.6)}
+.qr img{width:100%;height:100%;image-rendering:pixelated;display:block}
+.notice{display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:12px 14px;border-radius:14px;font-size:13.5px;line-height:1.7;color:var(--g-hi);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.45)}
+.notice .i{width:20px;height:20px;margin-top:2px;color:var(--g)}
+.idperson{display:flex;align-items:flex-start;gap:14px;margin-top:16px}
+.id-av{flex:none;width:76px;height:76px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-lo))}
+.id-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--k2);background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:800 22px/1 var(--font-en);color:var(--g-hi)}
+.id-av img{width:100%;height:100%;object-fit:cover}
+.id-txt{flex:1;display:flex;flex-direction:column;gap:6px}
+.id-name{display:flex;align-items:center;gap:8px;font:800 19px/1.3 var(--font-en);color:var(--s-hi);overflow-wrap:anywhere}
+.id-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--s-lo)}
+.id-meta .handle{font:600 13.5px/1.4 var(--font-en);color:var(--s);direction:ltr}
+.id-meta .date{font:700 13.5px/1.4 var(--font-en);color:var(--s-hi)}
+.id-bio{font-size:14.5px;line-height:1.75;color:var(--s);overflow-wrap:anywhere}
+.status{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;border-radius:16px;background:linear-gradient(180deg,rgba(31,224,122,.07),rgba(31,224,122,.02));border:1px solid rgba(31,224,122,.38)}
+.status-ico{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 14px -2px rgba(212,175,55,.6)}
+.status-ico .i{width:20px;height:20px;stroke-width:2.2}
+.status-txt{display:flex;flex-direction:column;gap:4px}
+.status-k{font-size:12.5px;font-weight:700;color:var(--s-lo)}
+.status-k .en{letter-spacing:.08em;color:var(--n-hi)}
+.status-v{font-size:16.5px;font-weight:800;color:var(--s-hi);line-height:1.45}
+.hint{margin-top:16px;font-size:13px;line-height:1.7;color:var(--s-lo)}
+.hint b{color:var(--s-hi);font-weight:700}
+.titles{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:14px}
+.title{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;text-align:start;font-size:14px;font-weight:700;line-height:1.5;
+  color:var(--s-hi);background:rgba(14,15,18,.9);border:1px solid rgba(212,175,55,.45);transition:border-color .2s,box-shadow .2s}
+.title:hover{box-shadow:0 0 18px -8px rgba(212,175,55,.7)}
+.title .ti{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;color:var(--g-hi);background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4)}
+.title .ti .i{width:17px;height:17px}
+.title.green{border-color:rgba(31,224,122,.45)}
+.title.green .ti{color:var(--n);background:rgba(31,224,122,.08);border-color:rgba(31,224,122,.4)}
+.title .chev{width:17px;height:17px;margin-inline-start:auto;color:var(--s-lo)}
+
+/* ---------- Domains ---------- */
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sec-head h2{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:var(--s-hi)}
+.sec-head h2::before{content:"";width:3px;height:18px;border-radius:3px;background:linear-gradient(180deg,var(--g-hi),var(--n))}
+.sec-head h2 .en{font-size:15px;letter-spacing:.06em;color:var(--g-hi)}
+.count{flex:none;padding:5px 12px;border-radius:999px;font:800 13px/1.2 var(--font-en);color:var(--g-hi);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.45);direction:ltr}
+.sec-sub{margin-top:6px;font-size:13.5px;line-height:1.7;color:var(--s-lo)}
+.domains{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.domain{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:18px;text-align:start;background:linear-gradient(180deg,rgba(24,26,31,.9),rgba(10,11,13,.95));
+  border:1px solid rgba(212,175,55,.4);transition:border-color .2s,box-shadow .2s,transform .15s}
+.domain:hover{box-shadow:0 0 22px -10px rgba(212,175,55,.7)}
+.domain:active{transform:scale(.99)}
+.domain.green{border-color:rgba(31,224,122,.4)}
+.d-ico{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:15px;color:var(--g-hi);background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.45)}
+.domain.green .d-ico{color:var(--n);background:rgba(31,224,122,.08);border-color:rgba(31,224,122,.45)}
+.d-ico .i{width:26px;height:26px}
+.d-txt{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.d-name{font-size:16.5px;font-weight:800;color:var(--s-hi)}
+.d-name .en{color:var(--g-hi)}
+.d-desc{font-size:13.5px;line-height:1.65;color:var(--s)}
+.domain .chev{width:18px;height:18px;color:var(--s-lo)}
+
+/* ================= Profile top: cover · photo · full name · featured title · honors ================= */
+.cover{position:relative;margin:-18px -16px 0;height:clamp(132px,40vw,186px);border-radius:23px 23px 0 0;overflow:hidden;
+  background:radial-gradient(60% 95% at 88% 8%,rgba(212,175,55,.3),transparent 62%),radial-gradient(55% 85% at 10% 96%,rgba(31,224,122,.2),transparent 66%),
+             radial-gradient(40% 60% at 50% 40%,rgba(196,200,206,.08),transparent 70%),linear-gradient(135deg,#17181c,#060607 58%,#0d0e11)}
+.cover::before{content:"";position:absolute;inset:0;opacity:.22;background-image:radial-gradient(rgba(240,242,245,.75) .6px,transparent 1.1px);background-size:20px 20px;
+  -webkit-mask-image:linear-gradient(160deg,#000,transparent 75%);mask-image:linear-gradient(160deg,#000,transparent 75%)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.75),rgba(31,224,122,.55),rgba(240,242,245,.5),rgba(212,175,55,.75),transparent) bottom/100% 1px no-repeat,
+             linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,transparent 52%,rgba(8,9,11,.82))}
+.cover-btn{position:absolute;z-index:2;top:12px;inset-inline-end:12px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--g-hi);
+  background:rgba(5,5,6,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.5);box-shadow:0 0 14px -4px rgba(212,175,55,.6);transition:transform .15s}
+.cover-btn .i{width:18px;height:18px}
+.cover-btn:active{transform:scale(.92)}
+
+.me{gap:14px}
+.me{--av-s:110px}
+.me-av{width:110px;height:110px;margin-top:0;padding:4px;background:none;isolation:isolate;
+  box-shadow:0 0 0 4px #0b0c0e,0 0 34px -6px rgba(212,175,55,.75),0 14px 30px -14px rgba(0,0,0,.95)}
+.av-ring{position:absolute;inset:0;z-index:-1;border-radius:50%;overflow:hidden}
+.av-ring::before{content:"";position:absolute;inset:-25%;animation:spin 9s linear infinite;
+  background:conic-gradient(from 0deg,var(--g-hi),#fff6d6 8%,var(--g) 18%,var(--g-lo) 28%,var(--s-hi) 40%,#6b7078 50%,var(--n) 62%,var(--n-lo) 72%,var(--g) 84%,var(--g-hi))}
+.me-av .ph{border-width:3px}
+.me-av .cam{bottom:2px;inset-inline-end:0}
+.me-txt{gap:0;padding-top:10px}
+.me .name{display:block;font-size:20px;line-height:1.45}
+.me .name .vbadge{display:inline-grid;vertical-align:-4px;margin-inline-start:8px}
+
+/* titles & achievements */
+.honors{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.hn-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hn-head h2{display:flex;align-items:center;gap:10px;font-size:16.5px;font-weight:800;color:var(--s-hi)}
+.hn-head h2::before{content:"";width:3px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--g-hi),var(--n))}
+.hn-filter{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.hn-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--s);
+  background:rgba(17,18,22,.85);border:1px solid var(--line-2);transition:all .2s}
+.hn-chip b{font:800 12px/1 var(--font-en);color:var(--s-lo)}
+.hn-chip[aria-pressed="true"]{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi);box-shadow:0 0 14px -4px rgba(212,175,55,.65)}
+.hn-chip[aria-pressed="true"] b{color:#3a2c07}
+.hn-grid{display:flex;flex-direction:column;gap:16px;margin-top:14px}
+.hn{--m1:var(--g-hi);--m2:var(--g);--m3:var(--g-lo);--bd:rgba(212,175,55,.5);--glow:rgba(212,175,55,.45);
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 12px;border-radius:18px;text-align:center;overflow:hidden;
+  background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--m2) 14%,transparent),transparent 70%),linear-gradient(180deg,#141519,#08090b);
+  border:1px solid var(--bd);transition:transform .16s var(--ease),box-shadow .25s}
+.hn:hover{box-shadow:0 0 22px -8px var(--glow)}
+.hn:active{transform:scale(.97)}
+.hn.t-silver{--m1:#fbfcfd;--m2:#c9cdd3;--m3:#6b7078;--bd:rgba(196,200,206,.4);--glow:rgba(236,238,241,.3)}
+.hn.t-emerald{--m1:#b8ffd9;--m2:#1fe07a;--m3:#0b6e3c;--bd:rgba(31,224,122,.45);--glow:rgba(31,224,122,.45)}
+.hn.t-legend{--m1:var(--g-hi);--m2:var(--n);--m3:var(--s);--bd:rgba(212,175,55,.6);--glow:rgba(212,175,55,.55)}
+.hn-medal{position:relative;display:grid;place-items:center;width:50px;height:50px;color:var(--m1);
+  background:conic-gradient(from 210deg,var(--m3),var(--m1),#fffaf0,var(--m2),var(--m3),var(--m1),var(--m3));border-radius:50%;filter:drop-shadow(0 0 8px var(--glow))}
+.hn-medal::before{content:"";position:absolute;inset:2.5px;border-radius:inherit;clip-path:inherit;background:radial-gradient(circle at 35% 28%,#2a2c31,#0a0b0d 70%)}
+.hn-medal .i{position:relative;width:22px;height:22px}
+.hn.k-title .hn-medal,.hn.k-title .hn-medal::before{border-radius:0;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+.hn-label{font-size:13.5px;font-weight:800;line-height:1.5;color:var(--s-hi);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.hn-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 6px;font-size:11.5px;font-weight:700;color:var(--s-lo)}
+.hn-kind{padding:2px 8px;border-radius:999px;color:var(--m1);border:1px solid var(--bd);background:rgba(0,0,0,.35)}
+.hn-meta bdi{font:700 11.5px/1.3 var(--font-en);color:var(--s)}
+.hn-empty{margin-top:12px;padding:14px;border-radius:14px;text-align:center;font-size:13.5px;line-height:1.7;color:var(--s-lo);border:1px dashed var(--line-2)}
+.hn-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:10px;border-radius:999px;font-size:13.5px;font-weight:800;color:var(--g-hi);
+  background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.45)}
+.me-info{display:flex;flex-direction:column;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.me-info .email{font-size:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes metalShift{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+@keyframes crestShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+html[dir="rtl"] .crest-plate::after{animation-name:crestShineR}
+@keyframes crestShineR{0%,55%{transform:translateX(130%)}85%,100%{transform:translateX(-130%)}}
+@media (max-width:350px){
+  .cover{margin:-16px -12px 0}.me{gap:10px}.me{--av-s:92px}.me .name{font-size:17.5px}
+  .crest-medal{width:36px;height:36px}.crest-medal .i{width:18px;height:18px}.crest-plate{padding-inline:20px 16px;margin-inline-start:-14px}.crest-txt{font-size:13.5px}
+  .hn-grid{gap:14px}.hn{padding:12px 8px 10px}.hn-label{font-size:12.5px}}
+
+
+/* ================= Family tree ================= */
+.fam .sec-head{align-items:center}
+.ft-h3{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--s-hi)}
+.ft-h3::before{content:"";width:3px;height:15px;border-radius:3px;background:linear-gradient(180deg,var(--g-hi),var(--n))}
+.ft-n{margin-inline-start:auto;font:800 12px/1 var(--font-en);color:var(--g-hi)}
+.ft-block{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ft-block .ft-h3{margin-bottom:10px}
+
+/* person node */
+.pn{--av:52px;--m1:var(--s);--m2:var(--s-lo);--ring:conic-gradient(from 200deg,#3a3d43,var(--s),#6b7078,var(--s-hi),#3a3d43);
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
+.pn.t-gold{--m1:var(--g-hi);--m2:var(--g);--ring:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),#fffaf0,var(--g),var(--g-lo))}
+.pn.t-silver{--m1:#fbfcfd;--m2:#c9cdd3;--ring:conic-gradient(from 200deg,#6b7078,#fbfcfd,#c9cdd3,#fbfcfd,#6b7078)}
+.pn.t-emerald{--m1:#b8ffd9;--m2:var(--n);--ring:conic-gradient(from 200deg,var(--n-lo),#b8ffd9,var(--n),#b8ffd9,var(--n-lo))}
+.pn.t-legend{--m1:var(--g-hi);--m2:var(--n);--ring:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),#fffaf0,var(--s-hi),var(--n),var(--g),var(--g-lo))}
+.pn-main{display:flex;flex-direction:column;align-items:center;gap:5px;max-width:100%;min-width:0;padding:2px;border-radius:14px;transition:transform .15s var(--ease)}
+button.pn-main:active{transform:scale(.96)}
+.pn-av{flex:none;width:var(--av);height:var(--av);border-radius:50%;padding:2px;background:var(--ring);box-shadow:0 0 16px -6px var(--m1),0 6px 14px -8px rgba(0,0,0,.9)}
+.pn-av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid var(--k2);
+  background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:700 calc(var(--av)*.3)/1 var(--font-en);color:var(--g-hi)}
+.pn-av img{width:100%;height:100%;object-fit:cover;display:block}
+.pn-av .i{width:44%;height:44%;color:var(--s-lo)}
+.pn-name{max-width:100%;font-size:12px;font-weight:800;line-height:1.4;color:var(--s-hi);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pn-rel{font-size:10.5px;font-weight:700;line-height:1.3;color:var(--s-lo)}
+.pn-note{font-size:10px;line-height:1.35;color:var(--s-lo)}
+.pn.is-root{--av:80px}
+.pn.is-root .pn-av{padding:3px;box-shadow:0 0 0 3px #0b0c0e,0 0 30px -4px rgba(212,175,55,.75)}
+.pn.is-root .pn-name{font-size:15px}
+.pn.is-root .pn-rel{color:var(--g-hi)}
+.pn.sz-s{--av:42px}
+.pn.sz-s .pn-name{font-size:10.5px}
+.pn.sz-s .pn-rel{font-size:9.5px}
+.pn.is-empty .pn-av{background:none;border:1.5px dashed var(--s-dim);box-shadow:none}
+.pn.is-empty .pn-av>span{border:0;background:rgba(17,18,22,.6)}
+.pn.is-empty .pn-name{color:var(--s-lo);font-weight:700}
+.pn.is-private .pn-name{color:var(--s-lo)}
+.pn-add{margin-top:2px;padding:3px 10px;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--n-hi);border:1px solid rgba(31,224,122,.45);background:rgba(31,224,122,.06)}
+/* title badge on a family member — only real titles from their own account */
+.tb{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px 3px 3px;border-radius:999px;text-align:start;
+  font-size:10.5px;font-weight:800;line-height:1.3;color:var(--m1);border:1px solid var(--m2);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.35));box-shadow:0 0 12px -5px var(--m1),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .15s}
+.tb:active{transform:scale(.95)}
+.tb>i{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;color:#130d02;background:radial-gradient(circle at 35% 30%,#fffaf0,var(--m1) 40%,var(--m2))}
+.tb>i .i{width:10px;height:10px;stroke-width:2.4}
+.tb>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+
+/* royal title chips inside person cards: full width, slimmer wings, up to 3 lines */
+.pn .rf-chip{display:flex;width:100%;--ww:13px;--wh:28px;--wo:7px}
+.pn .rf-chip .rf-in{gap:4px;padding:4px 7px 4px 5px}
+.pn .rf-chip .rf-hi{width:11px;height:9.6px}
+.pn .rf-chip .rf-txt{font-size:10.5px;-webkit-line-clamp:3}
+/* a member who holds a title: medal on the photo (the title itself is listed as a banner) */
+.pn-av{position:relative}
+.pn-medal{position:absolute;z-index:2;bottom:-3px;inset-inline-start:-4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#160f02;
+  background:radial-gradient(circle at 34% 28%,#fffaf0,var(--g-hi) 38%,var(--g) 66%,var(--g-lo));box-shadow:0 0 0 2px #0a0b0d,0 0 10px rgba(243,214,124,.7)}
+.pn-medal .i{width:12px;height:12px;stroke-width:2.4}
+.pn.sz-s .pn-medal{width:17px;height:17px}.pn.sz-s .pn-medal .i{width:10px;height:10px}
+.ft-flist{display:flex;flex-direction:column;gap:14px}
+.ft-fitem{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#121317,#08090b);border:1px solid var(--line-2)}
+.ft-fitem.is-pending{opacity:.75}
+.ft-frow{display:flex;align-items:center;gap:10px}
+.pn.pn-row{flex:1;flex-direction:row;align-items:center;--av:48px}
+.pn.pn-row .pn-main{flex-direction:row;align-items:center;gap:10px;text-align:start}
+.pn.pn-row .pn-name{font-size:14px}
+.ft-fadd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:16px;font-size:13.5px;font-weight:800;color:var(--n-hi);border:1.5px dashed rgba(31,224,122,.45);background:rgba(31,224,122,.04)}
+.ft-fadd .i{width:18px;height:18px}
+.ft-fadd b{font:800 12px/1 var(--font-en);padding:3px 8px;border-radius:999px;background:rgba(31,224,122,.14)}
+#honors .rf-banner,#ftAchv .rf-banner,.ft-fitem .rf-banner,.titles .rf-banner{margin-inline:-6px;width:calc(100% + 12px)}
+/* compact tree (profile view) */
+.ft-mini{--gap:24px;display:flex;flex-direction:column;align-items:center;gap:var(--gap);margin-top:16px}
+.ft-mini .ln{position:absolute;pointer-events:none;background:var(--lc,rgba(212,175,55,.6))}
+.ft-root{position:relative}
+.ft-root>.pn::after{content:"";position:absolute;left:50%;bottom:calc(var(--gap) / -2);width:1.5px;height:calc(var(--gap) / 2);transform:translateX(-50%);background:linear-gradient(180deg,var(--g-hi),rgba(212,175,55,.6))}
+.ft-sides{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.ft-sides::before{content:"";position:absolute;top:calc(var(--gap) / -2);inset-inline:25%;height:1.5px;background:linear-gradient(90deg,rgba(31,224,122,.7),var(--g-hi) 50%,rgba(212,175,55,.7))}
+html[dir="ltr"] .ft-sides::before{background:linear-gradient(90deg,rgba(212,175,55,.7),var(--g-hi) 50%,rgba(31,224,122,.7))}
+.ft-side{--lc:rgba(212,175,55,.65);position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--gap);min-width:0}
+.ft-side.mat{--lc:rgba(31,224,122,.6)}
+.ft-side>.pn::before,.ft-pair>.pn::before{content:"";position:absolute;left:50%;top:calc(var(--gap) / -2);width:1.5px;height:calc(var(--gap) / 2);transform:translateX(-50%);background:var(--lc)}
+.ft-side>.pn.has-pair::after{content:"";position:absolute;left:50%;bottom:calc(var(--gap) / -2);width:1.5px;height:calc(var(--gap) / 2);transform:translateX(-50%);background:var(--lc)}
+.ft-pair{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.ft-pair::before{content:"";position:absolute;top:calc(var(--gap) / -2);inset-inline:25%;height:1.5px;background:var(--lc)}
+.ft-cap{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:var(--s-lo);margin-bottom:-14px}
+.ft-side.pat .ft-cap{color:var(--g-hi)} .ft-side.mat .ft-cap{color:var(--n-hi)}
+
+/* branch counters → open the explorer at that branch */
+.ft-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.ft-br{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:66px;padding:8px 4px;border-radius:14px;text-align:center;
+  background:rgba(14,15,18,.9);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s,transform .15s}
+.ft-br:active{transform:scale(.97)}
+.ft-br:hover{border-color:rgba(212,175,55,.5);box-shadow:0 0 16px -8px rgba(212,175,55,.6)}
+.ft-br b{font:800 19px/1 var(--font-en);color:var(--g-hi)}
+.ft-br span{font-size:11.5px;font-weight:700;line-height:1.35;color:var(--s)}
+.ft-br.mat b{color:var(--n-hi)}
+
+/* horizontal rails (achievers, friends) */
+.ft-scroll{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:4px 2px 6px;margin-inline:-2px;scrollbar-width:none}
+.ft-scroll::-webkit-scrollbar{display:none}
+.ft-card{flex:none;width:122px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 8px;border-radius:18px;
+  background:radial-gradient(90% 55% at 50% 0%,rgba(212,175,55,.09),transparent 70%),linear-gradient(180deg,#141519,#08090b);border:1px solid var(--line-2)}
+.ft-card.t-gold,.ft-card.t-legend{border-color:rgba(212,175,55,.5)}
+.ft-card.t-emerald{border-color:rgba(31,224,122,.45)}
+.ft-card.t-silver{border-color:rgba(196,200,206,.4)}
+.ft-card.is-empty{justify-content:center;min-height:150px;border-style:dashed;color:var(--n-hi);font-size:12px;font-weight:800;background:rgba(17,18,22,.5)}
+.ft-card.is-empty .i{width:26px;height:26px}
+.ft-card.is-pending{opacity:.72}
+.ft-ctl{display:flex;gap:6px}
+.ft-ctl button{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--s);background:rgba(17,18,22,.9);border:1px solid var(--line-2)}
+.ft-ctl button .i{width:15px;height:15px}
+.ft-ctl button.rm{color:var(--g-hi);border-color:rgba(212,175,55,.45)}
+.ft-pend{font-size:10.5px;font-weight:800;color:var(--g-hi)}
+.ft-explore{width:100%;margin-top:16px}
+.ft-famlink{width:100%;margin-top:12px;color:var(--n-hi);border-color:rgba(31,224,122,.45)}
+.ft-req{display:flex;flex-direction:column;gap:8px}
+.ft-rq{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(212,175,55,.06);border:1px solid rgba(212,175,55,.4)}
+.ft-rq .pn{--av:42px;flex:none}
+.ft-rq-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.5;color:var(--s)}
+.ft-rq-txt b{font-size:13px;color:var(--s-hi);overflow-wrap:anywhere}
+.ft-rq-act{display:flex;flex-direction:column;gap:6px}
+.ft-rq-act button{min-height:34px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:800}
+.ft-rq-act .ok{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g))}
+.ft-rq-act .no{color:var(--s);border:1px solid var(--line-2);background:rgba(17,18,22,.9)}
+.ft-pet{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#141519,#08090b);border:1px solid rgba(31,224,122,.38)}
+.ft-pet-ph{flex:none;display:grid;place-items:center;width:64px;height:64px;border-radius:20px;overflow:hidden;color:var(--n);
+  background:radial-gradient(circle at 35% 30%,#1b2a22,#08090b 75%);border:1.5px solid rgba(31,224,122,.5);box-shadow:0 0 18px -8px rgba(31,224,122,.7)}
+.ft-pet-ph img{width:100%;height:100%;object-fit:cover}
+.ft-pet-ph .i{width:30px;height:30px}
+.ft-pet-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.ft-pet-txt b{font-size:16px;font-weight:800;color:var(--s-hi);overflow-wrap:anywhere}
+.ft-pet-txt span{font-size:12.5px;color:var(--s)}
+.ft-pet-add{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:16px;font-size:13.5px;font-weight:800;color:var(--n-hi);border:1.5px dashed rgba(31,224,122,.45);background:rgba(31,224,122,.04)}
+.ft-pet-add .i{width:20px;height:20px}
+
+/* ================= Full family tree explorer ================= */
+.ftx{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;max-width:520px;margin-inline:auto;
+  background:radial-gradient(80% 45% at 50% 0%,rgba(212,175,55,.09),transparent 70%),radial-gradient(70% 45% at 50% 100%,rgba(31,224,122,.07),transparent 70%),#030304;animation:ftxIn .28s var(--ease)}
+@keyframes ftxIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.ftx-bar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px;border-bottom:1px solid var(--line)}
+.ftx-title{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ftx-title b{font-size:15px;font-weight:800;color:var(--g-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftx-title small{font-size:11px;color:var(--s-lo);line-height:1.4}
+.ftx-jump{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.ftx-jump::-webkit-scrollbar{display:none}
+.ftx-jump button{flex:none;min-height:34px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;color:var(--s);background:rgba(17,18,22,.85);border:1px solid var(--line-2)}
+.ftx-jump button b{font:800 11px/1 var(--font-en);color:var(--g-hi);margin-inline-start:4px}
+.ftx-view{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.ftx-view.dragging{cursor:grabbing}
+.ftx-world{position:absolute;top:0;left:0;transform-origin:0 0;width:max-content;padding:36px 48px 140px;will-change:transform}
+.ftx-lines{position:absolute;top:0;left:0;overflow:visible;pointer-events:none}
+.ftx-bands{display:flex;flex-direction:column;align-items:center;gap:54px}
+.xb{display:flex;flex-direction:column;align-items:center;gap:14px}
+.xb-h{padding:5px 14px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--g-hi);border:1px solid rgba(212,175,55,.42);background:rgba(10,10,12,.9)}
+.xb-row{display:flex;align-items:flex-start;justify-content:center;gap:22px}
+.xc{display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 14px 16px;border-radius:22px;background:rgba(12,13,16,.72);border:1px solid var(--line-2)}
+.xc.pat{border-color:rgba(212,175,55,.42)} .xc.mat{border-color:rgba(31,224,122,.4)} .xc.dsc{border-color:rgba(196,200,206,.3)}
+.xc-h{max-width:280px;font-size:11.5px;font-weight:700;line-height:1.55;text-align:center;color:var(--s)}
+.xc.pat .xc-h b{color:var(--g-hi)} .xc.mat .xc-h b{color:var(--n-hi)}
+.xc-row{display:flex;align-items:flex-start;justify-content:center;gap:14px}
+.xc-kids{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:6px}
+.ftx .pn{width:100px}
+.ftx .pn.is-root{width:170px}
+.ftx-zoom{position:absolute;z-index:2;bottom:calc(env(safe-area-inset-bottom) + 18px);inset-inline-start:14px;display:flex;flex-direction:column;gap:8px}
+.ftx-zoom .icon-btn{width:44px;height:44px;background:rgba(10,11,13,.92);border-color:rgba(212,175,55,.45)}
+.pn.hl .pn-av{animation:hl 1.4s var(--ease) 2}
+@keyframes hl{50%{box-shadow:0 0 0 4px rgba(243,214,124,.45),0 0 30px rgba(243,214,124,.8)}}
+@media (max-width:350px){.ft-mini{--gap:20px}.pn.sz-s{--av:38px}.pn.is-root{--av:70px}.ft-br span{font-size:10.5px}.ft-card{width:112px}}
+
+/* ================= Posts · photos · reels ================= */
+.media-sec .sec-head{align-items:center}
+.link-btn{font-size:13.5px;font-weight:800;color:var(--g-hi);padding:6px 4px}
+.pf-posts{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.pf-post{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px;border-radius:18px;text-align:start;background:linear-gradient(180deg,#121317,#08090b);border:1px solid var(--line-2);transition:border-color .2s,transform .15s}
+.pf-post:active{transform:scale(.99)}
+.pf-post:hover{border-color:rgba(212,175,55,.45)}
+.pf-post-txt{font-size:14.5px;line-height:1.8;color:var(--s-hi);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.pf-post-media{position:relative;width:100%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#0b0c0e;border:1px solid var(--line)}
+.pf-post-media img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-post-meta{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:700;color:var(--s-lo)}
+.pf-post-meta b{font:700 12px/1 var(--font-en);color:var(--s)}
+.pf-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px}
+.pf-tile{position:relative;display:block;width:100%;padding-top:100%;border-radius:12px;overflow:hidden;background:#0b0c0e;border:1px solid var(--line)}
+.pf-grid.reels .pf-tile{padding-top:177.78%}
+.pf-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.75));pointer-events:none}
+.pf-tile .play{position:absolute;z-index:1;top:8px;inset-inline-end:8px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--n-hi);background:rgba(0,0,0,.55);border:1px solid rgba(31,224,122,.5)}
+.pf-tile .play .i{width:12px;height:12px;fill:currentColor}
+.pf-tile .views{position:absolute;z-index:1;bottom:7px;inset-inline-start:8px;font:700 11px/1 var(--font-en);color:#fff}
+
+/* ================= Profile hero title frame (built from the shared royal titles) ================= */
+.me{display:block}
+.me .me-av{position:relative;z-index:6;margin-inline-start:0}
+.frame-body:has(.plaque){overflow:visible}
+.plaque{--hd-off:15px;position:relative;z-index:2;margin:calc(var(--av-s,118px) * -.36) -26px 0}
+.plaque.rf-hero{width:auto;max-width:none}
+.plaque .rf-rim{width:100%}
+.pq-head{position:relative;z-index:3;min-height:calc(var(--av-s,118px) * .36 - 12px);padding-inline-start:calc(var(--av-s,118px) - var(--hd-off));display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.me .pq-name{display:block;font-size:19px;line-height:1.45;color:var(--s-hi)}
+#meName{background:linear-gradient(90deg,#fff6d6,#f3d67c 18%,#fffaf0 34%,#f0f2f5 50%,#b8ffd9 66%,#f3d67c 82%,#fff6d6);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rfText 10s linear infinite;filter:drop-shadow(0 0 8px rgba(243,214,124,.35)) drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+.me .pq-name .vbadge{display:inline-grid;vertical-align:-4px;margin-inline-start:8px}
+.pq-title{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:2px 0;text-align:start}
+.pq-title .rf-hi{width:16px;height:14px}
+.pq-title .rf-txt{font-size:15.5px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+html[lang="en"] .pq-title .rf-txt{font-family:var(--font-brand);letter-spacing:.03em}
+.pq-ach{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px;padding:9px 8px 2px;border-top:1px solid var(--acc)}
+.pq-rank{flex:none;font:700 40px/.95 var(--font-brand);background:linear-gradient(180deg,#fffaf0,var(--t2) 40%,#d4af37 62%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px var(--glow)) drop-shadow(0 2px 0 rgba(0,0,0,.9))}
+.pq-ach .rf-txt{min-width:0;font-size:14.5px;font-weight:800;line-height:1.55;text-align:center;overflow-wrap:anywhere}
+html[lang="en"] .pq-ach .rf-txt{font-family:var(--font-brand);letter-spacing:.02em}
+.pq-foot{position:relative;z-index:3;display:grid;grid-template-columns:1fr var(--ss) 1fr;align-items:center;gap:10px;margin:8px -16px 0;padding:8px 16px 9px;
+  background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6));border-top:1px solid var(--acc)}
+.pq-foot span{display:inline-flex;align-items:center;gap:6px;font:700 12.5px/1 var(--font-en);color:var(--g-hi)}
+.pq-foot span:last-child{justify-self:end}
+.pq-foot .i{width:15px;height:15px;color:var(--g)}
+.pq-foot .rf-hi{width:15px;height:13px}
+.plaque.rf-plain .rf-deco{display:none}
+.plaque.rf-plain{--wo:6px;--ho:0px;--so:0px;--bw:3px}
+.plaque.rf-plain .pq-head{padding-bottom:12px}
+@media (max-width:350px){.plaque{--hd-off:9px;margin-inline:-20px}.me .pq-name{font-size:16.5px}.pq-title .rf-txt{font-size:14px}.pq-rank{font-size:34px}.pq-ach .rf-txt{font-size:13.5px}.pq-foot{margin-inline:-12px;padding-inline:12px}}
+/* ================= Top of the profile: cover → photo (overlapping both) → royal frame, as one piece ================= */
+.page{padding-top:calc(env(safe-area-inset-top) + 12px)}
+.me{position:relative;--cv:clamp(150px,44vw,210px)}
+.pf-cover{position:relative;z-index:1;margin:-18px -16px 0;height:var(--cv);border-radius:23px 23px 0 0;overflow:hidden;
+  background:radial-gradient(60% 95% at 88% 8%,rgba(212,175,55,.32),transparent 62%),radial-gradient(55% 85% at 10% 96%,rgba(31,224,122,.22),transparent 66%),linear-gradient(135deg,#17181c,#060607 58%,#0d0e11)}
+.pf-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pf-cover::before{content:"";position:absolute;inset:8px 8px 10px;z-index:1;border:1px solid rgba(243,214,124,.38);border-radius:17px 17px 6px 6px;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+.pf-cover::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.85),rgba(31,224,122,.6),rgba(240,242,245,.6),rgba(212,175,55,.85),transparent) bottom/100% 2px no-repeat,
+             linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 55%,rgba(8,9,11,.7))}
+.cv-heart{position:absolute;z-index:2;top:3px;width:15px;height:13px;line-height:0;filter:drop-shadow(0 0 5px rgba(243,214,124,.7))}
+.cv-heart svg{width:100%;height:100%}
+.cv-heart.l{left:3px} .cv-heart.r{right:3px}
+.home-btn{position:absolute;z-index:3;top:14px;left:14px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--g-hi);
+  background:rgba(5,5,6,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(212,175,55,.55);box-shadow:0 0 14px -4px rgba(212,175,55,.6);transition:transform .15s}
+.home-btn .i{width:18px;height:18px}
+.home-btn:active{transform:scale(.9)}
+.pf-cover .cover-btn{position:absolute;z-index:3;inset:auto auto 16px 14px;display:inline-flex;align-items:center;gap:6px;width:auto;height:34px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:800}
+.pf-cover .cover-btn .i{width:16px;height:16px}
+/* the photo: far right, upper half on the cover, lower half inside the frame */
+.me .me-av{position:absolute;z-index:6;top:calc(var(--cv) - 18px - var(--av-s) / 2);inset-inline-start:2px;margin:0;width:var(--av-s);height:var(--av-s);padding:3px;
+  box-shadow:0 0 0 4px #0b0c0e,0 0 30px -6px rgba(212,175,55,.8),0 14px 28px -14px rgba(0,0,0,.95)}
+.me .me-av .cam{width:32px;height:32px;bottom:0;inset-inline-end:-2px}
+.me .me-av .cam .i{width:16px;height:16px}
+.plaque{position:relative;z-index:2;margin:-6px -26px 0}
+.plaque .rf-in{overflow:hidden}
+.plaque .pq-head{display:flex;flex-direction:row;align-items:flex-start;min-height:calc(var(--av-s) / 2 - 16px);padding-inline-start:calc(var(--av-s) - 12px);padding-top:0}
+.pq-id{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+html[dir="rtl"] #mePlaque > .rf-heart.c2,html[dir="ltr"] #mePlaque > .rf-heart.c1{display:none}   /* that corner sits under the photo */
+.pf-short{display:flex;gap:8px;overflow-x:auto;margin:24px -2px 0;padding:2px;scrollbar-width:none}
+.pf-short::-webkit-scrollbar{display:none}
+.sc{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 10px;border-radius:999px;font-size:13px;font-weight:700;color:var(--s-hi);
+  background:linear-gradient(180deg,rgba(24,26,31,.9),rgba(8,9,11,.95));border:1px solid rgba(212,175,55,.42);box-shadow:0 0 14px -8px rgba(212,175,55,.7);transition:transform .15s}
+.sc:active{transform:scale(.96)}
+.sc .i{width:18px;height:18px;color:var(--g-hi)}
+.sc small{font-size:11px;font-weight:800;color:var(--g-hi)}
+.sc.fam{border-color:rgba(31,224,122,.45)} .sc.fam .i,.sc.fam small{color:var(--n-hi)}
+@media (max-width:350px){.me{--cv:clamp(140px,44vw,170px)}.pf-cover{margin:-16px -12px 0}.plaque{margin:-6px -20px 0}.plaque .pq-head{padding-inline-start:calc(var(--av-s) - 4px)}
+  .pf-cover .cover-btn span{display:none}.pf-cover .cover-btn{width:34px;padding:0;justify-content:center}}
+/* @shared titles.css */
+/* ================= ALRL royal titles — one identity everywhere ================= */
+.rf{--bw:4px;--rad:16px;--ww:24px;--wh:56px;--wo:12px;--hs:16px;--ho:7px;--ss:28px;--so:12px;
+  --rim:linear-gradient(155deg,#7a5a10,#f3d67c 16%,#fffaf0 24%,#d4af37 38%,#6b4f0e 54%,#f3d67c 70%,#fff6d6 78%,#a07d1c);
+  --acc:rgba(243,214,124,.4);--glow:rgba(212,175,55,.5);--t1:#fffaf0;--t2:#f3d67c;
+  position:relative;display:inline-flex;max-width:100%;padding:var(--ho) var(--wo) var(--so);isolation:isolate;text-align:center;vertical-align:middle;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+button.rf:active{transform:scale(.97)}
+/* tiers: metal & luxury */
+.rf.t-legend{--rim:linear-gradient(155deg,#7a5a10,#fff6d6 14%,#d4af37 26%,#8dffbf 38%,#0b6e3c 48%,#f3d67c 62%,#fffaf0 72%,#d4af37 84%,#6b4f0e);--glow:rgba(243,214,124,.62);--acc:rgba(141,255,191,.5)}
+.rf.t-emerald{--rim:linear-gradient(155deg,#3a3d43,#f0f2f5 18%,#8dffbf 32%,#0b6e3c 46%,#c9cdd3 62%,#1fe07a 76%,#3a3d43);--glow:rgba(31,224,122,.5);--acc:rgba(141,255,191,.42);--t2:#8dffbf}
+.rf.t-silver{--rim:linear-gradient(155deg,#3a3d43,#fbfcfd 20%,#9aa0a8 40%,#e6e9ee 60%,#5a5f67 80%,#f0f2f5);--glow:rgba(236,238,241,.36);--acc:rgba(236,238,241,.34);--t2:#e6e9ee}
+/* templates: inner accent per kind */
+.rf.k-scientific{--acc:rgba(141,255,191,.5)} .rf.k-geo{--acc:rgba(31,224,122,.5)} .rf.k-time{--acc:rgba(236,238,241,.45)} .rf.k-institution{--acc:rgba(236,238,241,.38)}
+/* thick metal rim with depth + moving reflection */
+.rf-rim{position:relative;z-index:1;display:block;flex:1;min-width:0;border-radius:var(--rad);padding:var(--bw);background:var(--rim);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 18px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+.rf-rim::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:var(--bw);pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:rfShine 6s ease-in-out infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rf.k-historical .rf-rim{box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 0 3px rgba(243,214,124,.35),0 0 20px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+@keyframes rfShine{0%,45%{background-position:120% 0}80%,100%{background-position:-30% 0}}
+.rf-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;border-radius:calc(var(--rad) - var(--bw));padding:10px 10px calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 4px);
+  background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--glow) 35%,transparent),transparent 70%),linear-gradient(180deg,#121317,#050506);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 3px 8px rgba(0,0,0,.85)}
+.rf-in::before{content:"";position:absolute;inset:4px;border-radius:calc(var(--rad) - var(--bw) - 3px);border:1px solid var(--acc);pointer-events:none}
+/* ornaments live on the edges, never over the text */
+.rf-deco{position:absolute;pointer-events:none;line-height:0}
+.rf-deco svg{width:100%;height:100%;overflow:visible}
+.rf-wing{z-index:2;top:50%;width:var(--ww);height:var(--wh);filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px var(--glow))}
+.rf-wing.l{left:0;transform:translateY(-50%)} .rf-wing.r{right:0;transform:translateY(-50%) scaleX(-1)}
+.rf-heart{z-index:4;width:var(--hs);height:calc(var(--hs) * .875);filter:drop-shadow(0 2px 2px rgba(0,0,0,.8)) drop-shadow(0 0 6px var(--glow))}
+.rf-heart.top{top:0;left:50%;transform:translateX(-50%)}
+.rf-heart.corner{width:13px;height:11.4px}
+.rf-heart.c1{top:calc(var(--ho) - 4px);left:calc(var(--wo) - 4px)} .rf-heart.c2{top:calc(var(--ho) - 4px);right:calc(var(--wo) - 4px)}
+.rf-heart.c3{bottom:calc(var(--so) - 5px);left:calc(var(--wo) - 4px)} .rf-heart.c4{bottom:calc(var(--so) - 5px);right:calc(var(--wo) - 4px)}
+.rf-shield{z-index:4;bottom:0;left:50%;width:var(--ss);height:calc(var(--ss) * 1.14);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 8px var(--glow))}
+.rf .fl{animation:rfWing 7s ease-in-out infinite;transform-origin:100% 50%;transform-box:fill-box}
+@keyframes rfWing{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+/* text: light metallic gradient that keeps moving between gold, silver and emerald */
+.rf-txt,.rf-label{background:linear-gradient(90deg,var(--t1),var(--t2) 22%,#f0f2f5 44%,#b8ffd9 64%,var(--t2) 84%,var(--t1));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rfText 11s linear infinite;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+@keyframes rfText{to{background-position:300% 0}}
+/* ---- chip ---- */
+.rf-chip{--bw:2.5px;--rad:11px;--ww:16px;--wh:32px;--wo:9px;--ho:0px;--so:0px;--ss:0px;text-align:start}
+.rf-chip .rf-in{flex-direction:row;align-items:center;gap:6px;padding:4px 10px 4px 8px;background:linear-gradient(180deg,#16171b,#060607)}
+.rf-chip .rf-in::before{inset:2px}
+.rf-hi{flex:none;width:14px;height:12.3px;line-height:0;filter:drop-shadow(0 0 4px var(--glow))}
+.rf-hi svg{width:100%;height:100%}
+.rf-chip .rf-txt{font-size:11.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* ---- card ---- */
+.rf-card{--bw:4px;--rad:16px;--ww:24px;--wh:58px;--wo:11px;--hs:18px;--ho:8px;--ss:30px;--so:13px;display:flex;width:100%}
+.rf-card .rf-in{justify-content:center;gap:5px;min-height:118px;padding-top:14px}
+.rf-kind{position:relative;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--t2);opacity:.85}
+.rf-rank{position:relative;font:700 28px/1 var(--font-brand,'Cinzel',serif);background:linear-gradient(180deg,#fffaf0,var(--t2) 45%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px var(--glow))}
+.rf-card .rf-label{position:relative;font-size:13px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-meta{position:relative;font:700 11px/1.2 var(--font-en,'Inter',sans-serif);color:var(--s-lo,#9aa0a8)}
+/* ---- banner: one title per line, full width, large (used everywhere titles are listed) ---- */
+.rf-stack{display:flex;flex-direction:column;gap:18px;width:100%}
+.rf-banner{--bw:6px;--rad:22px;--ww:38px;--wh:88px;--wo:18px;--hs:22px;--ho:10px;--ss:42px;--so:19px;--av:66px;display:flex;width:100%;max-width:none;text-align:start}
+.rf-banner.t-legend{--bw:7px;--ww:44px;--wh:100px;--wo:20px} .rf-banner.t-silver{--bw:5px;--ww:34px;--wh:78px}
+.rf-banner .rf-rim{width:100%}
+.rf-banner .rf-in{align-items:stretch;gap:0;min-height:128px;padding:18px 24px 0;text-align:start;
+  background:radial-gradient(70% 80% at 100% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+html[dir=ltr] .rf-banner .rf-in{background:radial-gradient(70% 80% at 0% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+.rf-banner .rf-in::before{inset:5px}
+.rf-main{position:relative;flex:1;display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;padding-bottom:12px}
+/* photo / logo at the far right: metal ring in the title's own metal */
+.rf-av{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:50%;padding:3px;background:var(--rim);
+  box-shadow:0 0 0 2px #050506,0 0 18px -4px var(--glow),inset 0 1px 0 rgba(255,255,255,.7)}
+.rf-ph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);color:var(--t2)}
+.rf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rf-ph svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rf-ph.is-emblem svg{width:52%;height:52%}
+.rf-ini{font:800 calc(var(--av) * .3)/1 var(--font-en,'Inter',sans-serif);letter-spacing:.02em;background:linear-gradient(180deg,#fffaf0,var(--t2) 55%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rf-pos{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:2;min-width:30px;padding:3px 7px;border-radius:999px;text-align:center;white-space:nowrap;
+  font:800 12px/1 var(--font-en,'Inter',sans-serif);color:#0b0c0e;background:var(--rim);box-shadow:0 0 0 2px #050506,0 2px 8px rgba(0,0,0,.8),0 0 10px -2px var(--glow)}
+.rf-ver{position:absolute;top:-2px;inset-inline-end:-3px;z-index:2;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#8dffbf,#1fe07a 55%,#0b6e3c);box-shadow:0 0 0 2px #050506,0 0 8px rgba(31,224,122,.6)}
+.rf-ver svg{width:12px;height:12px;fill:none;stroke:#04130b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* name, title directly under it */
+.rf-body{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.rf-banner .rf-kind{font-size:11px;opacity:.9}
+.rf-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;max-width:100%}
+.rf-holder{position:relative;font-size:16px;font-weight:800;line-height:1.45;color:#f4f5f7;text-shadow:0 1px 0 rgba(0,0,0,.9);overflow-wrap:anywhere}
+.rf-note{color:#d6d9de;white-space:nowrap}.rf-dot{font-style:normal;margin-inline:6px;color:var(--t2)}
+.rf-banner .rf-label{font-size:16px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-banner .rf-holder + .rf-label,.rf-banner .rf-name + .rf-label{font-size:15px}
+/* bottom edge: date · shield · hearts */
+.rf-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--ss) + 26px);margin:0 -24px;padding:0 22px;
+  min-height:calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 6px);border-top:1px solid var(--acc);border-radius:0 0 calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw));
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.35))}
+.rf-foot::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--t2),transparent);opacity:.5}
+.rf-date,.rf-likes{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.rf-date svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--t2);stroke-width:1.8;stroke-linecap:round;opacity:.9}
+.rf-foot .rf-meta{font-size:12.5px;color:#d6d9de}
+.rf-foot .rf-hi{width:16px;height:14px}
+.rf-banner .rf-wing{top:46%}
+.rf-banner .rf-heart.c3,.rf-banner .rf-heart.c4{bottom:calc(var(--so) - 6px)}
+/* ---- hero (profile) ---- */
+.rf-hero{--bw:7px;--rad:22px;--ww:40px;--wh:92px;--wo:24px;--hs:28px;--ho:11px;--ss:46px;--so:22px;display:flex;width:100%}
+.rf-hero.t-legend{--ww:46px;--wh:104px} .rf-hero.t-silver{--bw:6px;--ww:36px;--wh:80px}
+.rf-hero .rf-rim{animation:rfGlow 9s ease-in-out infinite}
+@keyframes rfGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(212,175,55,.5))}33%{filter:drop-shadow(0 0 12px rgba(236,238,241,.4))}66%{filter:drop-shadow(0 0 14px rgba(31,224,122,.45))}}
+.rf-hero .rf-heart.top{animation:rfBeat 3.2s ease-in-out infinite}
+@keyframes rfBeat{0%,100%{transform:translateX(-50%) scale(1)}12%{transform:translateX(-50%) scale(1.12)}24%{transform:translateX(-50%) scale(1)}36%{transform:translateX(-50%) scale(1.08)}}
+.rf-hero .rf-in{align-items:stretch;gap:0;padding:14px 16px 0;text-align:start;
+  background:radial-gradient(120% 60% at 50% 135%,#06120d 60%,rgba(31,224,122,.5) 61.4%,rgba(243,214,124,.32) 62.8%,rgba(243,214,124,0) 68%),
+             radial-gradient(80% 60% at 18% 0%,rgba(212,175,55,.14),transparent 70%),linear-gradient(180deg,#0d0e11,#030304 72%)}
+.rf-hero .rf-in::before{inset:6px}
+@media (max-width:350px){.rf-hero{--bw:5px;--ww:32px;--wh:76px;--wo:18px;--hs:24px;--ss:40px;--so:19px}.rf-hero.t-legend{--ww:36px;--wh:86px}.rf-hero .rf-in{padding:12px 12px 0}
+  .rf-card{--ww:20px;--wh:50px;--wo:9px}
+  .rf-banner{--ww:30px;--wh:72px;--wo:14px;--ss:36px;--so:16px;--av:56px}.rf-banner.t-legend{--ww:34px;--wh:80px;--wo:15px}.rf-banner .rf-in{padding-inline:18px;min-height:116px}.rf-main{gap:11px}.rf-foot{margin-inline:-18px;padding-inline:16px;gap:calc(var(--ss) + 18px)}.rf-holder{font-size:15px}.rf-banner .rf-label,.rf-banner .rf-name + .rf-label{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.rf-rim,.rf-rim::after,.rf .fl,.rf-txt,.rf-label,.rf-heart.top{animation:none!important}}
+
+/* @end shared titles.css */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,224,122,.6)}80%,100%{box-shadow:0 0 0 8px rgba(31,224,122,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+@media (max-width:350px){
+  .appbar{padding-inline:8px;gap:4px}.ab-start,.ab-end{gap:3px}.icon-btn,.avatar-btn,.pill-btn{width:32px;height:32px;min-width:32px;padding-inline:0}
+  .icon-btn .i{width:18px;height:18px}.pill-btn{font-size:11px}.brand{font-size:12.5px;letter-spacing:.04em;gap:5px;padding-inline:2px}
+  .page{padding-inline:10px}.frame-body{padding:16px 12px}
+  .me-av{width:80px;height:80px}.name{font-size:19px}.btn{font-size:13.5px;padding-inline:8px}
+  .qr{width:80px;height:80px}.id-av{width:64px;height:64px}.idlabel{letter-spacing:.12em}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-seal" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.31M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></symbol>
+  <symbol id="i-medkit" viewBox="0 0 24 24"><path d="M12 11v4M14 13h-4"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.5 2.3a.6.6 0 0 1 1 0l2.6 5.3 5.9.9a.6.6 0 0 1 .3 1l-4.3 4.2 1 5.8a.6.6 0 0 1-.8.6L12 17.4l-5.3 2.8a.6.6 0 0 1-.8-.6l1-5.8L2.7 9.5a.6.6 0 0 1 .3-1l5.9-.9z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-6" stroke-width="3.2"/></symbol>
+  <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M2.5 8.5 7 12l5-7 5 7 4.5-3.5L19.5 18h-15z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><path d="M7.2 2h3.6L13 7.5M16.8 2h-3.6l-1.4 3.4"/><circle cx="12" cy="15" r="6.2"/><path d="m12 12.2.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 8.1 5-3 5 3-1.6-8.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.7 4.8 4.7 8.8 9.5 9.5-4.8.7-8.8 4.7-9.5 9.5-.7-4.8-4.7-8.8-9.5-9.5 4.8-.7 8.8-4.7 9.5-9.5z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="5" rx="1.5"/><rect x="2.5" y="16.5" width="6" height="5" rx="1.5"/><rect x="15.5" y="16.5" width="6" height="5" rx="1.5"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="9.5" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="14" cy="5.5" r="2"/><circle cx="18" cy="9.5" r="2"/><path d="M8.2 18.6c-1.8.2-3-1.4-2-3 1-1.7 2.8-3.9 5.8-3.9s4.8 2.2 5.8 3.9c1 1.6-.2 3.2-2 3-1.4-.1-2.4-.8-3.8-.8s-2.4.7-3.8.8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 2.5h12M6 21.5h12M7 2.5c0 5 10 6 10 9.5S7 17 7 21.5M17 2.5c0 5-10 6-10 9.5s10 5 10 9.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.4-9.2-9.1C1.6 8 3.6 4.5 7.1 4.5c2 0 3.6 1 4.9 2.7 1.3-1.7 2.9-2.7 4.9-2.7 3.5 0 5.5 3.5 4.3 6.9C19.5 16.1 12 20.5 12 20.5z"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l6-3v16M11 21V3l8 4v14M8 10v.01M8 13v.01M8 16v.01M14 9v.01M14 12v.01M14 15v.01M17 11v.01M17 14v.01"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 3 3 5.5v15L9 18l6 2.5 6-2.5v-15L15 5.5 9 3zM9 3v15M15 5.5v15"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="6.5" r="2.5"/><circle cx="16" cy="6.5" r="2.5"/><circle cx="12" cy="13" r="2"/><path d="M3.5 20v-4.5A3.5 3.5 0 0 1 7 12h2M20.5 20v-4.5A3.5 3.5 0 0 0 17 12h-2M9 20v-2a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c6a16"/><stop offset=".22" stop-color="#f3d67c"/><stop offset=".34" stop-color="#fffaf0"/><stop offset=".5" stop-color="#d4af37"/><stop offset=".72" stop-color="#7a5a10"/><stop offset=".88" stop-color="#f3d67c"/><stop offset="1" stop-color="#a07d1c"/></linearGradient>
+  <linearGradient id="mLegend" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8c6a16"/><stop offset=".2" stop-color="#fff6d6"/><stop offset=".36" stop-color="#d4af37"/><stop offset=".52" stop-color="#8dffbf"/><stop offset=".64" stop-color="#1fe07a"/><stop offset=".8" stop-color="#f3d67c"/><stop offset="1" stop-color="#8c6a16"/></linearGradient>
+  <linearGradient id="mEmerald" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset=".22" stop-color="#f0f2f5"/><stop offset=".4" stop-color="#8dffbf"/><stop offset=".55" stop-color="#0b6e3c"/><stop offset=".75" stop-color="#c9cdd3"/><stop offset="1" stop-color="#1fe07a"/></linearGradient>
+  <linearGradient id="mSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4f57"/><stop offset=".25" stop-color="#fbfcfd"/><stop offset=".45" stop-color="#9aa0a8"/><stop offset=".65" stop-color="#e6e9ee"/><stop offset=".85" stop-color="#6b7078"/><stop offset="1" stop-color="#f0f2f5"/></linearGradient>
+</defs></svg>
+<div class="app">
+
+  <main class="page">
+    <!-- ===== Profile card ===== -->
+    <section class="frame reveal" aria-labelledby="meName">
+      <div class="frame-body">
+        <!-- top: cover · photo (between cover and frame) · royal title frame — one piece -->
+        <div class="me">
+          <div class="pf-cover" id="meCover">
+            <img id="meCoverImg" alt="" decoding="async" hidden>
+            <span class="cv-heart l" aria-hidden="true"></span><span class="cv-heart r" aria-hidden="true"></span>
+            <button class="home-btn" type="button" id="homeBtn" data-i18n-aria="t_home"><svg class="i"><use href="#i-home"/></svg></button>
+            <button class="cover-btn" type="button" data-action="change-cover" data-i18n-aria="a_cover"><svg class="i"><use href="#i-cam"/></svg><span data-i18n="cover_edit"></span></button>
+          </div>
+          <div class="me-av">
+            <span class="av-ring" aria-hidden="true"></span>
+            <span class="ph" id="meAv"></span>
+            <button class="cam" type="button" data-action="change-photo" data-i18n-aria="a_cam"><svg class="i"><use href="#i-cam"/></svg></button>
+          </div>
+          <div class="plaque" id="mePlaque">
+            <div class="rf-rim"><div class="rf-in">
+              <div class="pq-head">
+                <div class="pq-id">
+                  <h1 class="name pq-name"><span id="meName" dir="auto"></span><i class="vbadge" id="meVerified" hidden><svg class="i"><use href="#i-check"/></svg></i></h1>
+                  <div class="pq-title-host" id="meCrest" hidden></div>
+                </div>
+              </div>
+              <div class="pq-ach" id="meAch" hidden></div>
+              <div class="pq-foot" id="meFoot" hidden></div>
+            </div></div>
+          </div>
+        </div>
+        <!-- shortcuts to my city · state · country · family pages -->
+        <nav class="pf-short" id="pfShort" aria-label="shortcuts" hidden></nav>
+        <!-- all titles & achievements -->
+        <div class="honors" id="honors">
+          <div class="hn-head">
+            <h2 id="honorsTitle"><span data-i18n="honors"></span></h2>
+            <span class="count" id="honorsCount" dir="ltr"></span>
+          </div>
+          <div class="hn-filter" id="hnFilter" hidden></div>
+          <div class="hn-grid" id="hnGrid"></div>
+          <p class="hn-empty" id="hnEmpty" data-i18n="honors_empty" hidden></p>
+          <button class="hn-more" id="hnMore" type="button" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Family tree ===== -->
+    <section class="frame reveal fam" style="--d:.04s" id="family" aria-labelledby="famTitle" hidden>
+      <div class="frame-body">
+        <div class="sec-head"><h2 id="famTitle"><span data-i18n="fam_title"></span></h2><span class="count" id="famCount" dir="ltr"></span></div>
+        <p class="sec-sub" data-i18n="fam_sub"></p>
+        <button class="btn btn-ghost ft-famlink" type="button" id="famLink" data-action="entity-open" hidden><svg class="i"><use href="#i-tree"/></svg><span id="famLinkTxt"></span></button>
+        <div class="ft-mini" id="ftMini"></div>
+        <div class="ft-branches" id="ftBranches"></div>
+        <div class="ft-block" id="ftAchvWrap" hidden><h3 class="ft-h3" data-i18n="fam_achv"></h3><div class="rf-stack" id="ftAchv"></div></div>
+        <button class="btn btn-gold ft-explore" type="button" data-ft-explore="root"><svg class="i"><use href="#i-tree"/></svg><span data-i18n="fam_explore"></span></button>
+        <div class="ft-block" id="ftReqWrap" hidden><h3 class="ft-h3" data-i18n="fam_requests"></h3><div class="ft-req" id="ftReq"></div></div>
+        <div class="ft-block" id="ftFriendsWrap" hidden><h3 class="ft-h3"><span data-i18n="fam_friends"></span><span class="ft-n" id="ftFriendsN" dir="ltr"></span></h3><div class="ft-flist" id="ftFriends"></div></div>
+        <div class="ft-block" id="ftPetWrap" hidden><h3 class="ft-h3" data-i18n="fam_pet"></h3><div id="ftPet"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Personal details (existing content) ===== -->
+    <section class="frame reveal" style="--d:.06s" id="details" aria-labelledby="detTitle">
+      <div class="frame-body">
+        <div class="sec-head"><h2 id="detTitle"><span data-i18n="details"></span></h2></div>
+        <div class="me-info">
+          <p class="email" id="meEmail"></p>
+          <div class="chips">
+            <span class="tag gold" id="meRole"></span>
+            <span class="tag green" id="meEmailOk" hidden><svg class="i" style="width:14px;height:14px"><use href="#i-check"/></svg><span data-i18n="email_ok"></span></span>
+          </div>
+        </div>
+        <p class="me-org" id="meOrg" dir="ltr"></p>
+        <p class="me-bio" id="meBio" dir="auto"></p>
+        <div class="me-actions">
+          <button class="btn btn-gold" type="button" data-action="edit-profile"><svg class="i"><use href="#i-pen"/></svg><span data-i18n="edit"></span></button>
+          <button class="btn btn-ghost" type="button" data-action="upload-photo"><svg class="i"><use href="#i-image"/></svg><span data-i18n="upload"></span></button>
+        </div>
+        <div class="stats">
+          <button class="stat" type="button" data-action="my-titles"><b id="stTitles">0</b><span data-i18n="st_titles"></span></button>
+          <button class="stat" type="button" data-action="my-entities"><b id="stEntities">0</b><span data-i18n="st_entities"></span></button>
+          <button class="stat" type="button" data-action="my-followers"><b id="stFollowers">0</b><span data-i18n="st_followers"></span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Posts ===== -->
+    <section class="reveal media-sec" style="--d:.08s" id="pfPosts" aria-labelledby="postsTitle">
+      <div class="sec-head"><h2 id="postsTitle"><span data-i18n="posts"></span></h2><button class="link-btn" type="button" data-action="posts-all" id="postsAll" hidden data-i18n="view_all"></button></div>
+      <div class="pf-posts" id="postsList"></div>
+      <p class="hn-empty" id="postsEmpty" data-i18n="posts_empty" hidden></p>
+    </section>
+    <!-- ===== Photos ===== -->
+    <section class="reveal media-sec" style="--d:.1s" id="pfPhotos" aria-labelledby="photosTitle">
+      <div class="sec-head"><h2 id="photosTitle"><span data-i18n="photos"></span></h2><button class="link-btn" type="button" data-action="photos-all" id="photosAll" hidden data-i18n="view_all"></button></div>
+      <div class="pf-grid" id="photosGrid"></div>
+      <p class="hn-empty" id="photosEmpty" data-i18n="photos_empty" hidden></p>
+    </section>
+    <!-- ===== Reels ===== -->
+    <section class="reveal media-sec" style="--d:.12s" id="pfReels" aria-labelledby="reelsTitle">
+      <div class="sec-head"><h2 id="reelsTitle"><span data-i18n="reels"></span></h2><button class="link-btn" type="button" data-action="reels-all" id="reelsAll" hidden data-i18n="view_all"></button></div>
+      <div class="pf-grid reels" id="reelsGrid"></div>
+      <p class="hn-empty" id="reelsEmpty" data-i18n="reels_empty" hidden></p>
+    </section>
+
+    <!-- ===== Identity tabs ===== -->
+    <div class="idtabs reveal" style="--d:.06s" id="idtabs" role="tablist"></div>
+
+    <!-- ===== Identity card ===== -->
+    <section class="frame reveal" style="--d:.1s" id="idcard" aria-labelledby="idName">
+      <div class="frame-body">
+        <div class="idhead">
+          <div class="idhead-txt"><span class="idlabel">AL RED LINE IDENTITY CARD</span><span class="idno" id="idNo"></span></div>
+          <span class="qr" id="idQr" hidden><img alt="" id="idQrImg"></span>
+        </div>
+        <div class="notice" id="idNotice" hidden><svg class="i"><use href="#i-seal"/></svg><span id="idNoticeTxt" dir="auto"></span></div>
+        <div class="idperson">
+          <span class="id-av"><span id="idAv"></span></span>
+          <div class="id-txt">
+            <h2 class="id-name"><span id="idName" dir="auto"></span><i class="vbadge" id="idVerified" hidden><svg class="i"><use href="#i-check"/></svg></i></h2>
+            <p class="id-meta"><span class="handle" id="idHandle"></span><span aria-hidden="true">·</span><span><span data-i18n="id_date"></span> <bdi class="date" id="idDate" dir="ltr"></bdi></span></p>
+            <p class="id-bio" id="idBio" dir="auto"></p>
+          </div>
+        </div>
+        <div class="status">
+          <span class="status-ico" aria-hidden="true"><svg class="i"><use href="#i-info"/></svg></span>
+          <span class="status-txt">
+            <span class="status-k"><span data-i18n="status_k"></span> · <span class="en">OVERALL IDENTITY STATUS</span></span>
+            <span class="status-v" id="idStatus" dir="auto"></span>
+          </span>
+        </div>
+        <div class="stats">
+          <button class="stat" type="button" data-action="id-achievements"><b id="idA">0</b><span data-i18n="id_achv"></span></button>
+          <button class="stat" type="button" data-action="id-titles"><b id="idT">0</b><span data-i18n="id_titles"></span></button>
+          <button class="stat" type="button" data-action="id-domains"><b id="idD">0</b><span data-i18n="id_domains"></span></button>
+        </div>
+        <p class="hint"><b data-i18n="hint_b"></b> <span data-i18n="hint"></span></p>
+        <div class="titles" id="idTitles"></div>
+      </div>
+    </section>
+
+    <!-- ===== My domains ===== -->
+    <section class="reveal" style="--d:.14s" aria-labelledby="domTitle">
+      <div class="sec-head">
+        <h2 id="domTitle"><span data-i18n="domains"></span> · <span class="en">MY DOMAINS</span></h2>
+        <span class="count" id="domCount"></span>
+      </div>
+      <p class="sec-sub" data-i18n="domains_sub"></p>
+      <div class="domains" id="domains"></div>
+    </section>
+  </main>
+
+
+  <!-- ===== Family tree explorer (full view) ===== -->
+  <div class="ftx" id="ftx" role="dialog" aria-modal="true" aria-labelledby="ftxTitle" hidden>
+    <header class="ftx-bar">
+      <button class="icon-btn" type="button" data-ftx="close" data-i18n-aria="a_close"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="ftx-title"><b id="ftxTitle" dir="auto"></b><small data-i18n="ftx_hint"></small></div>
+      <button class="icon-btn" type="button" data-ftx="root" data-i18n-aria="a_center"><svg class="i"><use href="#i-target"/></svg></button>
+    </header>
+    <nav class="ftx-jump" id="ftxJump"></nav>
+    <div class="ftx-view" id="ftxView"><div class="ftx-world" id="ftxWorld"><svg class="ftx-lines" id="ftxLines" aria-hidden="true"></svg><div class="ftx-bands" id="ftxBands"></div></div></div>
+    <div class="ftx-zoom">
+      <button class="icon-btn" type="button" data-ftx="in" data-i18n-aria="a_zin"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="icon-btn" type="button" data-ftx="out" data-i18n-aria="a_zout"><svg class="i"><use href="#i-minus"/></svg></button>
+      <button class="icon-btn" type="button" data-ftx="fit" data-i18n-aria="a_fit"><svg class="i"><use href="#i-fit"/></svg></button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===== TEMPLATE — full design with neutral field labels only (no personal or invented data).
+   Replace by sending the account's real data: window.ALRL_PROFILE.update({...}) ===== */
+window.ALRL_PROFILE_DATA = {"user": {"initials": " ", "notifications": 0}, "me": {"name": "الاسم الكامل", "fullName": "الاسم الكامل", "verified": true, "places": [{"id": "c-gedaref", "type": "city", "name": {"ar": "المدينة", "en": "City"}}, {"id": "st-gedaref", "type": "state", "name": {"ar": "الولاية", "en": "State"}}, {"id": "sudan", "type": "country", "name": {"ar": "الدولة", "en": "Country"}}], "title": {"id": "founder", "kind": "historical", "tier": "legend", "icon": "crown", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "achievement": {"ar": "وصف الإنجاز", "en": "Achievement description"}, "date": "التاريخ", "stat": "0", "ranking": {"id": "alrl-founders", "entityId": "world", "personId": "r"}, "hearts": 0}, "honors": [{"id": "h1", "kind": "historical", "tier": "legend", "icon": "crown", "label": {"ar": "اسم اللقب التاريخي", "en": "Historic title"}, "date": "التاريخ", "hearts": 0}, {"id": "h8", "kind": "institution", "tier": "gold", "label": {"ar": "اسم التصنيف المؤسسي", "en": "Institutional ranking"}, "date": "التاريخ", "ranking": {"id": "gmss-best100", "entityId": "gmss", "personId": "r"}, "hearts": 0}, {"id": "h2", "kind": "achievement", "tier": "gold", "icon": "shield", "label": {"ar": "اسم الإنجاز", "en": "Achievement"}, "date": "التاريخ", "hearts": 0}, {"id": "h3", "kind": "achievement", "tier": "emerald", "icon": "medal", "label": {"ar": "اسم الإنجاز الثاني", "en": "Achievement 2"}, "date": "التاريخ", "hearts": 0}, {"id": "h4", "kind": "geo", "tier": "silver", "label": {"ar": "اسم التصنيف الجغرافي", "en": "Geographic ranking"}, "hearts": 0, "date": "التاريخ"}, {"id": "h6", "kind": "time", "tier": "emerald", "icon": "spark", "label": {"ar": "اسم التصنيف الزمني", "en": "Time ranking"}, "date": "التاريخ", "hearts": 0}, {"id": "h7", "kind": "scientific", "tier": "gold", "label": {"ar": "اسم التصنيف العلمي", "en": "Scientific ranking"}, "hearts": 0, "date": "التاريخ"}, {"id": "h9", "kind": "historical", "tier": "gold", "familyId": "fam-hasan", "label": {"ar": "اسم اللقب التاريخي الثاني", "en": "Historic title 2"}, "hearts": 0, "date": "التاريخ"}], "photo": "", "email": "email@example.com", "roleCode": "USER", "role": {"ar": "نوع الحساب", "en": "Account type"}, "emailVerified": true, "org": ["الجهة"], "bio": {"ar": "النبذة التعريفية", "en": "Bio"}, "initials": " "}, "stats": {"titles": 0, "entities": 0, "followers": 0}, "identities": [{"id": "digital", "label": {"ar": "اسم الهوية", "en": "Identity name"}}, {"id": "shadow", "label": {"ar": "اسم الهوية", "en": "Identity name"}}, {"id": "salma", "label": {"ar": "اسم الهوية", "en": "Identity name"}}], "activeIdentity": "salma", "identity": {"number": "ARL-ID-0000", "qr": "", "notice": null, "initials": " ", "name": "الاسم الكامل", "verified": true, "handle": "username", "date": "التاريخ", "bio": {"ar": "النبذة التعريفية", "en": "Bio"}, "status": {"ar": "الحالة", "en": "Status"}, "achievements": 0, "titles": 0, "domains": 0, "topTitles": [{"id": "t1", "icon": "flask", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "hearts": 0, "date": "التاريخ"}, {"id": "t2", "icon": "medkit", "tone": "green", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "hearts": 0, "date": "التاريخ"}]}, "domains": {"count": 0, "total": 0, "items": [{"id": "sci", "icon": "flask", "name": {"ar": "اسم المجال", "en": "Domain name"}, "level": {"ar": "المستوى", "en": "Level"}, "desc": {"ar": "الوصف", "en": "Description"}}]}, "family": {"rootId": "r", "isOwner": true, "familyId": "fam-hasan", "familyName": {"ar": "اسم الأسرة", "en": "Family name"}, "people": [{"id": "r", "name": "الاسم الكامل", "gender": "m", "fatherId": "f", "motherId": "m", "born": "", "title": {"id": "t-r", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "kind": "historical", "tier": "legend", "icon": "crown", "ranking": {"id": "alrl-founders", "entityId": "world", "personId": "r"}, "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "f", "name": "الاسم الكامل", "gender": "m", "fatherId": "gf1", "motherId": "gm1", "born": "", "title": {"id": "t-f", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "tier": "gold", "icon": "trophy", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "m", "name": "الاسم الكامل", "gender": "f", "fatherId": "gf2", "motherId": "gm2", "born": "", "initials": " "}, {"id": "gf1", "name": "الاسم الكامل", "gender": "m", "born": "", "initials": " "}, {"id": "gm1", "name": "الاسم الكامل", "gender": "f", "born": "", "initials": " "}, {"id": "gm1b", "name": "الاسم الكامل", "gender": "f", "born": "", "initials": " "}, {"id": "gf2", "name": "الاسم الكامل", "gender": "m", "born": "", "title": {"id": "t-gf2", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "kind": "geo", "tier": "emerald", "icon": "book", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "gm2", "name": "الاسم الكامل", "gender": "f", "born": "", "initials": " "}, {"id": "u1", "name": "الاسم الكامل", "gender": "m", "fatherId": "gf1", "motherId": "gm1", "born": "", "title": {"id": "t-u1", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "tier": "silver", "icon": "shield", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "a1", "name": "الاسم الكامل", "gender": "f", "fatherId": "gf1", "motherId": "gm1", "born": "", "initials": " "}, {"id": "u2", "name": "الاسم الكامل", "gender": "m", "fatherId": "gf1", "motherId": "gm1b", "born": "", "initials": " "}, {"id": "a2", "name": "الاسم الكامل", "gender": "f", "fatherId": "gf1", "motherId": "gm1b", "born": "", "private": true, "initials": " "}, {"id": "u3", "name": "الاسم الكامل", "gender": "m", "fatherId": "gf2", "motherId": "gm2", "born": "", "initials": " "}, {"id": "a3", "name": "الاسم الكامل", "gender": "f", "fatherId": "gf2", "motherId": "gm2", "born": "", "title": {"id": "t-a3", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "kind": "institution", "tier": "gold", "icon": "award", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "fw2", "name": "الاسم الكامل", "gender": "f", "initials": " "}, {"id": "mh0", "name": "الاسم الكامل", "gender": "m", "initials": " "}, {"id": "s1", "name": "الاسم الكامل", "gender": "m", "fatherId": "f", "motherId": "m", "born": "", "initials": " "}, {"id": "s2", "name": "الاسم الكامل", "gender": "f", "fatherId": "f", "motherId": "m", "born": "", "title": {"id": "t-s2", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "kind": "scientific", "tier": "emerald", "icon": "flask", "ranking": {"id": "uofk-sci", "entityId": "uofk", "personId": "x1"}, "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "s3", "name": "الاسم الكامل", "gender": "m", "fatherId": "f", "motherId": "fw2", "born": "", "initials": " "}, {"id": "s4", "name": "الاسم الكامل", "gender": "f", "fatherId": "mh0", "motherId": "m", "born": "", "initials": " "}, {"id": "w1", "name": "الاسم الكامل", "gender": "f", "fatherId": "u1", "born": "", "initials": " "}, {"id": "w2", "name": "الاسم الكامل", "gender": "f", "born": "", "initials": " "}, {"id": "c1", "name": "الاسم الكامل", "gender": "m", "fatherId": "r", "motherId": "w1", "born": "", "initials": " "}, {"id": "c2", "name": "الاسم الكامل", "gender": "f", "fatherId": "r", "motherId": "w1", "born": "", "initials": " "}, {"id": "c3", "name": "الاسم الكامل", "gender": "m", "fatherId": "r", "motherId": "w2", "born": "", "initials": " "}, {"id": "cw1", "name": "الاسم الكامل", "gender": "f", "fatherId": "u2", "initials": " "}, {"id": "cw2", "name": "الاسم الكامل", "gender": "f", "initials": " "}, {"id": "h2", "name": "الاسم الكامل", "gender": "m", "initials": " "}, {"id": "g1", "name": "الاسم الكامل", "gender": "m", "fatherId": "c1", "motherId": "cw1", "born": "", "initials": " "}, {"id": "g2", "name": "الاسم الكامل", "gender": "f", "fatherId": "c1", "motherId": "cw2", "born": "", "initials": " "}, {"id": "g3", "name": "الاسم الكامل", "gender": "f", "fatherId": "h2", "motherId": "c2", "born": "", "initials": " "}, {"id": "fr1", "name": "الاسم الكامل", "gender": "m", "title": {"id": "t-fr1", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "tier": "gold", "icon": "trophy", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "fr2", "name": "الاسم الكامل", "gender": "m", "initials": " "}, {"id": "fr3", "name": "الاسم الكامل", "gender": "f", "title": {"id": "t-fr3", "label": {"ar": "اسم اللقب أو الإنجاز", "en": "Title or achievement"}, "tier": "silver", "icon": "flask", "hearts": 0, "date": "التاريخ"}, "initials": " "}, {"id": "fr4", "name": "الاسم الكامل", "gender": "m", "initials": " "}, {"id": "x1", "name": "الاسم الكامل", "gender": "m", "fatherId": "x2", "initials": " "}, {"id": "x2", "name": "الاسم الكامل", "gender": "m", "fatherId": "x1", "initials": " "}], "unions": [{"id": "U1", "a": "gf1", "b": "gm1", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "U2", "a": "gf1", "b": "gm1b", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "U3", "a": "f", "b": "m", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "U4", "a": "r", "b": "w1", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}, "order": 1}, {"id": "U5", "a": "r", "b": "w2", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}, "order": 2}, {"id": "U6", "a": "r", "b": "fr3", "type": "partner", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "U4dup", "a": "w1", "b": "r", "type": "marriage", "status": {"ar": "الحالة", "en": "Status"}}], "friends": [{"id": "fr1", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "fr2", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "fr3", "status": {"ar": "الحالة", "en": "Status"}}, {"id": "fr4", "status": {"ar": "الحالة", "en": "Status"}}], "pet": {"name": "اسم الحيوان الأليف", "species": "النوع"}, "requests": [{"id": "rq1", "fromId": "u2", "relation": {"ar": "نوع الصلة", "en": "Relation"}}]}, "posts": [{"id": "p1", "text": "نص المنشور", "time": "الوقت", "likes": 0, "comments": 0, "media": null}], "photos": [], "reels": []};
+</script>
+<script>
+/* ==========================================================
+   AL RED LINE — Profile controller (UI only)
+   Data:    window.ALRL_PROFILE.update({ user, me, stats, identities, activeIdentity, identity, domains })
+            me.fullName  = full legal (four-part) name from the account · me.cover = cover image URL
+            me.title     = featured title { id, label, kind:'historical'|'achievement'|'scientific'|'institution'|'geo'|'time', tier:'legend'|'gold'|'emerald'|'silver',
+                           icon, achievement, date, stat, ranking:{ id, entityId, position, personId } }  → tap opens that ranking at that position
+            me.places    = [{ id, type:'city'|'state'|'country'|'continent', name }] → shortcut chips (entity-open id); the family shortcut comes from family.familyId
+            Every title in the page (hero, honors, family, identity) uses the shared ALRLTitles royal frames.
+            me.honors    = [{ id, kind:'title'|'achievement', label, tier, icon, rank, date }] — only what the account really holds
+            family       = { rootId, isOwner, people:[{ id, name, photo, gender, fatherId, motherId, born, private, title }], unions:[{ a, b, type, status, public, order }],
+                             friends:[{ id, status }], pet:{ name, species, photo }, requests:[{ id, fromId, relation }], familyId, familyName }  (see FamilyEngine)
+            familyId → «صفحة الأسرة» button emits entity-open(familyId); a title with familyId opens that family page (ranking-open → #/entity/<familyId>)
+            posts:[{ id, text, media:{ src }, time, likes, comments }] · photos:[{ id, src }] · reels:[{ id, thumb, views }]
+            Actions: post-open · photo-open · reel-open · posts-all · photos-all · reels-all · open-profile(id) · title-open · family-request-accept/reject(id) · family-add-relation(rel) · close-friend-add/replace/remove/cancel · pet-add/edit/remove · family-integrity
+   Actions: window.ALRL_PROFILE_ACTIONS[action](value) or DOM event "alrl:profile-action"
+   ========================================================== */
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const I18N = {
+  ar: { doc_title:'AL RED LINE — ملفي', lang_btn:'EN', a_menu:'القائمة', a_globe:'العالم', a_notif:'الإشعارات', a_profile:'ملفي', a_cam:'تغيير الصورة الشخصية',
+    email_ok:'بريد موثّق', edit:'تعديل الملف الشخصي', upload:'رفع صورة',
+    st_titles:'ألقابي الموثّقة', st_entities:'كياناتي', st_followers:'المتابعون',
+    id_date:'تاريخ الهوية:', status_k:'حالة التميّز العام', id_achv:'إنجازات موثّقة', id_titles:'الألقاب الرسمية', id_domains:'المجالات النشطة',
+    hint_b:'أبرز الألقاب الموثّقة', hint:'(اضغط للتفاصيل والتصنيف الأصلي)',
+    domains:'مجالاتي', domains_sub:'كل مجال مستقل تماماً — التميّز في مجال لا يرفع مجالاً آخر',
+    t_home:'الرئيسية', t_rankings:'التصنيفات', t_reels:'ريلز', t_messages:'الرسائل', t_profile:'ملفي', t_menu:'القائمة', t_notif:'الإشعارات', t_publish:'نشر',
+    a_cover:'تغيير صورة الغلاف', honors:'الألقاب والإنجازات', f_all:'الكل', f_titles:'الألقاب', f_achv:'الإنجازات', k_title:'لقب', k_achv:'إنجاز',
+    honors_empty:'لا توجد ألقاب أو إنجازات موثّقة في هذا الحساب بعد.', more:'عرض الكل', less:'عرض أقل',
+    details:'التفاصيل الشخصية', fam_title:'شجرة العائلة', cover_edit:'تغيير الغلاف', sc_city:'مدينتي', sc_state:'ولايتي', sc_country:'دولتي', sc_continent:'قارتي', sc_family:'أسرتي', fam_page:'صفحة الأسرة · {n}', fam_sub:'نموذج مختصر لترتيب العائلة وأبرز أفرادها أصحاب الإنجازات.', fam_explore:'استكشاف شجرة العائلة',
+    fam_achv:'أصحاب الإنجازات في العائلة', fam_requests:'طلبات إثبات القرابة', accept:'قبول', reject:'رفض', fam_friends:'الأصدقاء المقرّبون', fam_pet:'الحيوان الأليف',
+    add_friend:'إضافة صديق مقرّب', pending:'بانتظار موافقته', replace:'استبدال', remove:'إزالة', cancel:'إلغاء الطلب', add_pet:'إضافة حيوان أليف', pet_edit:'تعديل',
+    private_p:'فرد خاص', not_set:'غير مسجّل', add_rel:'إضافة', and:'و',
+    b_siblings:'الإخوة والأخوات', b_spouses_m:'الزوجات', b_spouses_f:'الزوج', b_partner:'الشريك', b_children:'الأبناء والبنات', b_grand:'الأحفاد', b_paternal:'الأعمام والعمات', b_maternal:'الأخوال والخالات',
+    ftx_title:'شجرة عائلة {n}', ftx_hint:'اسحب للتحريك · قرّب بإصبعين · اضغط أي فرد لفتح ملفه', a_close:'إغلاق', a_center:'الرجوع إلى صاحب الملف', a_zin:'تكبير', a_zout:'تصغير', a_fit:'عرض الشجرة كاملة',
+    x_root:'صاحب الملف', x_parents:'الوالدان', x_gp:'الأجداد والجدات', x_side_p:'من جهة الأب', x_side_m:'من جهة الأم', x_uncles:'الأعمام والعمات · الأخوال والخالات',
+    x_branch_p:'أبناء الجد لأب:', x_branch_m:'أبناء الجد لأم:', x_sib_full:'أشقاء — من الأب والأم', x_sib_p:'إخوة من الأب', x_sib_m:'إخوة من الأم',
+    x_spouses:'الزوجات والأبناء', x_their_kids:'الأبناء', x_kids_with:'أبناء من:', x_kids_unknown:'أبناء (الوالد الآخر غير مسجّل)', x_children_of:'أبناء', x_mother:'الأم: {n}', x_father:'الأب: {n}',
+    rel_self:'صاحب الملف', rel_father:'الأب', rel_mother:'الأم', rel_pf:'الجد لأب', rel_pm:'الجدة لأب', rel_mf:'الجد لأم', rel_mm:'الجدة لأم',
+    rel_wife:'الزوجة', rel_husband:'الزوج', rel_fiancee:'الخطيبة', rel_fiance:'الخطيب', rel_partner_f:'الشريكة', rel_partner_m:'الشريك', rel_son:'ابن', rel_daughter:'ابنة',
+    rel_bro_full:'أخ شقيق', rel_sis_full:'أخت شقيقة', rel_bro_paternal:'أخ لأب', rel_sis_paternal:'أخت لأب', rel_bro_maternal:'أخ لأم', rel_sis_maternal:'أخت لأم',
+    rel_uncle_p:'عم', rel_aunt_p:'عمة', rel_uncle_m:'خال', rel_aunt_m:'خالة', rel_gson:'حفيد', rel_gdaughter:'حفيدة',
+    k_hist:'لقب تاريخي', k_achv2:'إنجاز', k_sci:'تصنيف علمي', k_inst:'تصنيف مؤسسي', k_geo:'تصنيف جغرافي', k_time:'تصنيف زمني', posts:'المنشورات', photos:'الصور', reels:'مقاطع Reels', view_all:'عرض الكل', posts_empty:'لا توجد منشورات بعد.', photos_empty:'لا توجد صور بعد.', reels_empty:'لا توجد مقاطع Reels بعد.', likes:'إعجاب', comments:'تعليق' },
+  en: { doc_title:'AL RED LINE — My profile', lang_btn:'عربي', a_menu:'Menu', a_globe:'World', a_notif:'Notifications', a_profile:'My profile', a_cam:'Change profile photo',
+    email_ok:'Verified email', edit:'Edit profile', upload:'Upload photo',
+    st_titles:'My verified titles', st_entities:'My entities', st_followers:'Followers',
+    id_date:'Identity date:', status_k:'Overall distinction', id_achv:'Verified achievements', id_titles:'Official titles', id_domains:'Active domains',
+    hint_b:'Top verified titles', hint:'(tap for details and original ranking)',
+    domains:'My domains', domains_sub:'Each domain is fully independent — excelling in one does not raise another',
+    t_home:'Home', t_rankings:'Rankings', t_reels:'Reels', t_messages:'Messages', t_profile:'Profile', t_menu:'Menu', t_notif:'Notifications', t_publish:'Publish',
+    a_cover:'Change cover photo', honors:'Titles & achievements', f_all:'All', f_titles:'Titles', f_achv:'Achievements', k_title:'Title', k_achv:'Achievement',
+    honors_empty:'No verified titles or achievements on this account yet.', more:'Show all', less:'Show less',
+    details:'Personal details', fam_title:'Family tree', cover_edit:'Change cover', sc_city:'My city', sc_state:'My state', sc_country:'My country', sc_continent:'My continent', sc_family:'My family', fam_page:'Family page · {n}', fam_sub:'A short view of the family order and its members with achievements.', fam_explore:'Explore the family tree',
+    fam_achv:'Family members with achievements', fam_requests:'Relationship requests', accept:'Accept', reject:'Decline', fam_friends:'Close friends', fam_pet:'Pet',
+    add_friend:'Add a close friend', pending:'Awaiting approval', replace:'Replace', remove:'Remove', cancel:'Cancel request', add_pet:'Add a pet', pet_edit:'Edit',
+    private_p:'Private member', not_set:'Not registered', add_rel:'Add', and:'&',
+    b_siblings:'Brothers & sisters', b_spouses_m:'Wives', b_spouses_f:'Husband', b_partner:'Partner', b_children:'Sons & daughters', b_grand:'Grandchildren', b_paternal:'Paternal uncles & aunts', b_maternal:'Maternal uncles & aunts',
+    ftx_title:'{n} — family tree', ftx_hint:'Drag to move · pinch to zoom · tap anyone to open their profile', a_close:'Close', a_center:'Back to the profile owner', a_zin:'Zoom in', a_zout:'Zoom out', a_fit:'Show whole tree',
+    x_root:'Owner', x_parents:'Parents', x_gp:'Grandparents', x_side_p:"Father's side", x_side_m:"Mother's side", x_uncles:'Uncles & aunts',
+    x_branch_p:"Children of the paternal grandparents:", x_branch_m:"Children of the maternal grandparents:", x_sib_full:'Full siblings', x_sib_p:'Paternal half-siblings', x_sib_m:'Maternal half-siblings',
+    x_spouses:'Spouses & children', x_their_kids:'Children', x_kids_with:'Children with:', x_kids_unknown:'Children (other parent not registered)', x_children_of:'Children of', x_mother:'Mother: {n}', x_father:'Father: {n}',
+    rel_self:'Profile owner', rel_father:'Father', rel_mother:'Mother', rel_pf:'Paternal grandfather', rel_pm:'Paternal grandmother', rel_mf:'Maternal grandfather', rel_mm:'Maternal grandmother',
+    rel_wife:'Wife', rel_husband:'Husband', rel_fiancee:'Fiancée', rel_fiance:'Fiancé', rel_partner_f:'Partner', rel_partner_m:'Partner', rel_son:'Son', rel_daughter:'Daughter',
+    rel_bro_full:'Brother', rel_sis_full:'Sister', rel_bro_paternal:'Paternal half-brother', rel_sis_paternal:'Paternal half-sister', rel_bro_maternal:'Maternal half-brother', rel_sis_maternal:'Maternal half-sister',
+    rel_uncle_p:'Paternal uncle', rel_aunt_p:'Paternal aunt', rel_uncle_m:'Maternal uncle', rel_aunt_m:'Maternal aunt', rel_gson:'Grandson', rel_gdaughter:'Granddaughter',
+    k_hist:'Historic title', k_achv2:'Achievement', k_sci:'Scientific ranking', k_inst:'Institutional ranking', k_geo:'Geographic ranking', k_time:'Time ranking', posts:'Posts', photos:'Photos', reels:'Reels', view_all:'View all', posts_empty:'No posts yet.', photos_empty:'No photos yet.', reels_empty:'No reels yet.', likes:'likes', comments:'comments' }
+};
+let lang = store.get('alrl.lang') === 'en' ? 'en' : 'ar';
+const t = (k) => (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k;
+const nf = (n) => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US').format(Number(n) || 0);
+const ICONS = { flask:'i-flask', medkit:'i-medkit', trophy:'i-trophy', star:'i-star', globe:'i-globe', crown:'i-crown', medal:'i-medal', award:'i-award', shield:'i-shield', book:'i-book', code:'i-code', spark:'i-spark' };
+const TIERS = ['gold','silver','emerald','legend'];
+const tierOf = (x) => TIERS.includes(x) ? x : 'gold';
+const HN = { filter:'all', open:false, LIMIT:6 };
+const data = { user:{}, me:{}, stats:{}, identities:[], activeIdentity:null, identity:{}, domains:{ total:0, items:[] }, family:null, posts:[], photos:[], reels:[] };
+
+function act(action, value){
+  const h = window.ALRL_PROFILE_ACTIONS || {};
+  if (typeof h[action] === 'function'){ try { h[action](value); } catch (e){ console.error('[ALRL profile]', action, e); } return; }
+  document.dispatchEvent(new CustomEvent('alrl:profile-action', { detail:{ action, value } }));
+}
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const use = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+function safeImg(u){
+  if (typeof u !== 'string' || !u) return '';
+  if (/^(data:image\/|blob:)/i.test(u)) return u;
+  try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+}
+function avatar(host, photo, initials){
+  host.replaceChildren();
+  const src = safeImg(photo);
+  if (src){ const img = el('img'); img.src = src; img.alt = ''; img.decoding = 'async'; host.appendChild(img); }
+  else host.textContent = initials || '';
+}
+const pick = (v) => (v && typeof v === 'object') ? (v[lang] ?? v.ar ?? v.en ?? '') : (v ?? '');
+
+/* the profile owner as the holder of their own titles (real photo + full name) */
+function meHolder(){ const m = data.me || {}; return { name: m.fullName || m.name || '', photo: m.photo, initials: m.initials }; }
+function renderMe(){
+  const m = data.me;
+  avatar($('#meAv'), m.photo, m.initials);
+  const cv = safeImg(m.cover), ci = $('#meCoverImg'); ci.hidden = !cv; if (cv){ if (ci.getAttribute('src') !== cv) ci.src = cv; } else ci.removeAttribute('src');
+  $('#meName').textContent = m.fullName || m.name || '';
+  renderCrest(m.title);
+  renderShortcuts(m);
+  renderHonors(Array.isArray(m.honors) ? m.honors : []);
+  $('#meVerified').hidden = !m.verified;
+  $('#meEmail').textContent = m.email || '';
+  const role = $('#meRole'); role.replaceChildren();
+  if (m.roleCode){ role.appendChild(el('span', 'en', m.roleCode)); role.append(' · '); }
+  role.append(pick(m.role) || '');
+  role.hidden = !m.role && !m.roleCode;
+  $('#meEmailOk').hidden = !m.emailVerified;
+  $('#meOrg').textContent = Array.isArray(m.org) ? m.org.join(' · ') : (m.org || '');
+  $('#meBio').textContent = pick(m.bio);
+  $('#stTitles').textContent = nf(data.stats.titles);
+  $('#stEntities').textContent = nf(data.stats.entities);
+  $('#stFollowers').textContent = nf(data.stats.followers);
+}
+/* featured title: account's chosen title, drawn with its own template image when the app provides one */
+/* Hero title frame: name, then the title directly under it, then its achievement — same royal identity as every other title */
+const KIND_LBL = () => ({ historical: t('k_hist'), achievement: t('k_achv2'), scientific: t('k_sci'), institution: t('k_inst'), geo: t('k_geo'), time: t('k_time') });
+function renderCrest(raw){
+  const ti = ALRLTitles.normalize(raw), has = !!(ti && pick(ti.label));
+  const pq = $('#mePlaque');
+  pq.className = 'plaque'; $$('.rf-deco', pq).forEach(n => n.remove());
+  if (has) ALRLTitles.decorate(pq, ti, 'hero'); else { ALRLTitles.decorate(pq, { tier: 'silver', kind: 'achievement' }, 'hero'); pq.classList.add('rf-plain'); }
+  const host = $('#meCrest'); host.replaceChildren(); host.hidden = !has;
+  if (has){
+    const b = el('button', 'pq-title'); b.type = 'button'; ALRLTitles.wire(b, ti);
+    const h = el('span', 'rf-hi'); h.setAttribute('aria-hidden', 'true'); h.innerHTML = ALRLTitles.heart(pq.dataset.tier === 'legend' ? 'mLegend' : pq.dataset.tier === 'emerald' ? 'mEmerald' : pq.dataset.tier === 'silver' ? 'mSilver' : 'mGold');
+    const tx = el('span', 'rf-txt', pick(ti.label)); tx.dir = 'auto'; b.append(h, tx); host.appendChild(b);
+  }
+  const ach = $('#meAch'); ach.replaceChildren();
+  const pos = ti && ti.ranking && +ti.ranking.position > 0 ? +ti.ranking.position : (ti && ti.rank != null ? ti.rank : null);
+  const achTxt = has ? pick(ti.achievement) : '';
+  if (has && (achTxt || pos != null)){
+    if (pos != null){ const r = el('span', 'pq-rank', String(pos)); r.dir = 'ltr'; ach.appendChild(r); }
+    if (achTxt){ const tx = el('span', 'rf-txt', achTxt); tx.dir = 'auto'; ach.appendChild(tx); }
+  }
+  ach.hidden = !ach.children.length;
+  const ft = $('#meFoot'); ft.replaceChildren();
+  if (has){
+    const d = el('span'); if (ti.date){ d.innerHTML = use('i-cal'); d.append(String(ti.date)); d.dir = 'ltr'; } ft.appendChild(d);
+    ft.appendChild(el('span'));                                     // shield sits here, on the bottom edge
+    const st = el('span'); if (ti.stat != null && ti.stat !== ''){ const h = el('span', 'rf-hi'); h.innerHTML = ALRLTitles.heart('mGold'); st.appendChild(h); st.append(typeof ti.stat === 'number' ? nf(ti.stat) : String(pick(ti.stat))); st.dir = 'ltr'; } ft.appendChild(st);
+  }
+  ft.hidden = !has;
+}
+/* shortcuts: my city · state · country · family → their own pages */
+/* small home button (top-left): goes to the app's home screen.
+   The app can handle it (ALRL_PROFILE_ACTIONS['tab-home'] or a listener calling preventDefault); otherwise the page opens ALRL_HOME_URL / home.html. */
+function goHome(){
+  const h = window.ALRL_PROFILE_ACTIONS || {};
+  if (typeof h['tab-home'] === 'function'){ try { h['tab-home'](); } catch (e){ console.error('[ALRL profile] tab-home', e); } return; }
+  const ev = new CustomEvent('alrl:profile-action', { detail: { action: 'tab-home' }, cancelable: true });
+  document.dispatchEvent(ev);
+  if (!ev.defaultPrevented) location.href = window.ALRL_HOME_URL || 'home.html';
+}
+function decorateCover(){ $$('.cv-heart').forEach(n => { if (!n.firstChild) n.innerHTML = ALRLTitles.heart('mGold'); }); }
+function renderShortcuts(m){
+  const host = $('#pfShort'); host.replaceChildren();
+  const ICON = { city: 'i-city', locality: 'i-city', state: 'i-map', country: 'i-flag', continent: 'i-globe' };
+  (Array.isArray(m.places) ? m.places : []).filter(p => p && p.id != null && ICON[p.type]).forEach(p => {
+    const b = el('button', 'sc'); b.type = 'button'; b.dataset.action = 'entity-open'; b.dataset.value = String(p.id);
+    b.innerHTML = use(ICON[p.type]); b.appendChild(el('small', '', t('sc_' + (p.type === 'locality' ? 'city' : p.type)))); const n = el('span', '', pick(p.name)); n.dir = 'auto'; b.appendChild(n); host.appendChild(b);
+  });
+  const fam = data.family;
+  if (fam && fam.familyId != null){ const b = el('button', 'sc fam'); b.type = 'button'; b.dataset.action = 'entity-open'; b.dataset.value = String(fam.familyId);
+    b.innerHTML = use('i-family'); b.appendChild(el('small', '', t('sc_family'))); const n = el('span', '', pick(fam.familyName)); n.dir = 'auto'; b.appendChild(n); host.appendChild(b); }
+  host.hidden = !host.children.length;
+}
+function renderHonors(list){
+  list = ALRLTitles.dedupe(list.filter(x => x && pick(x.label)), pick);
+  const isTitle = (x) => x.kind === 'title' || x.kind === 'historical' || !!x.ranking;
+  const titles = list.filter(isTitle), achv = list.filter(x => !isTitle(x));
+  $('#honorsCount').textContent = nf(list.length);
+  const fh = $('#hnFilter'); fh.replaceChildren();
+  if (titles.length && achv.length){
+    [['all', 'f_all', list.length], ['title', 'f_titles', titles.length], ['achv', 'f_achv', achv.length]].forEach(([k, lbl, n]) => {
+      const c = el('button', 'hn-chip'); c.type = 'button'; c.dataset.hnFilter = k; c.setAttribute('aria-pressed', String(HN.filter === k));
+      c.append(t(lbl), ' '); c.appendChild(el('b', '', nf(n))); fh.appendChild(c);
+    });
+  } else HN.filter = 'all';
+  fh.hidden = !fh.children.length;
+  const shown = HN.filter === 'title' ? titles : HN.filter === 'achv' ? achv : list;
+  const grid = $('#hnGrid'); grid.replaceChildren();
+  shown.slice(0, HN.open ? shown.length : HN.LIMIT).forEach(x => {
+    grid.appendChild(ALRLTitles.banner(x, pick, KIND_LBL(), { holder: meHolder() }));
+  });
+  $('#hnEmpty').hidden = list.length > 0;
+  const more = $('#hnMore'); more.hidden = shown.length <= HN.LIMIT; more.textContent = HN.open ? t('less') : `${t('more')} (${nf(shown.length)})`;
+}
+/* @shared titles.js */
+/* ---------- ALRL royal titles: ONE visual identity for every title, achievement and ranking in the app ----------
+   Sizes: hero (profile) · card (grids, rankings) · chip (inline: family, rows, above messages).
+   Template = kind (historical · achievement · scientific · institution · geo · time) → wing style, shield emblem, inner accent.
+   Luxury  = tier (legend > gold > emerald > silver) → metal, feathers, double wings, corner hearts, glow.
+   Hearts replace every decorative star. The shield sits on the bottom edge, wings sit on the side edges. */
+const ALRLTitles = (() => {
+  const KIND = { historical: 'historical', history: 'historical', achievement: 'achievement', scientific: 'scientific', science: 'scientific',
+    institution: 'institution', school: 'institution', institutional: 'institution', geo: 'geo', geographic: 'geo', time: 'time', temporal: 'time' };
+  const TIER = { legend: { n: 6, back: 'mGold', metal: 'mLegend', corners: true }, gold: { n: 5, back: 'mSilver', metal: 'mGold', corners: true },
+                 emerald: { n: 4, back: 'mSilver', metal: 'mEmerald', corners: false }, silver: { n: 3, back: null, metal: 'mSilver', corners: false } };
+  const STYLE = { historical: 'laurel', achievement: 'feather', scientific: 'crystal', institution: 'scroll', geo: 'feather', time: 'crystal' };
+  const EMBLEM = { historical: 'i-crown', achievement: 'i-trophy', scientific: 'i-flask', institution: 'i-book', geo: 'i-globe', time: 'i-hourglass' };
+  const kindOf = (t) => KIND[t && t.kind] || (t && t.ranking ? 'institution' : 'achievement');
+  const tierOf = (t) => TIER[t && t.tier] ? t.tier : 'gold';
+
+  /* the founding title is "أول مؤسس" only — the old wording is removed everywhere, and never shown twice */
+  const ALIAS = [[/العضو\s*المؤسس/g, 'أول مؤسس'], [/founding\s+member/gi, 'First founder']];
+  function cleanText(v){
+    let x = String(v ?? ''); ALIAS.forEach(([re, to]) => { x = x.replace(re, to); });
+    const parts = x.split('·').map(p => p.trim()).filter(Boolean), seen = new Set();
+    return parts.filter(p => { const k = p.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).join(' · ');
+  }
+  const cleanLabel = (l) => l && typeof l === 'object' ? Object.fromEntries(Object.entries(l).map(([k, v]) => [k, cleanText(v)])) : cleanText(l);
+  function normalize(t){ if (!t) return null; return { ...t, label: cleanLabel(t.label), achievement: t.achievement != null ? cleanLabel(t.achievement) : t.achievement }; }
+  function dedupe(list, pick){ const seen = new Set(); return (list || []).map(normalize).filter(t => { const k = String(pick(t.label)).toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }); }
+
+  /* where a title leads: its own source ranking (home entity · historic titles · exact position) */
+  function linkOf(t){
+    if (t && t.familyId != null && !t.ranking) return { entityId: String(t.familyId), rankingId: null, position: null, titleId: t.id != null ? String(t.id) : '', url: `#/entity/${encodeURIComponent(t.familyId)}` };   // family title → family page
+    const r = t && t.ranking; if (!r || r.id == null || r.entityId == null || !(+r.position > 0)) return null;
+    return { entityId: String(r.entityId), rankingId: String(r.id), position: +r.position, titleId: t.id != null ? String(t.id) : '',
+      url: `#/entity/${encodeURIComponent(r.entityId)}/historic/${encodeURIComponent(r.id)}?pos=${+r.position}` };
+  }
+
+  /* shared metals (injected once per page) */
+  function defs(){
+    if (document.getElementById('alrlMetals')) return;
+    const g = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    const d = document.createElement('div'); d.id = 'alrlMetals'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = `<svg width="0" height="0"><defs>${
+      g('mGold', [[0, '#8c6a16'], [.22, '#f3d67c'], [.34, '#fffaf0'], [.5, '#d4af37'], [.72, '#7a5a10'], [.88, '#f3d67c'], [1, '#a07d1c']])}${
+      g('mLegend', [[0, '#8c6a16'], [.2, '#fff6d6'], [.36, '#d4af37'], [.52, '#8dffbf'], [.64, '#1fe07a'], [.8, '#f3d67c'], [1, '#8c6a16']])}${
+      g('mEmerald', [[0, '#4a4f57'], [.22, '#f0f2f5'], [.4, '#8dffbf'], [.55, '#0b6e3c'], [.75, '#c9cdd3'], [1, '#1fe07a']])}${
+      g('mSilver', [[0, '#4a4f57'], [.25, '#fbfcfd'], [.45, '#9aa0a8'], [.65, '#e6e9ee'], [.85, '#6b7078'], [1, '#f0f2f5']])}</defs></svg>`;
+    document.body.prepend(d);
+  }
+
+  /* wings — drawn per template, attached at x=60 (the frame side) */
+  function wing(kind, tier){
+    const T = TIER[tier], style = STYLE[kind];
+    const ray = (k, n, s) => { const a = (-62 + (k * 118) / Math.max(1, n - 1)) * Math.PI / 180, r = (54 - Math.abs(k - (n - 1) / 2) * 6) * s, y0 = 50 + (k - (n - 1) / 2) * 7;
+      return { y0, tx: 60 - Math.cos(a) * r, ty: y0 + Math.sin(a) * r * .9 }; };
+    const f = (v) => v.toFixed(1);
+    function layer(n, s, metal, op){
+      let body = '';
+      for (let k = 0; k < n; k++){
+        const { y0, tx, ty } = ray(k, n, s), w = 9.5 * s;
+        if (style === 'crystal') body += `<path d="M60 ${f(y0 - w * .55)}L${f(tx)} ${f(ty)}L60 ${f(y0 + w * .55)}Z"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".6"/>`;
+        else if (style === 'scroll') body += `<path d="M60 ${f(y0)}C${f(60 - (60 - tx) * .45)} ${f(y0 - 10)} ${f(tx + 12)} ${f(ty - 8)} ${f(tx + 3)} ${f(ty)}a4.6 4.6 0 1 0 5.5 5" fill="none" stroke="url(#${metal})" stroke-width="${f(3.6 * s)}" stroke-linecap="round"/>`;
+        else if (style === 'laurel'){ const cx = (60 + tx) / 2, cy = (y0 + ty) / 2, ang = Math.atan2(ty - y0, tx - 60) * 180 / Math.PI;
+          body += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(Math.hypot(tx - 60, ty - y0) / 2)}" ry="${f(4.4 * s)}" transform="rotate(${f(ang)} ${f(cx)} ${f(cy)})"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".7"/>`; }
+        else body += `<path d="M60 ${f(y0 - w)}Q${f((60 + tx) / 2)} ${f(ty - w * 1.6)} ${f(tx)} ${f(ty)}Q${f((60 + tx) / 2 + 4)} ${f(ty + w * 1.2)} 60 ${f(y0 + w)}Z"/>`;
+      }
+      return `<g class="fl" fill="url(#${metal})" stroke="rgba(0,0,0,.55)" stroke-width=".7" opacity="${op}">${body}</g>`;
+    }
+    const back = T.back ? layer(T.n + 1, 1.13, kind === 'geo' ? 'mEmerald' : T.back, .78) : '';
+    return `<svg viewBox="0 0 64 100" preserveAspectRatio="xMaxYMid meet">${back}${layer(T.n, 1, T.metal, 1)}` +
+      `<circle cx="58" cy="50" r="7" fill="url(#${T.metal})" stroke="rgba(0,0,0,.65)" stroke-width=".9"/>${heartPath(58, 50.6, .26, '#0a0b0d')}</svg>`;
+  }
+  const heartPath = (cx, cy, s, fill) => `<path transform="translate(${cx} ${cy}) scale(${s}) translate(-16 -14.5)" fill="${fill}" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z"/>`;
+  /* metallic, engraved heart (replaces stars) */
+  const heart = (metal) => `<svg viewBox="0 0 32 28"><path d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.65)" stroke-width="1.1"/>` +
+    `<path transform="translate(16 14) scale(.56) translate(-16 -14.5)" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>` +
+    `<path d="M8.6 6.2c-2.2.5-3.6 2.4-3.4 4.7" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  /* shield fixed on the bottom edge */
+  const shield = (metal, icon) => `<svg viewBox="0 0 44 50"><path d="M22 49C10 44 3 35 3 22V7.5L22 1.5l19 6V22c0 13-7 22-19 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.75)" stroke-width="1.2"/>` +
+    `<path d="M22 43.5C12.8 39.4 8 32 8 22V11l14-4.3L36 11v11c0 10-4.8 17.4-14 21.5z" fill="#0b0c0e" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>` +
+    `<use href="#${icon}" x="12" y="13" width="20" height="20" fill="none" stroke="url(#${metal})" stroke-width="2.3"/><path d="M8 9.4 22 5.2" stroke="rgba(255,255,255,.75)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+
+  /* turns any element with .rf-rim > .rf-in into a royal frame */
+  function decorate(root, t, size){
+    defs();
+    const kind = kindOf(t), tier = tierOf(t), T = TIER[tier];
+    root.classList.add('rf', 'rf-' + size, 'k-' + kind, 't-' + tier); root.dataset.kind = kind; root.dataset.tier = tier;
+    root.querySelectorAll(':scope > .rf-deco').forEach(n => n.remove());
+    const add = (cls, html) => { const s = document.createElement('span'); s.className = 'rf-deco ' + cls; s.setAttribute('aria-hidden', 'true'); s.innerHTML = html; root.appendChild(s); };
+    add('rf-wing l', wing(kind, tier)); add('rf-wing r', wing(kind, tier));
+    if (size !== 'chip'){
+      add('rf-heart top', heart(T.metal));
+      if (T.corners && (size === 'hero' || size === 'banner')) ['c1', 'c2', 'c3', 'c4'].forEach(c => add('rf-heart corner ' + c, heart(T.metal)));
+      const ic = t && t.icon && !/^(star|spark|stars)$/.test(t.icon) && document.getElementById('i-' + t.icon) ? 'i-' + t.icon : EMBLEM[kind];   // no decorative stars
+      add('rf-shield', shield(T.metal, ic));
+    }
+    return root;
+  }
+  function wire(el, t){
+    const lk = linkOf(t);
+    if (lk){ el.dataset.action = 'ranking-open'; el.dataset.value = JSON.stringify(lk); el.dataset.href = lk.url; }
+    else { el.dataset.action = 'title-open'; el.dataset.value = String(t && t.id != null ? t.id : ''); }
+  }
+  /* inline title (family members, rows, above messages) */
+  function chip(t, pick){
+    t = normalize(t); const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(TIER[tierOf(t)].metal);
+    const tx = document.createElement('span'); tx.className = 'rf-txt'; tx.textContent = pick(t.label); tx.dir = 'auto';
+    inn.append(h, tx); rim.appendChild(inn); b.appendChild(rim); wire(b, t); return decorate(b, t, 'chip');
+  }
+  /* card (titles & achievements grid, ranking tiles) */
+  function card(t, pick, labels = {}){
+    t = normalize(t); const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const kd = document.createElement('span'); kd.className = 'rf-kind'; kd.textContent = labels[kindOf(t)] || ''; if (kd.textContent) inn.appendChild(kd);
+    if (t.ranking && +t.ranking.position > 0){ const r = document.createElement('span'); r.className = 'rf-rank'; r.textContent = String(+t.ranking.position); r.dir = 'ltr'; inn.appendChild(r); }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; inn.appendChild(tx);
+    const meta = t.date || t.year; if (meta){ const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); inn.appendChild(m); }
+    rim.appendChild(inn); b.appendChild(rim); wire(b, t); return decorate(b, t, 'card');
+  }
+  /* BANNER — the one way titles are listed anywhere in the app: full width, large, one per line (never side by side).
+     opts.holder = { name, photo } shows who holds it (family members, notable people) · opts.rank overrides the shown number */
+  /* banner — the ONE royal title card used wherever titles are listed.
+     Layout (RTL): [photo / logo at the far right] [full name] → [title directly under the name]
+     Bottom edge: date · royal shield in the middle · hearts. Nothing is invented: a missing field is simply not shown.
+     opts.holder = { name, photo, initials, note, node } (node = trusted element shown when there is no photo, e.g. an entity-type icon)
+     t.holder is used when the data itself carries the holder. */
+  const NS = 'http://www.w3.org/2000/svg';
+  function initialsOf(n){ return String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join(''); }
+  function safeSrc(u){
+    if (typeof u !== 'string' || !u) return '';
+    if (/^(data:image\/|blob:)/i.test(u)) return u;
+    try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+  }
+  function banner(t, pick, labels = {}, opts = {}){
+    t = normalize(t); const tier = tierOf(t), T = TIER[tier];
+    const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim';
+    const inn = document.createElement('span'); inn.className = 'rf-in';
+    const main = document.createElement('span'); main.className = 'rf-main';
+    const hd = opts.holder || t.holder || null;
+    const hName = hd ? pick(hd.name) : '';
+    // photo / logo — far right (inline-start in Arabic)
+    const av = document.createElement('span'); av.className = 'rf-av';
+    const ph = document.createElement('span'); ph.className = 'rf-ph';
+    const src = hd ? safeSrc(hd.photo || hd.logo) : '';
+    if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
+    else if (hd && hd.node instanceof Node){ ph.appendChild(hd.node); }
+    else if (hName || (hd && hd.initials)){ const s = document.createElement('span'); s.className = 'rf-ini'; s.textContent = (hd && hd.initials) || initialsOf(hName); ph.appendChild(s); }
+    else { ph.classList.add('is-emblem'); ph.innerHTML = '<svg aria-hidden="true"><use href="#' + EMBLEM[kindOf(t)] + '"/></svg>'; }
+    av.appendChild(ph);
+    if (hd && hd.verified){ const v = document.createElement('i'); v.className = 'rf-ver'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'; av.appendChild(v); }
+    const pos = opts.rank != null ? opts.rank : (t.ranking && +t.ranking.position > 0 ? +t.ranking.position : (t.rank != null ? t.rank : null));
+    if (pos != null && pos !== ''){ const r = document.createElement('span'); r.className = 'rf-pos'; r.dir = 'ltr'; r.textContent = '#' + String(pos); av.appendChild(r); }
+    main.appendChild(av);
+    // name, then the title directly under it
+    const body = document.createElement('span'); body.className = 'rf-body';
+    const kd = labels[kindOf(t)], note = hd && pick(hd.note);
+    if (kd || note){ const k = document.createElement('span'); k.className = 'rf-kind'; if (kd) k.append(kd);   // top line: title type · relation
+      if (note){ const n = document.createElement('span'); n.className = 'rf-note'; n.dir = 'auto'; n.textContent = note; if (kd){ const d = document.createElement('i'); d.className = 'rf-dot'; d.setAttribute('aria-hidden', 'true'); d.textContent = '·'; k.appendChild(d); } k.appendChild(n); } body.appendChild(k); }
+    if (hName){
+      const nr = document.createElement('span'); nr.className = 'rf-name';
+      const nm = document.createElement('span'); nm.className = 'rf-holder'; nm.dir = 'auto'; nm.textContent = hName; nr.appendChild(nm);
+      body.appendChild(nr);
+    }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; body.appendChild(tx);
+    main.appendChild(body); inn.appendChild(main);
+    // bottom edge: date · (shield) · hearts
+    const foot = document.createElement('span'); foot.className = 'rf-foot';
+    const dt = document.createElement('span'); dt.className = 'rf-date';
+    const meta = opts.meta != null ? opts.meta : (t.date || t.year);
+    if (meta){ const cal = document.createElementNS(NS, 'svg'); cal.setAttribute('aria-hidden', 'true'); cal.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'; const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); dt.append(cal, m); }
+    const lk = document.createElement('span'); lk.className = 'rf-likes';
+    const hv = t.hearts != null ? t.hearts : (opts.hearts != null ? opts.hearts : null);
+    if (hv != null && hv !== '' && isFinite(+hv)){ const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(T.metal); const n = document.createElement('bdi'); n.className = 'rf-meta'; n.textContent = new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn').format(+hv); lk.append(h, n); }
+    foot.append(dt, lk); inn.appendChild(foot);
+    rim.appendChild(inn); b.appendChild(rim);
+    b.setAttribute('aria-label', [hName, pick(t.label), pos != null && pos !== '' ? '#' + pos : ''].filter(Boolean).join(' — '));
+    wire(b, t); return decorate(b, t, 'banner');
+  }
+  /* stack: vertical list of banners (helper for any screen) */
+  function stack(list, pick, labels, optsFn){ const s = document.createElement('div'); s.className = 'rf-stack'; (list || []).forEach((t, i) => s.appendChild(banner(t, pick, labels, optsFn ? optsFn(t, i) : {}))); return s; }
+  return { normalize, dedupe, cleanText, linkOf, defs, decorate, chip, card, banner, stack, wire, heart, kindOf, tierOf, initialsOf, KINDS: Object.keys(STYLE) };
+})();
+
+/* @end shared titles.js */
+/* ---------- Family engine: derives every relation from two facts per person (fatherId, motherId) + confirmed unions ----------
+   Input  (from the app, real accounts only):
+     { rootId, isOwner,
+       people:[{ id, name, photo, initials, gender:'m'|'f', fatherId, motherId, born, private, title:{ id, label, tier, icon } }],
+       unions:[{ id, a, b, type:'marriage'|'engagement'|'partner', status:'confirmed'|'pending', public, order }],
+       friends:[{ id, status:'accepted'|'pending' }], pet:{ name, species, photo }, requests:[{ id, fromId, relation }] }
+   Rules: only confirmed + public unions are shown; romantic (non-marriage) unions only when there is no visible marriage;
+   a person is placed once (first relation wins); self-parent, wrong-gender parent and ancestry cycles are rejected. */
+const FamilyEngine = (() => {
+  const S = (v) => v == null || v === '' ? null : String(v);
+  const byBorn = (a, b) => (String(a.born ?? '9999')).localeCompare(String(b.born ?? '9999')) || String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+  const TIER_W = { legend: 0, gold: 1, emerald: 2, silver: 3 };
+
+  function build(fam){
+    if (!fam || fam.rootId == null) return null;
+    const people = new Map(), conflicts = [];
+    (Array.isArray(fam.people) ? fam.people : Object.values(fam.people || {})).forEach(p => {
+      if (!p || p.id == null) return;
+      const id = String(p.id);
+      if (people.has(id)){ conflicts.push({ type: 'duplicate-id', id }); return; }
+      people.set(id, { ...p, id, fatherId: S(p.fatherId), motherId: S(p.motherId) });
+    });
+    const get = (id) => id == null ? null : people.get(String(id)) || null;
+
+    // 1) reject impossible parent links
+    for (const p of people.values()){
+      for (const k of ['fatherId', 'motherId']){
+        if (!p[k]) continue;
+        const q = get(p[k]);
+        if (!q){ p[k] = null; continue; }                                   // parent not shared / not visible → unknown
+        if (q.id === p.id){ conflicts.push({ type: 'self-parent', id: p.id }); p[k] = null; continue; }
+        if ((k === 'fatherId' && q.gender === 'f') || (k === 'motherId' && q.gender === 'm')){ conflicts.push({ type: 'parent-gender', id: p.id, parent: q.id }); p[k] = null; }
+      }
+    }
+    // 2) reject ancestry cycles (someone becoming their own ancestor)
+    const reaches = (from, target) => {
+      const seen = new Set(), st = [from];
+      while (st.length){ const id = st.pop(); if (!id || seen.has(id)) continue; if (id === target) return true; seen.add(id); const q = get(id); if (q){ st.push(q.fatherId, q.motherId); } }
+      return false;
+    };
+    for (const p of people.values()) for (const k of ['fatherId', 'motherId']) if (p[k] && reaches(p[k], p.id)){ conflicts.push({ type: 'cycle', id: p.id, parent: p[k] }); p[k] = null; }
+
+    // indexes
+    const kids = new Map();
+    for (const p of people.values()) for (const k of [p.fatherId, p.motherId]) if (k){ if (!kids.has(k)) kids.set(k, []); kids.get(k).push(p); }
+    const childrenOf = (id) => (kids.get(id) || []).slice().sort(byBorn);
+    const unionSeen = new Set();
+    const unions = (fam.unions || []).filter(u => {
+      if (!u || u.status !== 'confirmed' || u.public === false) return false;
+      const a = S(u.a), b = S(u.b); if (!a || !b || a === b || !get(a) || !get(b)) return false;
+      const key = [a, b].sort().join('|') + '|' + (u.type || 'marriage'); if (unionSeen.has(key)) return false; unionSeen.add(key); return true;
+    });
+
+    const root = get(fam.rootId); if (!root) return null;
+    const placed = new Map([[root.id, 'self']]), dupes = [];
+    const take = (p, rel) => { if (!p) return null; if (placed.has(p.id)){ if (placed.get(p.id) !== rel) dupes.push({ id: p.id, kept: placed.get(p.id), skipped: rel }); return null; } placed.set(p.id, rel); return p; };
+    const g = (p, m, f) => p && p.gender === 'f' ? f : m;
+
+    // parents & grandparents
+    const father = take(get(root.fatherId), 'father'), mother = take(get(root.motherId), 'mother');
+    const gp = {
+      pf: father ? take(get(father.fatherId), 'pf') : null, pm: father ? take(get(father.motherId), 'pm') : null,
+      mf: mother ? take(get(mother.fatherId), 'mf') : null, mm: mother ? take(get(mother.motherId), 'mm') : null
+    };
+
+    // spouses (marriages first; engagement/partner only when no visible marriage) and children per spouse
+    const mine = unions.filter(u => S(u.a) === root.id || S(u.b) === root.id).sort((x, y) => (x.order ?? 0) - (y.order ?? 0));
+    const marriages = mine.filter(u => (u.type || 'marriage') === 'marriage');
+    const shownUnions = marriages.length ? marriages : mine.filter(u => u.type === 'engagement' || u.type === 'partner');
+    const spouses = [];
+    shownUnions.forEach(u => {
+      const other = get(S(u.a) === root.id ? u.b : u.a);
+      const rel = (u.type || 'marriage') === 'marriage' ? g(other, 'husband', 'wife') : u.type === 'engagement' ? g(other, 'fiance', 'fiancee') : g(other, 'partner_m', 'partner_f');
+      const p = take(other, rel); if (p) spouses.push({ person: p, union: u, rel, children: [] });
+    });
+    const myKids = childrenOf(root.id), otherParents = [];
+    myKids.forEach(c => {
+      const otherId = c.fatherId === root.id ? c.motherId : c.fatherId;
+      const p = take(c, g(c, 'son', 'daughter')); if (!p) return;
+      const sp = spouses.find(s => s.person.id === otherId);
+      if (sp){ sp.children.push(p); return; }
+      let grp = otherParents.find(o => o.parentId === otherId);
+      if (!grp){ grp = { parentId: otherId, parent: get(otherId), children: [] }; otherParents.push(grp); }
+      grp.children.push(p);
+    });
+
+    // siblings: full / paternal-half / maternal-half
+    const siblings = { full: [], paternal: [], maternal: [] };
+    const F = root.fatherId, M = root.motherId;
+    const sibCand = new Map(); [...childrenOf(F), ...childrenOf(M)].forEach(s => { if (s.id !== root.id) sibCand.set(s.id, s); });
+    [...sibCand.values()].sort(byBorn).forEach(s => {
+      const sameF = !!F && s.fatherId === F, sameM = !!M && s.motherId === M;
+      const kind = sameF && sameM ? 'full' : sameF ? 'paternal' : 'maternal';
+      const p = take(s, g(s, 'bro_', 'sis_') + kind); if (p) siblings[kind].push(p);
+    });
+
+    // uncles/aunts, grouped by the grandparents' unions so half-branches never mix
+    function branches(parent, side){
+      if (!parent) return [];
+      const GF = parent.fatherId, GM = parent.motherId, out = new Map();
+      const cand = new Map(); [...childrenOf(GF), ...childrenOf(GM)].forEach(s => { if (s.id !== parent.id) cand.set(s.id, s); });
+      [...cand.values()].sort(byBorn).forEach(s => {
+        const key = (s.fatherId || '?') + '|' + (s.motherId || '?');
+        if (!out.has(key)) out.set(key, { key, fatherId: s.fatherId, motherId: s.motherId, father: get(s.fatherId), mother: get(s.motherId), full: s.fatherId === GF && s.motherId === GM, male: [], female: [] });
+        const rel = side === 'p' ? g(s, 'uncle_p', 'aunt_p') : g(s, 'uncle_m', 'aunt_m');
+        const p = take(s, rel); if (p) out.get(key)[s.gender === 'f' ? 'female' : 'male'].push(p);
+      });
+      return [...out.values()].filter(b => b.male.length || b.female.length).sort((a, b) => (b.full - a.full));
+    }
+    const paternal = branches(father || get(root.fatherId), 'p'), maternal = branches(mother || get(root.motherId), 'm');
+
+    // grandchildren from every child, keeping the other parent (e.g. each wife of a son)
+    const grandchildren = [];
+    myKids.forEach(c => {
+      const items = [];
+      childrenOf(c.id).forEach(x => { const p = take(x, g(x, 'gson', 'gdaughter')); if (p) items.push({ person: p, other: get(x.fatherId === c.id ? x.motherId : x.fatherId) }); });
+      if (items.length) grandchildren.push({ via: c, items });
+    });
+
+    // everyone with a real title, wherever they sit in the family
+    const achievers = [];
+    for (const [id, rel] of placed){ if (rel === 'self') continue; const p = get(id); if (p && !p.private && p.title && p.title.label) achievers.push({ person: p, rel }); }
+    const ORDER = ['father', 'mother', 'pf', 'pm', 'mf', 'mm', 'wife', 'husband', 'fiancee', 'fiance', 'partner_f', 'partner_m', 'son', 'daughter', 'bro_full', 'sis_full', 'bro_paternal', 'sis_paternal', 'bro_maternal', 'sis_maternal', 'uncle_p', 'aunt_p', 'uncle_m', 'aunt_m', 'gson', 'gdaughter'];
+    achievers.sort((a, b) => (TIER_W[a.person.title.tier] ?? 4) - (TIER_W[b.person.title.tier] ?? 4) || ORDER.indexOf(a.rel) - ORDER.indexOf(b.rel));
+
+    const count = (arr) => arr.reduce((n, b) => n + b.male.length + b.female.length, 0);
+    return {
+      root, father, mother, gp, spouses, otherParents, siblings, paternal, maternal, grandchildren, achievers, placed, conflicts, dupes, get,
+      stats: {
+        siblings: siblings.full.length + siblings.paternal.length + siblings.maternal.length,
+        spouses: spouses.length,
+        children: spouses.reduce((n, s) => n + s.children.length, 0) + otherParents.reduce((n, o) => n + o.children.length, 0),
+        grandchildren: grandchildren.reduce((n, x) => n + x.items.length, 0),
+        paternal: count(paternal), maternal: count(maternal)
+      }
+    };
+  }
+  return { build };
+})();
+
+/* ---------- Family tree UI: compact view in the profile + full explorer ---------- */
+const tf = (k, o = {}) => t(k).replace(/\{(\w+)\}/g, (_, x) => o[x] ?? '');
+const initialsOf = (n) => String(n || '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('');
+let FT = null;                         // last computed tree (FamilyEngine.build)
+
+/* one person: photo · full name · relation · real title (if any) */
+function pnode(p, rel, opt = {}){
+  const box = el('div', 'pn' + (opt.cls ? ' ' + opt.cls : ''));
+  if (!p){                                         // relation not registered
+    box.classList.add('is-empty');
+    const m = el('div', 'pn-main'); const av = el('span', 'pn-av'); const ph = el('span'); ph.innerHTML = use('i-user'); av.appendChild(ph); m.appendChild(av);
+    m.appendChild(el('span', 'pn-name', t('not_set'))); if (rel) m.appendChild(el('span', 'pn-rel', t('rel_' + rel)));
+    box.appendChild(m);
+    if (opt.addable && FT && data.family.isOwner){ const a = el('button', 'pn-add', t('add_rel')); a.type = 'button'; a.dataset.action = 'family-add-relation'; a.dataset.value = rel; box.appendChild(a); }
+    return box;
+  }
+  if (p.private){                                  // relative who did not allow showing their data
+    box.classList.add('is-private');
+    const m = el('div', 'pn-main'); const av = el('span', 'pn-av'); const ph = el('span'); ph.innerHTML = use('i-lock'); av.appendChild(ph); m.appendChild(av);
+    m.appendChild(el('span', 'pn-name', t('private_p'))); if (rel) m.appendChild(el('span', 'pn-rel', t('rel_' + rel)));
+    box.appendChild(m); return box;
+  }
+  const ti = p.title && pick(p.title.label) ? p.title : null;
+  if (ti) box.classList.add('t-' + tierOf(ti.tier));
+  box.dataset.node = p.id;
+  const m = el('button', 'pn-main'); m.type = 'button'; m.dataset.person = p.id;
+  m.setAttribute('aria-label', [p.name, rel ? t('rel_' + rel) : ''].filter(Boolean).join(' — '));
+  const av = el('span', 'pn-av'); const ph = el('span'); const src = safeImg(p.photo);
+  if (src){ const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); } else ph.textContent = p.initials || initialsOf(p.name);
+  av.appendChild(ph); m.appendChild(av);
+  const nm = el('span', 'pn-name', p.name || ''); nm.dir = 'auto'; m.appendChild(nm);
+  if (rel) m.appendChild(el('span', 'pn-rel', t('rel_' + rel)));
+  box.appendChild(m);
+  if (opt.note){ const n = el('span', 'pn-note', opt.note); n.dir = 'auto'; box.appendChild(n); }
+  if (ti){ const md = el('i', 'pn-medal'); md.setAttribute('aria-hidden', 'true'); md.innerHTML = use(ICONS[ti.icon] && !/^(star|spark)$/.test(ti.icon) ? ICONS[ti.icon] : 'i-crown'); av.appendChild(md); }
+  return box;
+}
+
+function renderFamily(){
+  const sec = $('#family'), fam = data.family;
+  FT = fam && typeof FamilyEngine !== 'undefined' ? FamilyEngine.build(fam) : null;
+  sec.hidden = !FT; if (!FT) return;
+  if (FT.conflicts.length || FT.dupes.length) act('family-integrity', JSON.stringify({ conflicts: FT.conflicts, duplicates: FT.dupes }));
+  $('#famCount').textContent = nf(FT.placed.size);
+  const fl = $('#famLink'); fl.hidden = fam.familyId == null; if (fam.familyId != null){ fl.dataset.value = String(fam.familyId); $('#famLinkTxt').textContent = tf('fam_page', { n: pick(fam.familyName) || '' }); }
+
+  // compact tree: owner → parents → grandparents (paternal side / maternal side)
+  const mini = $('#ftMini'); mini.replaceChildren();
+  const rootW = el('div', 'ft-root'); rootW.appendChild(pnode(FT.root, 'self', { cls: 'is-root' })); mini.appendChild(rootW);
+  const sides = el('div', 'ft-sides');
+  [['pat', FT.father, 'father', ['pf', 'pm']], ['mat', FT.mother, 'mother', ['mf', 'mm']]].forEach(([cls, par, rel, gps]) => {
+    const side = el('div', 'ft-side ' + cls);
+    const pn = pnode(par, rel, { addable: true }); pn.classList.add('has-pair'); side.appendChild(pn);
+    const pair = el('div', 'ft-pair'); gps.forEach(k => pair.appendChild(pnode(FT.gp[k], k, { cls: 'sz-s', addable: !!par }))); side.appendChild(pair);
+    sides.appendChild(side);
+  });
+  mini.appendChild(sides);
+
+  // branch counters
+  const br = $('#ftBranches'); br.replaceChildren();
+  const spouseKey = FT.spouses[0] ? (/^(wife|husband)$/.test(FT.spouses[0].rel) ? (FT.root.gender === 'f' ? 'b_spouses_f' : 'b_spouses_m') : 'b_partner') : (FT.root.gender === 'f' ? 'b_spouses_f' : 'b_spouses_m');
+  [['siblings', 'b_siblings', FT.stats.siblings], ['spouses', spouseKey, FT.stats.spouses], ['children', 'b_children', FT.stats.children],
+   ['grand', 'b_grand', FT.stats.grandchildren], ['paternal', 'b_paternal', FT.stats.paternal], ['maternal', 'b_maternal', FT.stats.maternal]]
+    .filter(x => x[2] > 0).forEach(([band, lbl, n]) => {
+      const b = el('button', 'ft-br' + (band === 'maternal' ? ' mat' : '')); b.type = 'button'; b.dataset.ftExplore = band === 'children' ? 'spouses' : band;
+      b.appendChild(el('b', '', nf(n))); b.appendChild(el('span', '', t(lbl))); br.appendChild(b);
+    });
+  br.hidden = !br.children.length;
+
+  // family members who hold real titles — even in far branches
+  const ach = $('#ftAchv'); ach.replaceChildren();
+  FT.achievers.forEach(({ person, rel }) => ach.appendChild(ALRLTitles.banner(person.title, pick, KIND_LBL(), { holder: { name: person.name || '', photo: person.photo, initials: person.initials, note: t('rel_' + rel) } })));
+  $('#ftAchvWrap').hidden = !FT.achievers.length;
+
+  // relationship confirmation requests (owner only): nothing is linked until accepted
+  const reqs = (fam.requests || []).filter(r => r && r.id != null), rq = $('#ftReq'); rq.replaceChildren();
+  if (fam.isOwner) reqs.forEach(r => {
+    const row = el('div', 'ft-rq'); const who = FT.get(r.fromId);
+    row.appendChild(pnode(who && !who.private ? { ...who, title: null } : null, null, { cls: 'sz-s' }));
+    const tx = el('div', 'ft-rq-txt'); const nb = el('b', '', who && !who.private ? who.name : ''); nb.dir = 'auto'; tx.appendChild(nb);
+    const rl = el('span', '', pick(r.relation)); rl.dir = 'auto'; tx.appendChild(rl); row.appendChild(tx);
+    const ac = el('div', 'ft-rq-act');
+    const ok = el('button', 'ok', t('accept')); ok.type = 'button'; ok.dataset.action = 'family-request-accept'; ok.dataset.value = String(r.id);
+    const no = el('button', 'no', t('reject')); no.type = 'button'; no.dataset.action = 'family-request-reject'; no.dataset.value = String(r.id);
+    ac.append(ok, no); row.appendChild(ac); rq.appendChild(row);
+  });
+  $('#ftReqWrap').hidden = !(fam.isOwner && reqs.length);
+
+  // close friends: max 5, shown only after they accepted; owner sees pending + empty slots
+  const fr = $('#ftFriends'); fr.replaceChildren();
+  const list = (fam.friends || []).map(f => ({ ...f, p: FT.get(f.id) })).filter(f => f.p && (f.status === 'accepted' || (fam.isOwner && f.status === 'pending'))).slice(0, 5);
+  list.forEach(f => {
+    const pending = f.status !== 'accepted';
+    const it = el('div', 'ft-fitem' + (pending ? ' is-pending' : ''));
+    const top = el('div', 'ft-frow'); const node = pnode({ ...f.p, title: null }, null, { cls: 'pn-row' }); top.appendChild(node);
+    if (pending) top.appendChild(el('span', 'ft-pend', t('pending')));
+    if (fam.isOwner){
+      const ctl = el('div', 'ft-ctl');
+      const mk = (a, ic, lbl, cls) => { const b = el('button', cls || ''); b.type = 'button'; b.dataset.action = a; b.dataset.value = String(f.id); b.setAttribute('aria-label', t(lbl)); b.innerHTML = use(ic); return b; };
+      if (pending) ctl.appendChild(mk('close-friend-cancel', 'i-x', 'cancel', 'rm'));
+      else { ctl.appendChild(mk('close-friend-replace', 'i-swap', 'replace')); ctl.appendChild(mk('close-friend-remove', 'i-x', 'remove', 'rm')); }
+      top.appendChild(ctl);
+    }
+    it.appendChild(top);
+    if (!pending && f.p.title && pick(f.p.title.label)) it.appendChild(ALRLTitles.banner(f.p.title, pick, KIND_LBL(), { holder: { name: f.p.name || '', photo: f.p.photo, initials: f.p.initials } }));
+    fr.appendChild(it);
+  });
+  if (fam.isOwner && list.length < 5){
+    const b = el('button', 'ft-fadd'); b.type = 'button'; b.dataset.action = 'close-friend-add'; b.dataset.value = String(list.length + 1);
+    b.innerHTML = use('i-plus'); b.appendChild(el('span', '', t('add_friend'))); b.appendChild(el('b', '', `${nf(5 - list.length)}`)); fr.appendChild(b);
+  }
+  $('#ftFriendsN').textContent = `${nf(list.filter(f => f.status === 'accepted').length)} / ${nf(5)}`;
+  $('#ftFriendsWrap').hidden = !fr.children.length;
+
+  // pet (optional)
+  const pet = fam.pet && (fam.pet.name || fam.pet.species || fam.pet.photo) ? fam.pet : null, ph = $('#ftPet'); ph.replaceChildren();
+  if (pet){
+    const c = el('div', 'ft-pet'); const im = el('span', 'ft-pet-ph'); const src = safeImg(pet.photo);
+    if (src){ const i = el('img'); i.src = src; i.alt = ''; i.loading = 'lazy'; im.appendChild(i); } else im.innerHTML = use('i-paw');
+    c.appendChild(im);
+    const tx = el('div', 'ft-pet-txt'); const nb = el('b', '', pick(pet.name)); nb.dir = 'auto'; tx.appendChild(nb); const sp = el('span', '', pick(pet.species)); sp.dir = 'auto'; tx.appendChild(sp); c.appendChild(tx);
+    if (fam.isOwner){ const ctl = el('div', 'ft-ctl');
+      [['pet-edit', 'i-pen', 'pet_edit', ''], ['pet-remove', 'i-x', 'remove', 'rm']].forEach(([a, ic, l, cl]) => { const b = el('button', cl); b.type = 'button'; b.dataset.action = a; b.setAttribute('aria-label', t(l)); b.innerHTML = use(ic); ctl.appendChild(b); });
+      c.appendChild(ctl); }
+    ph.appendChild(c);
+  } else if (fam.isOwner){ const b = el('button', 'ft-pet-add'); b.type = 'button'; b.dataset.action = 'pet-add'; b.innerHTML = use('i-paw'); b.appendChild(el('span', '', t('add_pet'))); ph.appendChild(b); }
+  $('#ftPetWrap').hidden = !ph.children.length;
+
+  if (!$('#ftx').hidden) Explorer.render();
+}
+
+/* ---------- Full explorer: every branch, pan / pinch-zoom / wheel, jump to branches, back to owner ---------- */
+const Explorer = (() => {
+  const V = { x: 0, y: 0, k: 1 }, MIN = .3, MAX = 2.2;
+  let view, world, bands, svg, links = [], pointers = new Map(), pinch = null, drag = null, moved = false, lastFocus = null;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const apply = () => { world.style.transform = `translate3d(${V.x}px,${V.y}px,0) scale(${V.k})`; };
+  const pos = (n) => { let x = 0, y = 0; while (n && n !== world){ x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };
+  function zoomAt(cx, cy, f){ const k = clamp(V.k * f, MIN, MAX), r = k / V.k; V.x = cx - (cx - V.x) * r; V.y = cy - (cy - V.y) * r; V.k = k; apply(); }
+  function focus(n, k = V.k, top = false){
+    if (!n) return; const p = pos(n); V.k = clamp(k, MIN, MAX);
+    V.x = view.clientWidth / 2 - (p.x + n.offsetWidth / 2) * V.k;
+    V.y = top ? 18 - p.y * V.k : view.clientHeight / 2 - (p.y + n.offsetHeight / 2) * V.k; apply();
+  }
+  function fit(){ const k = clamp(Math.min(view.clientWidth / world.offsetWidth, view.clientHeight / world.offsetHeight), MIN, 1); V.k = k; V.x = (view.clientWidth - world.offsetWidth * k) / 2; V.y = 8; apply(); }
+
+  function band(key, title){ const b = el('section', 'xb'); b.dataset.band = key; if (title) b.appendChild(el('h3', 'xb-h', title)); const row = el('div', 'xb-row'); b.appendChild(row); bands.appendChild(b); return row; }
+  function cluster(cls, head){ const c = el('div', 'xc ' + cls); if (head){ const h = el('div', 'xc-h'); h.append(...head); c.appendChild(h); } const r = el('div', 'xc-row'); c.appendChild(r); return [c, r]; }
+  const nameOrDash = (p) => p && !p.private ? (p.name || '—') : t('private_p');
+  const B = (txt) => { const b = el('b', '', txt); b.dir = 'auto'; return b; };
+  const link = (a, b, tone) => { if (a && b) links.push([a, b, tone]); };
+
+  function render(){
+    if (!FT) return;
+    bands.replaceChildren(); links = []; const T = FT, jump = [];
+    $('#ftxTitle').textContent = tf('ftx_title', { n: T.root.name || '' });
+
+    const rRow = band('root', null); const rootN = pnode(T.root, 'self', { cls: 'is-root' }); rRow.appendChild(rootN); jump.push(['root', 'x_root', 1]);
+    // parents
+    const pRow = band('parents', t('x_parents'));
+    const fN = pnode(T.father, 'father'), mN = pnode(T.mother, 'mother'); pRow.append(fN, mN); link(rootN, fN, 'g'); link(rootN, mN, 'n');
+    // grandparents (each pair under its own parent)
+    const gRow = band('gp', t('x_gp')); const gpN = {};
+    [['pat', ['pf', 'pm'], fN, 'g'], ['mat', ['mf', 'mm'], mN, 'n']].forEach(([cls, ks, par, tone]) => {
+      const [c, r] = cluster(cls, [B(t(cls === 'pat' ? 'x_side_p' : 'x_side_m'))]);
+      ks.forEach(k => { gpN[k] = pnode(T.gp[k], k); r.appendChild(gpN[k]); }); gRow.appendChild(c); link(par, c, tone);
+    });
+    jump.push(['parents', 'x_parents', [T.father, T.mother].filter(Boolean).length]);
+    jump.push(['gp', 'x_gp', ['pf', 'pm', 'mf', 'mm'].filter(k => T.gp[k]).length]);
+    // uncles & aunts — one cluster per grandparents' union, so half-branches stay apart
+    if (T.paternal.length || T.maternal.length){
+      const uRow = band('uncles', t('x_uncles'));
+      [[T.paternal, 'pat', 'g', ['pf', 'pm']], [T.maternal, 'mat', 'n', ['mf', 'mm']]].forEach(([list, cls, tone, ks]) => list.forEach(b => {
+        const [c, r] = cluster(cls, [tf(cls === 'pat' ? 'x_branch_p' : 'x_branch_m', {}), ' ', B(nameOrDash(b.father)), ' ' + t('and') + ' ', B(nameOrDash(b.mother))]);
+        [...b.male, ...b.female].forEach(p => r.appendChild(pnode(p, (cls === 'pat' ? (p.gender === 'f' ? 'aunt_p' : 'uncle_p') : (p.gender === 'f' ? 'aunt_m' : 'uncle_m')))));
+        uRow.appendChild(c);
+        ks.forEach(k => { if (T.gp[k] && (T.gp[k].id === b.fatherId || T.gp[k].id === b.motherId)) link(gpN[k], c, tone); });
+      }));
+      jump.push(['uncles', 'x_uncles', T.stats.paternal + T.stats.maternal]);
+    }
+    // siblings: paternal-half · full · maternal-half
+    if (T.stats.siblings){
+      const sRow = band('siblings', t('b_siblings'));
+      [['paternal', 'pat', 'x_sib_p'], ['full', 'dsc', 'x_sib_full'], ['maternal', 'mat', 'x_sib_m']].forEach(([k, cls, lbl]) => {
+        if (!T.siblings[k].length) return; const [c, r] = cluster(cls, [B(t(lbl))]);
+        T.siblings[k].forEach(p => r.appendChild(pnode(p, (p.gender === 'f' ? 'sis_' : 'bro_') + k))); sRow.appendChild(c);
+      });
+      jump.push(['siblings', 'b_siblings', T.stats.siblings]);
+    }
+    // spouses, each with her/his own children
+    const kidN = {};
+    if (T.spouses.length || T.otherParents.length){
+      const wRow = band('spouses', t('x_spouses'));
+      T.spouses.forEach(s => {
+        const [c, r] = cluster('dsc', null); const sn = pnode(s.person, s.rel); r.appendChild(sn);
+        if (s.children.length){ const kids = el('div', 'xc-kids'); kids.appendChild(el('div', 'xc-h', tf('x_their_kids', {}))); const kr = el('div', 'xc-row');
+          s.children.forEach(ch => { kidN[ch.id] = pnode(ch, ch.gender === 'f' ? 'daughter' : 'son'); kr.appendChild(kidN[ch.id]); link(sn, kidN[ch.id], 's'); }); kids.appendChild(kr); c.appendChild(kids); }
+        wRow.appendChild(c);
+      });
+      T.otherParents.forEach(o => {
+        const [c, r] = cluster('dsc', [o.parent && !o.parent.private ? tf('x_kids_with', {}) : t('x_kids_unknown'), o.parent && !o.parent.private ? B(o.parent.name) : '']);
+        o.children.forEach(ch => { kidN[ch.id] = pnode(ch, ch.gender === 'f' ? 'daughter' : 'son'); r.appendChild(kidN[ch.id]); }); wRow.appendChild(c);
+      });
+      jump.push(['spouses', 'x_spouses', T.stats.spouses + T.stats.children]);
+    }
+    // grandchildren, grouped by their parent and keeping the other parent (e.g. each wife of a son)
+    if (T.grandchildren.length){
+      const gcRow = band('grand', t('b_grand'));
+      T.grandchildren.forEach(gc => {
+        const [c, r] = cluster('dsc', [tf('x_children_of', {}), ' ', B(gc.via.name || '')]);
+        gc.items.forEach(({ person, other }) => {
+          const note = other ? (other.private ? '' : tf(other.gender === 'f' ? 'x_mother' : 'x_father', { n: other.name || '' })) : '';
+          r.appendChild(pnode(person, person.gender === 'f' ? 'gdaughter' : 'gson', { note }));
+        });
+        gcRow.appendChild(c); link(kidN[gc.via.id], c, 's');
+      });
+      jump.push(['grand', 'b_grand', T.stats.grandchildren]);
+    }
+
+    const jn = $('#ftxJump'); jn.replaceChildren();
+    jump.forEach(([k, lbl, n]) => { const b = el('button', ''); b.type = 'button'; b.dataset.ftxJump = k; b.append(t(lbl)); if (k !== 'root') b.appendChild(el('b', '', nf(n))); jn.appendChild(b); });
+    requestAnimationFrame(drawLines);
+  }
+  function drawLines(){
+    const W = world.offsetWidth, H = world.offsetHeight;
+    svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const C = { g: ['rgba(212,175,55,.85)', 'rgba(212,175,55,.18)'], n: ['rgba(31,224,122,.8)', 'rgba(31,224,122,.16)'], s: ['rgba(220,224,230,.6)', 'rgba(220,224,230,.12)'] };
+    let out = '';
+    links.forEach(([a, b, tone]) => {
+      const pa = pos(a), pb = pos(b);
+      const x1 = pa.x + a.offsetWidth / 2, y1 = pa.y + a.offsetHeight + 4;
+      const x2 = pb.x + b.offsetWidth / 2, y2 = pb.y - 2; const my = (y1 + y2) / 2;
+      const d = `M${x1.toFixed(1)} ${y1.toFixed(1)}C${x1.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+      out += `<path d="${d}" fill="none" stroke="${C[tone][1]}" stroke-width="6" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C[tone][0]}" stroke-width="1.6" stroke-linecap="round"/>`;
+    });
+    svg.innerHTML = out;
+  }
+  function open(bandKey){
+    if (!FT) return; const box = $('#ftx'); lastFocus = document.activeElement; box.hidden = false; document.documentElement.style.overflow = 'hidden';
+    render();
+    requestAnimationFrame(() => requestAnimationFrame(() => { drawLines(); const target = bandKey && bandKey !== 'root' ? bands.querySelector(`[data-band="${bandKey}"]`) : null;
+      if (target) focus(target, Math.max(.7, Math.min(1, view.clientWidth / (target.offsetWidth + 40))), true); else focus(bands.querySelector('.is-root'), 1, true);
+      box.querySelector('[data-ftx="close"]').focus({ preventScroll: true }); }));
+  }
+  function close(){ $('#ftx').hidden = true; document.documentElement.style.overflow = ''; pointers.clear(); pinch = drag = null; if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  function init(){
+    view = $('#ftxView'); world = $('#ftxWorld'); bands = $('#ftxBands'); svg = $('#ftxLines');
+    const local = (e) => { const r = view.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    view.addEventListener('pointerdown', e => {
+      pointers.set(e.pointerId, local(e)); moved = false;
+      if (pointers.size === 1){ const p = local(e); drag = { sx: p.x, sy: p.y, vx: V.x, vy: V.y }; }
+      if (pointers.size === 2){ const [a, b] = [...pointers.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, k: V.k, vx: V.x, vy: V.y }; drag = null; }
+    });
+    window.addEventListener('pointermove', e => {
+      if (!pointers.has(e.pointerId)) return; const p = local(e); pointers.set(e.pointerId, p);
+      if (pinch && pointers.size >= 2){
+        const [a, b] = [...pointers.values()], d = Math.hypot(a.x - b.x, a.y - b.y), m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        const k = clamp(pinch.k * d / pinch.d, MIN, MAX), wx = (pinch.m.x - pinch.vx) / pinch.k, wy = (pinch.m.y - pinch.vy) / pinch.k;
+        V.k = k; V.x = m.x - wx * k; V.y = m.y - wy * k; moved = true; apply();
+      } else if (drag){
+        const dx = p.x - drag.sx, dy = p.y - drag.sy;
+        if (!moved && Math.hypot(dx, dy) > 6){ moved = true; view.classList.add('dragging'); }
+        if (moved){ V.x = drag.vx + dx; V.y = drag.vy + dy; apply(); }
+      }
+    }, { passive: true });
+    const end = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = null; if (!pointers.size){ drag = null; view.classList.remove('dragging'); setTimeout(() => { moved = false; }, 0); } };
+    window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    view.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); } }, true);
+    view.addEventListener('wheel', e => { e.preventDefault(); const p = local(e); zoomAt(p.x, p.y, Math.exp(-e.deltaY * .0015)); }, { passive: false });
+    document.addEventListener('keydown', e => {
+      if ($('#ftx').hidden) return;
+      const step = 60, map = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
+      if (e.key === 'Escape') close(); else if (map[e.key]){ V.x += map[e.key][0]; V.y += map[e.key][1]; apply(); }
+      else if (e.key === '+' || e.key === '=') zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1.2); else if (e.key === '-') zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1 / 1.2);
+    });
+    $('#ftx').addEventListener('click', e => {
+      const c = e.target.closest('[data-ftx]'), j = e.target.closest('[data-ftx-jump]');
+      if (j){ const b = bands.querySelector(`[data-band="${j.dataset.ftxJump}"]`); if (j.dataset.ftxJump === 'root') focus(bands.querySelector('.is-root'), 1, true); else focus(b, Math.max(.6, Math.min(1, view.clientWidth / (b.offsetWidth + 40))), true); return; }
+      if (!c) return; const a = c.dataset.ftx;
+      if (a === 'close') close();
+      else if (a === 'root'){ const r = bands.querySelector('.is-root'); focus(r, 1, true); r.classList.remove('hl'); void r.offsetWidth; r.classList.add('hl'); }
+      else if (a === 'in') zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1.25);
+      else if (a === 'out') zoomAt(view.clientWidth / 2, view.clientHeight / 2, 1 / 1.25);
+      else if (a === 'fit') fit();
+    });
+    new ResizeObserver(() => { if (!$('#ftx').hidden) drawLines(); }).observe(view);
+  }
+  return { init, open, close, render, state: V };
+})();
+
+/* ---------- Posts · photos · reels (data from the app; nothing invented) ---------- */
+function renderMedia(){
+  const LIMIT = { posts: 3, photos: 9, reels: 6 };
+  const posts = (data.posts || []).filter(x => x && (pick(x.text) || (x.media && safeImg(x.media.src))));
+  const pl = $('#postsList'); pl.replaceChildren();
+  posts.slice(0, LIMIT.posts).forEach(x => {
+    const b = el('button', 'pf-post'); b.type = 'button'; b.dataset.action = 'post-open'; b.dataset.value = String(x.id ?? '');
+    if (pick(x.text)){ const tx = el('p', 'pf-post-txt', pick(x.text)); tx.dir = 'auto'; b.appendChild(tx); }
+    const src = x.media && safeImg(x.media.src); if (src){ const m = el('span', 'pf-post-media'); const im = el('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; m.appendChild(im); b.appendChild(m); }
+    const mt = el('span', 'pf-post-meta'); if (x.time){ const tm = el('span', '', pick(x.time)); tm.dir = 'auto'; mt.appendChild(tm); }
+    if (x.likes != null){ const s = el('span'); s.appendChild(el('b', '', nf(x.likes))); s.append(' ' + t('likes')); mt.appendChild(s); }
+    if (x.comments != null){ const s = el('span'); s.appendChild(el('b', '', nf(x.comments))); s.append(' ' + t('comments')); mt.appendChild(s); }
+    if (mt.children.length) b.appendChild(mt); pl.appendChild(b);
+  });
+  $('#postsEmpty').hidden = posts.length > 0; $('#postsAll').hidden = posts.length <= LIMIT.posts;
+  const grid = (list, host, empty, all, action, lim, reel) => {
+    const items = (list || []).filter(x => x && safeImg(reel ? x.thumb : x.src)); const g = $(host); g.replaceChildren();
+    items.slice(0, lim).forEach(x => {
+      const b = el('button', 'pf-tile'); b.type = 'button'; b.dataset.action = action; b.dataset.value = String(x.id ?? '');
+      const im = el('img'); im.src = safeImg(reel ? x.thumb : x.src); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; b.appendChild(im);
+      if (reel){ const pl = el('span', 'play'); pl.innerHTML = use('i-play'); b.appendChild(pl); if (x.views != null){ const v = el('span', 'views', nf(x.views)); v.dir = 'ltr'; b.appendChild(v); } }
+      g.appendChild(b);
+    });
+    $(empty).hidden = items.length > 0; $(all).hidden = items.length <= lim;
+  };
+  grid(data.photos, '#photosGrid', '#photosEmpty', '#photosAll', 'photo-open', LIMIT.photos, false);
+  grid(data.reels, '#reelsGrid', '#reelsEmpty', '#reelsAll', 'reel-open', LIMIT.reels, true);
+}
+function renderTabs(){
+  const host = $('#idtabs'); host.replaceChildren();
+  data.identities.forEach(it => {
+    const b = el('button', 'idtab', pick(it.label)); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.identity = String(it.id); b.dir = 'auto';
+    b.setAttribute('aria-selected', String(String(it.id) === String(data.activeIdentity)));
+    host.appendChild(b);
+  });
+  host.hidden = !data.identities.length;
+}
+function renderIdentity(){
+  const d = data.identity || {};
+  $('#idcard').hidden = !d.name && !d.number;
+  $('#idNo').textContent = d.number || '';
+  const qr = safeImg(d.qr); $('#idQr').hidden = !qr; if (qr) $('#idQrImg').src = qr;
+  $('#idNotice').hidden = !d.notice; $('#idNoticeTxt').textContent = pick(d.notice);
+  avatar($('#idAv'), d.photo, d.initials);
+  $('#idName').textContent = d.name || ''; $('#idVerified').hidden = !d.verified;
+  $('#idHandle').textContent = d.handle ? '@' + String(d.handle).replace(/^@/, '') : '';
+  $('#idDate').textContent = d.date || '';
+  $('#idBio').textContent = pick(d.bio);
+  $('#idStatus').textContent = pick(d.status);
+  $('#idA').textContent = nf(d.achievements); $('#idT').textContent = nf(d.titles); $('#idD').textContent = nf(d.domains);
+  const host = $('#idTitles'); host.replaceChildren();
+  (d.topTitles || []).filter(x => x && pick(x.label)).forEach(x => host.appendChild(ALRLTitles.banner(x, pick, KIND_LBL(), { holder: { name: d.fullName || d.name || '', photo: d.photo, initials: d.initials } })));
+}
+function renderDomains(){
+  const dm = data.domains || { items:[] };
+  const c = $('#domCount'); c.textContent = `${nf(dm.count != null ? dm.count : (dm.items || []).length)} / ${nf(dm.total)}`;
+  const host = $('#domains'); host.replaceChildren();
+  (dm.items || []).forEach(x => {
+    const b = el('button', 'domain' + (x.tone === 'green' ? ' green' : '')); b.type = 'button'; b.dataset.action = 'domain-open'; b.dataset.value = String(x.id ?? '');
+    const ic = el('span', 'd-ico'); ic.innerHTML = use(ICONS[x.icon] || 'i-trophy'); b.appendChild(ic);
+    const tx = el('span', 'd-txt');
+    const nm = el('span', 'd-name', pick(x.name)); if (x.rank != null){ nm.append(' · '); const r = el('bdi', 'en', '#' + x.rank); r.dir = 'ltr'; nm.appendChild(r); } tx.appendChild(nm);
+    if (x.level) tx.appendChild(el('span', 'tag ' + (x.tone === 'green' ? 'green' : 'gold'), pick(x.level)));
+    if (x.desc){ const d = el('span', 'd-desc', pick(x.desc)); d.dir = 'auto'; tx.appendChild(d); }
+    b.appendChild(tx);
+    b.insertAdjacentHTML('beforeend', use('i-chev', 'i chev flip-rtl'));
+    host.appendChild(b);
+  });
+}
+function renderAll(){ renderMe(); renderFamily(); renderMedia(); renderTabs(); renderIdentity(); renderDomains(); }
+function applyLang(){
+  const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('doc_title');
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+  renderAll();
+}
+function bind(){
+  document.addEventListener('click', e => {
+    const ex = e.target.closest('[data-ft-explore]');
+    if (ex) return Explorer.open(ex.dataset.ftExplore);
+    const person = e.target.closest('[data-person]');
+    if (person){ if (!$('#ftx').hidden) Explorer.close(); return act('open-profile', person.dataset.person); }
+    const hf = e.target.closest('[data-hn-filter]');
+    if (hf){ HN.filter = hf.dataset.hnFilter; HN.open = false; return renderMe(); }
+    if (e.target.closest('#hnMore')){ HN.open = !HN.open; return renderMe(); }
+    const idt = e.target.closest('[data-identity]');
+    if (idt){ data.activeIdentity = idt.dataset.identity; $$('[data-identity]').forEach(b => b.setAttribute('aria-selected', String(b === idt))); return act('identity-tab', data.activeIdentity); }
+    const tab = e.target.closest('[data-tab]');
+    if (tab){ $$('[data-tab]').forEach(x => x.removeAttribute('aria-current')); tab.setAttribute('aria-current', 'page'); return act('tab-' + tab.dataset.tab); }
+    const a = e.target.closest('[data-action]'); if (!a) return;
+    if (a.dataset.action === 'lang'){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('alrl.lang', lang); applyLang(); return act('lang', lang); }
+    act(a.dataset.action, a.dataset.value);
+  });
+}
+
+window.ALRL_PROFILE = Object.freeze({
+  update(p = {}){
+    if (p.user){ Object.assign(data.user, p.user); const bi = $('#barInitials'); if (bi) bi.textContent = data.user.initials || '';
+      const n = Number(data.user.notifications) || 0, b = $('#notifBadge'); if (b){ b.hidden = n <= 0; b.textContent = n > 99 ? '99+' : String(n); } }
+    if (p.me) Object.assign(data.me, p.me);
+    if (p.stats) Object.assign(data.stats, p.stats);
+    if (Array.isArray(p.identities)) data.identities = p.identities;
+    if (p.activeIdentity != null) data.activeIdentity = p.activeIdentity;
+    if (p.identity) data.identity = p.identity;
+    if (p.domains) data.domains = p.domains;
+    if (p.family !== undefined){ data.family = p.family; renderShortcuts(data.me); }
+    if (Array.isArray(p.posts)) data.posts = p.posts;
+    if (Array.isArray(p.photos)) data.photos = p.photos;
+    if (Array.isArray(p.reels)) data.reels = p.reels;
+    renderAll();
+  }
+});
+
+bind();
+Explorer.init();
+$('#homeBtn').addEventListener('click', goHome);
+ALRLTitles.defs(); decorateCover();
+applyLang();
+if (window.ALRL_PROFILE_DATA) window.ALRL_PROFILE.update(window.ALRL_PROFILE_DATA);
+}
+</script>
+</body>
+</html>

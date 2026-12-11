@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL RED LINE — التصنيف الزماني</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#1A1400',
+        'primary-container': '#4A3A00',
+        'on-primary-container': '#FFE89E',
+        'red-line': '#F5D061',
+        'secondary': '#8D919A',
+        'on-secondary': '#0B0B0E',
+        'secondary-container': '#2C3138',
+        'on-secondary-container': '#DFE2EC',
+        'tertiary': '#FFE082',
+        'on-tertiary': '#241A00',
+        'tertiary-container': '#574500',
+        'on-tertiary-container': '#FFF0B8',
+        'background': '#111114',
+        'on-background': '#F2EFE9',
+        'surface': '#111114',
+        'surface-container-lowest': '#0A0A0D',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1C1C21',
+        'surface-container-high': '#25252B',
+        'surface-container-highest': '#303038',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#C8C5CA',
+        'outline': '#6E6550',
+        'outline-variant': '#332E22',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Cairo', 'PT Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-surface-container-lowest text-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top Persistent Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-primary px-page-margin py-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../spatial-ranking/SpatialRanking.html" aria-label="رجوع" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-on-surface tracking-wide" dir="ltr" data-design-text-token="title-lg">AL RED LINE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm" dir="ltr" data-design-text-token="mono-sm">TEMPORAL</span>
+        <a href="#profile" aria-label="الحساب الشخصي" class="w-9 h-9 rounded-full overflow-hidden border border-tertiary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmaJPgmhuc6269yom_m-O2yuZK7c6SqqbJbzkqI12krBW1nCsKlyuRHTlGcTIuVg7rJYUEp0F4MwfA-Axcfmv0BJpRglFS2wI0YeoU7b9urThs_14L-6XmG5eX_zkQzEBUnoPSBcmEMgteTSV9yPxr-5A5l9dPDHNSd79uXueMfzcqUkOWskt0aCXtZkjb3LzEy-sQ0Z9Ejg5k1_pdwj0mVNsZHHCgXJvnW2xn0U2TnUn3OC4" alt="صورة الحساب الشخصي" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-section px-page-margin py-gutter-md pb-gutter-xl">
+
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">التصنيف الزماني</h1>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        اختر الإطار التاريخي أو السنة المحددة عبر الخط الزمني التفاعلي.
+      </p>
+    </section>
+
+    <!-- Interactive Timeline Display -->
+    <section class="p-gutter-md rounded-lg bg-surface-container-low border border-primary flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col flex-1 min-w-0">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">الإطار الزماني المحدد</span>
+          <span id="active-era-title" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2026 · النصف الثاني من العقد</span>
+        </div>
+        <span id="active-era-badge" class="shrink-0 px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container border border-primary font-mono text-mono-md tabular-nums" dir="ltr" data-design-text-token="mono-md">2026</span>
+      </div>
+
+      <!-- Visual Crimson Timeline Track -->
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+          <div id="timeline-progress" class="h-full w-3/4 bg-primary rounded-full"></div>
+        </div>
+        <div class="flex items-center justify-between font-mono text-mono-sm text-secondary tabular-nums" dir="ltr">
+          <span>2020</span>
+          <span>2022</span>
+          <span>2024</span>
+          <span class="text-red-line">2026</span>
+          <span>2029</span>
+        </div>
+      </div>
+
+      <!-- Custom Year Selector -->
+      <div class="flex items-center justify-between gap-gutter-sm border-t border-outline-variant pt-gutter-sm">
+        <label for="year-select" class="font-label text-label-md text-on-surface-variant">تحديد سنة مخصصة:</label>
+        <select id="year-select" class="rounded-md bg-surface-container-high border border-outline text-on-surface font-mono text-mono-sm px-gutter-sm py-gutter-xs focus:border-primary focus:ring-0">
+          <option value="2026" selected>2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2020–2029">2020–2029</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- All 10 Temporal Granularities -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between border-s-2 border-s-primary ps-gutter-sm">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">مستويات التقسيم الزماني</h2>
+        <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">10 مستويات</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" data-era="النصف الأول من العقد (2020–2024)" data-badge="H1 DECADE" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">النصف الأول من العقد</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">5Y</span>
+        </button>
+        <button type="button" data-era="النصف الثاني من العقد (2025–2029)" data-badge="H2 DECADE" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-primary-container border border-red-line text-start">
+          <span class="font-label text-label-md text-on-primary-container" data-design-text-token="label-md">النصف الثاني من العقد</span>
+          <span class="font-mono text-mono-sm text-on-primary-container" data-design-text-token="mono-sm">5Y</span>
+        </button>
+        <button type="button" data-era="العقد الكامل (2020–2029)" data-badge="DECADE" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">العقد الكامل</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">10Y</span>
+        </button>
+        <button type="button" data-era="النصف الأول من القرن (2000–2049)" data-badge="H1 CENTURY" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">النصف الأول من القرن</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">50Y</span>
+        </button>
+        <button type="button" data-era="النصف الثاني من القرن (2050–2099)" data-badge="H2 CENTURY" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">النصف الثاني من القرن</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">50Y</span>
+        </button>
+        <button type="button" data-era="القرن الكامل (القرن 21)" data-badge="CENTURY" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">القرن الكامل</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">100Y</span>
+        </button>
+        <button type="button" data-era="النصف الأول من الألفية" data-badge="H1 MILLENNIUM" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">النصف الأول من الألفية</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">500Y</span>
+        </button>
+        <button type="button" data-era="النصف الثاني من الألفية" data-badge="H2 MILLENNIUM" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">النصف الثاني من الألفية</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">500Y</span>
+        </button>
+        <button type="button" data-era="الألفية الكاملة (الألفية الثالثة)" data-badge="MILLENNIUM" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container border border-outline-variant text-start hover:border-primary">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الألفية الكاملة</span>
+          <span class="font-mono text-mono-sm text-secondary" data-design-text-token="mono-sm">1000Y</span>
+        </button>
+        <button type="button" data-era="التاريخ الكامل" data-badge="ALL HISTORY" class="era-btn flex items-center justify-between p-gutter-sm rounded-md bg-surface-container-high border border-tertiary text-start">
+          <span class="font-label text-label-md text-tertiary" data-design-text-token="label-md">التاريخ الكامل</span>
+          <span class="font-mono text-mono-sm text-tertiary" data-design-text-token="mono-sm">ALL</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Primary CTA to Ranking Results -->
+    <a href="../ranking-results/RankingResults.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary-container text-on-primary-container border border-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">عرض نتائج التصنيف</span>
+    </a>
+
+  </main>
+
+  <!-- Bottom Persistent Navigation Bar -->
+  <nav aria-label="التنقل الرئيسي" class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-5 items-center text-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الرئيسية</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">استكشاف</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" aria-label="تصنيف مكاني وزماني" class="flex items-center justify-center mx-auto w-11 h-11 rounded-full bg-primary text-on-primary border border-red-line">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../temporal-ranking/TemporalRanking.html" class="flex flex-col items-center gap-1 py-1 text-red-line">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الزمان</span>
+      </a>
+      <a href="../ranking-results/RankingResults.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">النتائج</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    document.querySelectorAll('.era-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.era-btn').forEach(b => {
+          b.classList.remove('bg-primary-container', 'border-red-line');
+          b.classList.add('bg-surface-container', 'border-outline-variant');
+        });
+        btn.classList.remove('bg-surface-container', 'border-outline-variant');
+        btn.classList.add('bg-primary-container', 'border-red-line');
+        document.getElementById('active-era-title').textContent = btn.dataset.era;
+        document.getElementById('active-era-badge').textContent = btn.dataset.badge;
+      });
+    });
+    document.getElementById('year-select').addEventListener('change', (e) => {
+      document.getElementById('active-era-badge').textContent = e.target.value;
+    });
+  </script>
+
+
+</body></html>

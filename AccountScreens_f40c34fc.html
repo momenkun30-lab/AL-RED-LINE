@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — الإعدادات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — Account screens opened from the side menu
+   Settings · Switch account · Language · Terms of use (+ logout dialog, company website)
+   Same identity as the home screen: Black · Gold · Silver · Emerald
+   ========================================================== */
+:root{
+  --k0:#000;--k1:#050506;--k2:#0a0b0d;--k3:#111216;--k4:#181a1f;
+  --g:#d4af37;--g-hi:#f3d67c;--g-lo:#8c6a16;
+  --s:#c4c8ce;--s-hi:#eceef1;--s-lo:#878d96;--s-dim:#4a4f57;
+  --n:#1fe07a;--n-hi:#8dffbf;--n-lo:#0b6e3c;
+  --line:rgba(196,200,206,.12);--line-2:rgba(196,200,206,.2);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,serif;
+  --bar-h:62px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{min-height:100dvh;font-family:var(--font-ar);color:var(--s-hi);overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;background:var(--k1)}
+html[lang="en"] body{font-family:var(--font-en)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* background: the approved digital space, dimmed for reading */
+.space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 45% at 50% -8%,rgba(212,175,55,.12),transparent 62%),radial-gradient(90% 40% at 50% 110%,rgba(31,224,122,.07),transparent 70%),linear-gradient(180deg,rgba(5,5,6,.55),rgba(5,5,6,.78) 40%,rgba(5,5,6,.86))}
+
+.app{position:relative;z-index:2;max-width:520px;margin-inline:auto;min-height:100dvh}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;
+  background:linear-gradient(180deg,rgba(5,5,6,.94),rgba(5,5,6,.82));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),rgba(196,200,206,.25),rgba(31,224,122,.35),transparent)}
+.icon-btn{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;color:var(--s-hi);
+  background:rgba(17,18,22,.75);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s,transform .15s}
+.icon-btn:hover{border-color:rgba(212,175,55,.55);box-shadow:0 0 16px -6px rgba(212,175,55,.6)}
+.icon-btn:active{transform:scale(.94)}
+.icon-btn:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.top h1{flex:1;font:800 17px/1.3 var(--font-ar);color:var(--s-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="en"] .top h1{font-family:var(--font-en);font-weight:700}
+.brand{flex:none;direction:ltr;font:700 12.5px/1 var(--font-brand);letter-spacing:.14em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 30%,var(--s-hi) 45%,var(--g) 60%,var(--g-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.progress{position:absolute;inset-inline-start:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--g),var(--g-hi),var(--n));box-shadow:0 0 10px rgba(212,175,55,.8);z-index:1}
+
+/* views + transitions */
+#main:focus{outline:none}
+.view{padding:14px 14px calc(36px + env(safe-area-inset-bottom))}
+.view.in{animation:vIn .42s var(--ease)}
+.view.in.back{animation-name:vBack}
+@keyframes vIn{from{opacity:0;transform:translateX(-26px)}}
+@keyframes vBack{from{opacity:0;transform:translateX(26px)}}
+html[dir="ltr"] .view.in{animation-name:vInL}
+html[dir="ltr"] .view.in.back{animation-name:vBackL}
+@keyframes vInL{from{opacity:0;transform:translateX(26px)}}
+@keyframes vBackL{from{opacity:0;transform:translateX(-26px)}}
+.lead{margin:4px 4px 14px;font:500 13px/1.8 var(--font-ar);color:var(--s-lo)}
+html[lang="en"] .lead{font-family:var(--font-en)}
+
+/* account card */
+.me{display:flex;align-items:center;gap:14px;padding:16px 14px}
+.av{position:relative;flex:none;width:62px;height:62px;border-radius:50%;padding:3px;
+  background:conic-gradient(var(--g-hi),var(--s-hi) 20%,var(--g) 40%,var(--n) 60%,var(--g-lo) 80%,var(--g-hi));box-shadow:0 0 22px -6px rgba(212,175,55,.7)}
+.av > span,.av > img{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 35% 25%,#26272c,#0b0c0e);
+  font:700 19px/1 var(--font-en);color:var(--g-hi);border:2px solid #050506}
+.av.sm{width:48px;height:48px;padding:2px}
+.av.sm > span{font-size:15px}
+.me-tx{flex:1;min-width:0}
+.me-name{font:800 16.5px/1.45 var(--font-ar);color:var(--s-hi);overflow-wrap:anywhere}
+html[lang="en"] .me-name{font-family:var(--font-en);font-weight:700}
+.me-sub{margin-top:2px;font:500 12.5px/1.5 var(--font-en);color:var(--s-lo);direction:ltr;text-align:start;overflow-wrap:anywhere}
+html[dir="rtl"] .me-sub{text-align:right}
+.tag{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 9px;border-radius:999px;font:700 11px/1 var(--font-ar);color:var(--n-hi);background:rgba(31,224,122,.09);border:1px solid rgba(31,224,122,.32)}
+html[lang="en"] .tag{font-family:var(--font-en)}
+.tag .mk-i{width:13px;height:13px}
+.val{font:600 12.5px/1.3 var(--font-ar);color:var(--g-hi);max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[lang="en"] .val{font-family:var(--font-en)}
+.foot{margin:26px 4px 0;text-align:center;font:600 10.5px/1.8 var(--font-en);letter-spacing:.16em;color:var(--s-dim);direction:ltr}
+
+/* accounts */
+.acc{display:flex;align-items:center;gap:12px;padding:12px}
+.acc + .acc{border-top:1px solid rgba(196,200,206,.07)}
+.acc-go{flex:none;min-height:38px!important;padding:0 14px!important;font-size:13px!important;border-radius:12px!important}
+.note{display:flex;align-items:flex-start;gap:9px;margin:14px 4px 0;padding:11px 12px;border-radius:14px;font:600 12px/1.75 var(--font-ar);color:var(--s);background:rgba(196,200,206,.04);border:1px solid rgba(196,200,206,.12)}
+html[lang="en"] .note{font-family:var(--font-en)}
+.note .mk-i{width:18px;height:18px;color:var(--n-hi);margin-top:2px}
+
+/* language */
+.langs{display:grid;gap:12px}
+.lng{display:flex;align-items:center;gap:14px;width:100%;padding:16px 14px;text-align:start;transition:transform .15s,box-shadow .25s}
+.lng:active{transform:scale(.985)}
+.lng:focus-visible{outline:2px solid var(--g-hi);outline-offset:3px}
+.glyph{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:800 22px/1 var(--font-ar);color:var(--g-hi);
+  background:linear-gradient(160deg,#1c1e23,#09090b 70%) padding-box,conic-gradient(var(--g-hi),var(--s-lo),var(--g),var(--s-hi),var(--g-hi)) border-box;border:1.5px solid transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -8px 12px rgba(0,0,0,.6);text-shadow:0 0 12px rgba(212,175,55,.5)}
+.glyph.en{font-family:var(--font-brand);font-size:20px}
+.lng-tx{flex:1;min-width:0}
+.lng-name{display:block;font:800 17px/1.4 var(--font-ar);color:var(--s-hi)}
+.lng-name.en{font-family:var(--font-en);font-weight:700}
+.lng-sub{display:block;margin-top:2px;font:500 12px/1.5 var(--font-ar);color:var(--s-lo)}
+html[lang="en"] .lng-sub{font-family:var(--font-en)}
+.tick{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(196,200,206,.3);color:transparent;transition:all .25s}
+.tick .mk-i{width:16px;height:16px;stroke-width:2.6}
+.lng[aria-checked="true"] .tick{color:#06140b;background:linear-gradient(180deg,var(--n-hi),var(--n));border-color:var(--n);box-shadow:0 0 16px -2px rgba(31,224,122,.7)}
+.lng[aria-checked="true"] .lng-name{color:var(--g-hi)}
+.lng[aria-checked="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(0,0,0,.95),0 0 40px -16px rgba(31,224,122,.55)}
+
+/* terms */
+.t-head{display:flex;align-items:center;gap:14px;padding:16px 14px}
+.t-head h2{font:800 18px/1.4 var(--font-ar);color:var(--s-hi)}
+html[lang="en"] .t-head h2{font-family:var(--font-en);font-weight:700}
+.t-meta{margin-top:3px;font:500 12px/1.5 var(--font-ar);color:var(--s-lo)}
+html[lang="en"] .t-meta{font-family:var(--font-en)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc button{flex:none;max-width:70vw;padding:8px 12px;border-radius:999px;font:700 12px/1.3 var(--font-ar);color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:rgba(17,18,22,.75);border:1px solid rgba(196,200,206,.18);transition:border-color .2s,color .2s}
+html[lang="en"] .toc button{font-family:var(--font-en)}
+.toc button:hover,.toc button:focus-visible{border-color:rgba(212,175,55,.6);color:var(--g-hi);outline:none}
+.doc{margin-top:12px;padding:6px 18px 20px}
+.doc section{padding-top:18px;scroll-margin-top:calc(var(--bar-h) + 20px)}
+.doc section + section{border-top:1px solid rgba(196,200,206,.08);margin-top:16px}
+.doc h3{display:flex;align-items:baseline;gap:10px;font:800 15.5px/1.6 var(--font-ar);color:var(--g-hi);margin-bottom:8px}
+html[lang="en"] .doc h3{font-family:var(--font-en);font-weight:700}
+.doc h3 .n{flex:none;min-width:26px;height:26px;padding-inline:6px;border-radius:9px;display:grid;place-items:center;font:800 12px/1 var(--font-en);color:#0b0a06;
+  background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 12px -2px rgba(212,175,55,.7);transform:translateY(-1px)}
+.doc p{font:500 14.5px/2 var(--font-ar);color:var(--s);margin-top:8px;overflow-wrap:anywhere}
+html[lang="en"] .doc p{font-family:var(--font-en);line-height:1.8}
+.doc ul{margin:8px 0 0;padding-inline-start:20px}
+.doc li{font:500 14.5px/1.95 var(--font-ar);color:var(--s);margin-top:4px}
+html[lang="en"] .doc li{font-family:var(--font-en);line-height:1.75}
+.doc li::marker{color:var(--g)}
+.empty{padding:28px 18px;text-align:center}
+.empty .mk-medal{margin-top:0}
+.empty h2{font:800 16.5px/1.5 var(--font-ar);color:var(--s-hi);margin-bottom:8px}
+html[lang="en"] .empty h2{font-family:var(--font-en);font-weight:700}
+.empty p{font:500 13px/1.85 var(--font-ar);color:var(--s-lo)}
+html[lang="en"] .empty p{font-family:var(--font-en)}
+.empty .mk-btn{margin-top:16px}
+.top-btn{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-end:max(14px,calc(50% - 246px));z-index:15;opacity:0;pointer-events:none;transition:opacity .25s}
+.top-btn.on{opacity:1;pointer-events:auto}
+.top-btn .mk-i{transform:rotate(90deg)}
+
+@media (max-width:340px){
+  .view{padding-inline:10px}
+  .mk-row{gap:10px;padding-inline:9px}
+  .mk-ico{width:36px;height:36px;border-radius:11px}
+  .mk-lb{font-size:13.5px}
+  .av{width:54px;height:54px}
+  .glyph{width:48px;height:48px;font-size:19px}
+  .doc{padding-inline:12px}
+}
+@media (prefers-reduced-motion:reduce){ .view.in{animation:none} }
+
+/* @shared menu-kit.css */
+/* ==========================================================
+   ALRLMenuKit — shared pieces of the side menu and its screens
+   (metal icon chips · rows · royal panels · switch · dialog · sheet · toast)
+   Uses the app tokens: --g --g-hi --g-lo --s --s-hi --s-lo --n --n-hi --k1..k4 --ease
+   ========================================================== */
+.mk-i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir="rtl"] .mk-flip{transform:scaleX(-1)}
+
+/* 3D metal icon chip */
+.mk-ico{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:13px;color:var(--g-hi);isolation:isolate;
+  background:linear-gradient(160deg,#1b1d22,#0a0b0d 70%) padding-box,
+             conic-gradient(from 200deg,var(--g-hi),var(--g-lo) 18%,var(--s-hi) 34%,var(--s-lo) 50%,var(--g) 68%,var(--g-hi) 84%,var(--g-hi)) border-box;
+  border:1.5px solid transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -6px 10px rgba(0,0,0,.55),0 6px 14px -6px rgba(0,0,0,.9),0 0 18px -10px rgba(212,175,55,.65)}
+.mk-ico::after{content:"";position:absolute;inset:2px;border-radius:10px;z-index:-1;pointer-events:none;
+  background:radial-gradient(80% 60% at 30% 10%,rgba(255,255,255,.12),transparent 60%)}
+.mk-ico .mk-i{width:20px;height:20px;filter:drop-shadow(0 0 5px rgba(212,175,55,.35))}
+.mk-ico.em{color:var(--n-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -6px 10px rgba(0,0,0,.55),0 6px 14px -6px rgba(0,0,0,.9),0 0 18px -8px rgba(31,224,122,.7)}
+.mk-ico.em .mk-i{filter:drop-shadow(0 0 6px rgba(31,224,122,.5))}
+.mk-ico.sv{color:var(--s-hi)}
+.mk-ico.sv .mk-i{filter:none}
+
+/* list row */
+.mk-row{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:9px 12px;border-radius:16px;text-align:start;
+  color:var(--s-hi);border:1px solid transparent;overflow:hidden;
+  transition:background .2s var(--ease),border-color .2s,box-shadow .2s,transform .15s}
+.mk-row::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.10) 45%,rgba(31,224,122,.08) 60%,transparent);transform:translateX(-60%)}
+.mk-row:hover{background:rgba(196,200,206,.045);border-color:rgba(212,175,55,.22)}
+.mk-row:hover::before{opacity:1;animation:mkSweep 1.1s var(--ease)}
+.mk-row:active{transform:scale(.985)}
+.mk-row:focus-visible{outline:none;border-color:rgba(212,175,55,.7);box-shadow:0 0 0 3px rgba(212,175,55,.18)}
+.mk-row[aria-current="page"]{background:linear-gradient(90deg,rgba(212,175,55,.14),rgba(212,175,55,.03));border-color:rgba(212,175,55,.4)}
+.mk-row:disabled{opacity:.55;cursor:default}
+.mk-tx{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mk-lb{font:700 14.5px/1.45 var(--font-ar);color:var(--s-hi);overflow-wrap:anywhere}
+html[lang="en"] .mk-lb{font-family:var(--font-en);font-weight:600}
+.mk-sb{font:500 11.5px/1.5 var(--font-ar);color:var(--s-lo);overflow-wrap:anywhere}
+html[lang="en"] .mk-sb{font-family:var(--font-en)}
+.mk-tr{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--s-lo);font:600 12px/1 var(--font-en)}
+.mk-tr .mk-i{width:18px;height:18px}
+.mk-row:hover .mk-tr .mk-i{color:var(--g)}
+.mk-row bdi{font-family:var(--font-en);font-weight:600}
+@keyframes mkSweep{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
+html[dir="rtl"] .mk-row::before{transform:translateX(60%)}
+html[dir="rtl"] .mk-row:hover::before{animation-name:mkSweepR}
+@keyframes mkSweepR{from{transform:translateX(60%)}to{transform:translateX(-60%)}}
+
+/* royal metal panel (3D frame: gold · silver · emerald) */
+.mk-panel{position:relative;border-radius:22px;padding:6px;
+  background:linear-gradient(180deg,rgba(20,21,25,.92),rgba(8,9,11,.94)) padding-box,
+             linear-gradient(135deg,var(--g-hi),var(--g-lo) 22%,var(--s-hi) 42%,var(--s-lo) 58%,var(--g) 78%,var(--n-lo)) border-box;
+  border:1.5px solid transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(0,0,0,.95),0 0 34px -22px rgba(212,175,55,.55)}
+.mk-panel::before{content:"";position:absolute;inset:5px;border-radius:17px;pointer-events:none;border:1px solid rgba(196,200,206,.07)}
+.mk-panel.em{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 40px -22px rgba(0,0,0,.95),0 0 36px -20px rgba(31,224,122,.5)}
+.mk-sec{margin:22px 4px 8px;display:flex;align-items:center;gap:10px;font:800 11.5px/1 var(--font-ar);letter-spacing:.04em;color:var(--g)}
+html[lang="en"] .mk-sec{font-family:var(--font-en);letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}
+.mk-sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.45),rgba(196,200,206,.12),transparent)}
+html[dir="rtl"] .mk-sec::after{background:linear-gradient(270deg,rgba(212,175,55,.45),rgba(196,200,206,.12),transparent)}
+.mk-sep{height:1px;margin:2px 14px;background:linear-gradient(90deg,transparent,rgba(196,200,206,.12),transparent)}
+
+/* switch */
+.mk-sw{position:relative;flex:none;width:50px;height:30px;border-radius:999px;border:1px solid rgba(196,200,206,.28);
+  background:linear-gradient(180deg,#0b0c0f,#16181c);box-shadow:inset 0 2px 6px rgba(0,0,0,.8);transition:background .25s,border-color .25s,box-shadow .25s}
+.mk-sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--s) 45%,var(--s-lo));box-shadow:0 2px 6px rgba(0,0,0,.7);transition:transform .28s var(--ease),background .25s}
+.mk-sw[aria-checked="true"]{border-color:rgba(212,175,55,.7);background:linear-gradient(180deg,rgba(212,175,55,.35),rgba(31,224,122,.22));box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 0 16px -4px rgba(31,224,122,.6)}
+.mk-sw[aria-checked="true"]::after{transform:translateX(20px);background:radial-gradient(circle at 35% 30%,#fff7d6,var(--g-hi) 45%,var(--g))}
+html[dir="rtl"] .mk-sw[aria-checked="true"]::after{transform:translateX(-20px)}
+.mk-sw[aria-busy="true"]::after{animation:mkPulse .9s ease-in-out infinite}
+@keyframes mkPulse{50%{opacity:.45}}
+
+/* buttons */
+.mk-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:15px;
+  font:800 14.5px/1 var(--font-ar);letter-spacing:.01em;overflow:hidden;transition:transform .15s,box-shadow .2s,filter .2s}
+html[lang="en"] .mk-btn{font-family:var(--font-en);font-weight:700}
+.mk-btn:active{transform:scale(.97)}
+.mk-btn:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.mk-btn.gold{color:#0b0a06;background:linear-gradient(180deg,var(--g-hi),var(--g) 55%,var(--g-lo));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.25),0 10px 24px -12px rgba(212,175,55,.9)}
+.mk-btn.gold:hover{filter:brightness(1.06)}
+.mk-btn.ghost{color:var(--s-hi);background:rgba(17,18,22,.8);border:1px solid rgba(196,200,206,.28)}
+.mk-btn.ghost:hover{border-color:rgba(212,175,55,.55)}
+.mk-btn.em{color:#03140a;background:linear-gradient(180deg,var(--n-hi),var(--n) 60%,var(--n-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px -12px rgba(31,224,122,.8)}
+.mk-btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;inset-inline-start:-50%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);opacity:0}
+.mk-btn.gold:hover::after,.mk-btn.em:hover::after{opacity:1;animation:mkShine 1s var(--ease)}
+@keyframes mkShine{to{inset-inline-start:120%}}
+.mk-btn[aria-busy="true"]{pointer-events:none}
+.mk-btn[aria-busy="true"] > span{opacity:.35}
+.mk-btn[aria-busy="true"]::before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-inline-end-color:transparent;animation:mkSpin .8s linear infinite}
+@keyframes mkSpin{to{transform:rotate(360deg)}}
+
+/* dialog + sheet */
+.mk-scrim{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.66);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:mkFade .22s var(--ease)}
+.mk-scrim.sheet{place-items:end center;padding:0}
+.mk-dlg{width:min(100%,380px);padding:26px 20px 18px;text-align:center;animation:mkPop .32s var(--ease)}
+.mk-scrim.sheet .mk-dlg{width:min(100%,520px);border-end-start-radius:0;border-end-end-radius:0;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:mkUp .3s var(--ease);text-align:start}
+.mk-medal{width:66px;height:66px;margin:-58px auto 12px;border-radius:50%;display:grid;place-items:center;color:var(--g-hi);
+  background:radial-gradient(circle at 35% 25%,#2a2b30,#0a0b0d 70%) padding-box,conic-gradient(var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-hi)) border-box;
+  border:2px solid transparent;box-shadow:0 0 0 5px rgba(5,5,6,.9),0 0 30px -6px rgba(212,175,55,.7)}
+.mk-medal .mk-i{width:28px;height:28px;filter:drop-shadow(0 0 8px rgba(212,175,55,.55))}
+.mk-dlg h2{font:800 18px/1.4 var(--font-ar);color:var(--s-hi);margin-bottom:8px}
+html[lang="en"] .mk-dlg h2{font-family:var(--font-en);font-weight:700}
+.mk-dlg p{font:500 13.5px/1.8 var(--font-ar);color:var(--s)}
+html[lang="en"] .mk-dlg p{font-family:var(--font-en)}
+.mk-note{display:flex;align-items:flex-start;gap:8px;margin-top:14px;padding:10px 12px;border-radius:13px;text-align:start;
+  font:600 12px/1.7 var(--font-ar);color:var(--n-hi);background:rgba(31,224,122,.07);border:1px solid rgba(31,224,122,.25)}
+html[lang="en"] .mk-note{font-family:var(--font-en)}
+.mk-note .mk-i{width:18px;height:18px;margin-top:2px}
+.mk-err{margin-top:12px;font:700 12.5px/1.6 var(--font-ar);color:var(--g-hi)}
+.mk-acts{display:flex;gap:10px;margin-top:20px}
+.mk-acts .mk-btn{flex:1}
+.mk-sheet-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;padding-inline:4px}
+.mk-sheet-h h2{margin:0;font-size:16px}
+.mk-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;text-align:start;color:var(--s-hi);border:1px solid transparent;transition:background .2s,border-color .2s}
+.mk-opt:hover{background:rgba(196,200,206,.05)}
+.mk-opt[aria-checked="true"]{border-color:rgba(212,175,55,.45);background:rgba(212,175,55,.08);color:var(--g-hi)}
+.mk-radio{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--s-lo);display:grid;place-items:center;flex:none}
+.mk-opt[aria-checked="true"] .mk-radio{border-color:var(--g)}
+.mk-opt[aria-checked="true"] .mk-radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--g-hi);box-shadow:0 0 8px var(--g)}
+.mk-link{display:inline-block;margin-top:10px;font:600 12.5px/1.6 var(--font-en);color:var(--g-hi);word-break:break-all;direction:ltr}
+@keyframes mkFade{from{opacity:0}}
+@keyframes mkPop{from{opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes mkUp{from{transform:translateY(100%)}}
+
+/* toast */
+.mk-toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));z-index:95;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  max-width:min(92vw,420px);padding:11px 16px;border-radius:14px;font:700 13px/1.5 var(--font-ar);color:var(--s-hi);text-align:center;
+  background:linear-gradient(180deg,#16171b,#0b0c0e) padding-box,linear-gradient(135deg,var(--g),var(--s-lo),var(--n)) border-box;border:1px solid transparent;
+  box-shadow:0 12px 30px -12px #000,0 0 20px -10px rgba(212,175,55,.7);transition:opacity .25s,transform .3s var(--ease)}
+html[lang="en"] .mk-toast{font-family:var(--font-en)}
+.mk-toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  .mk-row::before,.mk-btn::after{display:none}
+  .mk-scrim,.mk-dlg,.mk-sw::after{animation:none!important;transition:none!important}
+}
+.mk-lock{overflow:hidden}
+/* @end shared menu-kit.css */
+</style>
+</head>
+<body>
+<canvas class="space" id="space" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+<div class="app" id="app">
+  <header class="top">
+    <button class="icon-btn" type="button" id="back"></button>
+    <h1 id="viewTitle"></h1>
+    <span class="brand" aria-hidden="true">AL RED LINE</span>
+    <span class="progress" id="progress" aria-hidden="true"></span>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<button class="icon-btn top-btn" type="button" id="toTop"></button>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+/* @shared menu-kit.js */
+/* ==========================================================
+   ALRLMenuKit — shared logic of the side menu and its screens
+   - ITEMS: the side-menu order (settings · logout · switch account · language · terms · SD GENESIS)
+   - call(): ask the app to do something and WAIT for its answer (Promise or event + respond)
+   - confirm(): royal confirmation dialog (used by logout)
+   - choose(): bottom sheet with options
+   - lang: read / set / broadcast the app language (alrl.lang) to every open screen
+   - openCompany(): open the approved company link (app handler first), with a clear message when it cannot be opened
+   ========================================================== */
+const ALRLMenuKit = (() => {
+  'use strict';
+  const P = {
+    gear: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+    logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+    lang: '<path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/>',
+    doc: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    company: '<path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>',
+    ext: '<path d="M15 3h6v6"/><path d="M10 14L21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    chev: '<path d="M9 18l6-6-6-6"/>',
+    back: '<path d="M15 18l-6-6 6-6"/>',
+    check: '<path d="M20 6L9 17l-5-5"/>',
+    x: '<path d="M18 6L6 18"/><path d="M6 6l12 12"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    userplus: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+  };
+  /* switch account: person + two arrows */
+  P.swap = '<circle cx="9" cy="7" r="3.2"/><path d="M3 20v-1.2A4.8 4.8 0 0 1 7.8 14h2.6"/><path d="M14 10h7l-2.5-2.5"/><path d="M21 16h-7l2.5 2.5"/>';
+  const icon = (k, cls = '') => `<svg class="mk-i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ''}</svg>`;
+
+  const L = {
+    ar: { settings:'الإعدادات', logout:'تسجيل الخروج', accounts:'تبديل الحساب', language:'تغيير اللغة', terms:'شروط الاستخدام', company:'موقع الشركة – \u2068SD\u00a0GENESIS\u2069',
+      s_settings:'تفضيلات حسابك والتطبيق', s_logout:'الخروج من هذا الجهاز', s_accounts:'التنقل بين حساباتك', s_language:'العربية · English', s_terms:'اقرأ شروط استخدام التطبيق', s_company:'الموقع الرسمي للشركة',
+      lo_title:'تسجيل الخروج', lo_text:'هل أنت متأكد أنك تريد تسجيل الخروج من حسابك على هذا الجهاز؟',
+      lo_note:'لن يُحذف حسابك ولا بياناتك ولا منشوراتك ولا رسائلك ولا ألقابك. يمكنك الدخول مرة أخرى في أي وقت.',
+      lo_ok:'تسجيل الخروج', cancel:'إلغاء', close:'إغلاق', done:'تم',
+      e_fail:'تعذّر إتمام العملية. حاول مرة أخرى.', e_net:'لا يوجد اتصال بالإنترنت. تحقّق من الاتصال وحاول مرة أخرى.', e_time:'لم يصل رد من التطبيق. حاول مرة أخرى.',
+      url_none:'رابط موقع الشركة غير مضبوط في التطبيق بعد.', url_bad:'رابط موقع الشركة غير صالح، ولن يُفتح.',
+      url_blocked_t:'تعذّر فتح الموقع', url_blocked:'لم يسمح الجهاز بفتح الموقع تلقائياً. اضغط الرابط لفتحه، أو انسخه.', copy:'نسخ الرابط', copied:'تم نسخ الرابط' },
+    en: { settings:'Settings', logout:'Log out', accounts:'Switch account', language:'Change language', terms:'Terms of use', company:'Company website – SD\u00a0GENESIS',
+      s_settings:'Your account and app preferences', s_logout:'Sign out of this device', s_accounts:'Move between your accounts', s_language:'العربية · English', s_terms:'Read the app terms of use', s_company:'The company’s official website',
+      lo_title:'Log out', lo_text:'Are you sure you want to log out of your account on this device?',
+      lo_note:'Your account, data, posts, messages and titles are not deleted. You can sign in again at any time.',
+      lo_ok:'Log out', cancel:'Cancel', close:'Close', done:'Done',
+      e_fail:'Could not complete this. Please try again.', e_net:'No internet connection. Check it and try again.', e_time:'The app did not answer. Please try again.',
+      url_none:'The company website link is not set in the app yet.', url_bad:'The company website link is not valid and will not be opened.',
+      url_blocked_t:'Could not open the website', url_blocked:'Your device did not let the website open automatically. Tap the link to open it, or copy it.', copy:'Copy link', copied:'Link copied' }
+  };
+  const LANG_KEY = 'alrl.lang';
+  const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+  const lang = {
+    supported: { ar: { name:'العربية', native:'العربية', dir:'rtl', en:'Arabic' }, en: { name:'English', native:'English', dir:'ltr', en:'English' } },
+    get(){ const v = store.get(LANG_KEY); return v === 'en' ? 'en' : 'ar'; },
+    dir(code){ return (lang.supported[code] || lang.supported.ar).dir; },
+    /* save + apply to this page + tell every other open screen (same device) */
+    set(code){
+      if (!lang.supported[code]) return false;
+      store.set(LANG_KEY, code);
+      const r = document.documentElement; r.lang = code; r.dir = lang.dir(code);
+      try { const ch = new BroadcastChannel('alrl-lang'); ch.postMessage(code); ch.close(); } catch {}
+      document.dispatchEvent(new CustomEvent('alrl:lang', { detail: { lang: code } }));
+      return true;
+    },
+    /* another screen changed the language → fn(code) */
+    onChange(fn){
+      let ch = null; try { ch = new BroadcastChannel('alrl-lang'); ch.onmessage = (e) => lang.supported[e.data] && fn(e.data); } catch {}
+      addEventListener('storage', (e) => { if (e.key === LANG_KEY && lang.supported[e.newValue]) fn(e.newValue); });
+    }
+  };
+  /* the page's current language (set by the screen) — falls back to the saved one */
+  const cur = () => { const d = document.documentElement.lang; return lang.supported[d] ? d : lang.get(); };
+  const t = (k) => (L[cur()] || L.ar)[k] ?? L.ar[k] ?? k;
+
+  /* the side-menu items, in the required order */
+  const ITEMS = [
+    { id:'settings', icon:'gear',    tone:'' },
+    { id:'logout',   icon:'logout',  tone:'sv' },
+    { id:'accounts', icon:'swap',    tone:'' },
+    { id:'language', icon:'lang',    tone:'em' },
+    { id:'terms',    icon:'doc',     tone:'sv' },
+    { id:'company',  icon:'company', tone:'em', external:true }
+  ];
+  function row(item, opts = {}){
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mk-row'; b.dataset.mk = item.id;
+    if (opts.action) b.dataset.action = opts.action;
+    b.innerHTML = `<span class="mk-ico ${item.tone || ''}">${icon(item.icon)}</span><span class="mk-tx"><span class="mk-lb"></span>${opts.sub === false ? '' : '<span class="mk-sb"></span>'}</span>`
+      + `<span class="mk-tr">${item.external ? icon('ext') : icon('chev', 'mk-flip')}</span>`;
+    b.querySelector('.mk-lb').textContent = opts.label || t(item.id);
+    const sb = b.querySelector('.mk-sb'); if (sb) sb.textContent = opts.subText || t('s_' + item.id);
+    if (item.external) b.setAttribute('aria-label', (opts.label || t(item.id)) + ' ↗');
+    return b;
+  }
+
+  /* ---- ask the app and wait for the answer ----
+     handlers[action](value) → value | Promise   (preferred)
+     otherwise DOM event `eventName` { action, value, respond(ok, info) } — the app must call respond() */
+  function call(handlers, eventName, action, value, timeout = 15000){
+    const h = handlers || {};
+    if (typeof h[action] === 'function'){
+      try { return Promise.resolve(h[action](value)).then(r => { if (r === false) throw Object.assign(new Error('refused'), { code:'refused' }); return r; }); }
+      catch (e){ return Promise.reject(e); }
+    }
+    return new Promise((res, rej) => {
+      let done = false;
+      const timer = setTimeout(() => { if (!done){ done = true; rej(Object.assign(new Error('timeout'), { code:'timeout' })); } }, timeout);
+      const respond = (ok = true, info) => { if (done) return; done = true; clearTimeout(timer); ok === false || (ok && ok.ok === false) ? rej(Object.assign(new Error((info && info.message) || 'refused'), { code:(info && info.code) || 'refused', message:info && info.message })) : res(info === undefined ? ok : info); };
+      document.dispatchEvent(new CustomEvent(eventName, { detail: { action, value, respond } }));
+    });
+  }
+  const errText = (e) => !navigator.onLine ? t('e_net') : e && e.code === 'timeout' ? t('e_time') : (e && typeof e.message === 'string' && e.message && !/^[\w./-]+$/.test(e.message) && e.message.length < 160) ? e.message : t('e_fail');
+
+  /* ---- toast ---- */
+  let toastEl = null, toastT = 0;
+  function toast(msg){
+    if (!toastEl){ toastEl = document.createElement('div'); toastEl.className = 'mk-toast'; toastEl.setAttribute('role', 'status'); toastEl.setAttribute('aria-live', 'polite'); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 2600);
+  }
+
+  /* ---- modal shell (focus trap, Esc, restore focus) ---- */
+  function modal(build, { sheet = false, label = '' } = {}){
+    const back = document.activeElement;
+    const scrim = document.createElement('div'); scrim.className = 'mk-scrim' + (sheet ? ' sheet' : '');
+    const box = document.createElement('div'); box.className = 'mk-panel mk-dlg'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); if (label) box.setAttribute('aria-label', label);
+    scrim.appendChild(box); document.body.appendChild(scrim); document.body.classList.add('mk-lock');
+    let closed = false, onClose = null, locked = false;
+    const close = (v) => { if (closed) return; closed = true; scrim.remove(); document.removeEventListener('keydown', key, true); if (!document.querySelector('.mk-scrim')) document.body.classList.remove('mk-lock'); back && back.focus && back.focus({ preventScroll:true }); onClose && onClose(v); };
+    const key = (e) => {
+      if (e.key === 'Escape' && !locked){ e.preventDefault(); e.stopPropagation(); close(false); }
+      if (e.key === 'Tab'){ const f = [...box.querySelectorAll('button,a[href],input,[tabindex="0"]')].filter(x => !x.disabled); if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]){ e.preventDefault(); f[0].focus(); } }
+    };
+    document.addEventListener('keydown', key, true);
+    scrim.addEventListener('click', (e) => { if (e.target === scrim && !locked) close(false); });
+    const api = { box, close, lock(v){ locked = !!v; }, then(fn){ onClose = fn; } };
+    build(api);
+    requestAnimationFrame(() => { const f = box.querySelector('[data-autofocus]') || box.querySelector('button'); f && f.focus({ preventScroll:true }); });
+    return api;
+  }
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  /* ---- confirmation dialog; run() → Promise. Resolves true only after run() succeeded ---- */
+  function confirm({ icon: ic = 'logout', title, text, note, ok, cancel, run }){
+    return new Promise((resolve) => {
+      modal((m) => {
+        const med = el('div', 'mk-medal'); med.innerHTML = icon(ic); m.box.appendChild(med);
+        const h = el('h2', '', title); h.id = 'mkT' + Date.now(); m.box.setAttribute('aria-labelledby', h.id); m.box.appendChild(h);
+        if (text) m.box.appendChild(el('p', '', text));
+        if (note){ const n = el('div', 'mk-note'); n.innerHTML = icon('shield'); n.appendChild(el('span', '', note)); m.box.appendChild(n); }
+        const err = el('div', 'mk-err'); err.setAttribute('role', 'alert'); err.hidden = true; m.box.appendChild(err);
+        const acts = el('div', 'mk-acts');
+        const no = el('button', 'mk-btn ghost'); no.type = 'button'; no.appendChild(el('span', '', cancel || t('cancel'))); no.dataset.autofocus = '';
+        const yes = el('button', 'mk-btn gold'); yes.type = 'button'; yes.appendChild(el('span', '', ok || t('done'))); yes.dataset.mkConfirm = '';
+        acts.append(yes, no); m.box.appendChild(acts);
+        no.onclick = () => m.close(false);
+        yes.onclick = async () => {
+          err.hidden = true; yes.setAttribute('aria-busy', 'true'); no.disabled = true; m.lock(true);
+          try { await (run ? run() : true); m.lock(false); m.close(true); }
+          catch (e){ yes.removeAttribute('aria-busy'); no.disabled = false; m.lock(false); err.textContent = errText(e); err.hidden = false; }
+        };
+        m.then(resolve);
+      }, { label: title });
+    });
+  }
+
+  /* ---- options sheet → Promise<value | undefined> ---- */
+  function choose({ title, options, value }){
+    return new Promise((resolve) => {
+      modal((m) => {
+        const hd = el('div', 'mk-sheet-h'); const h = el('h2', '', title); hd.appendChild(h);
+        const x = el('button', 'mk-btn ghost'); x.type = 'button'; x.style.minHeight = '38px'; x.style.padding = '0 12px'; x.innerHTML = icon('x'); x.setAttribute('aria-label', t('close')); x.onclick = () => m.close(undefined);
+        hd.appendChild(x); m.box.appendChild(hd);
+        const list = el('div'); list.setAttribute('role', 'radiogroup'); list.setAttribute('aria-label', title);
+        options.forEach(o => {
+          const b = el('button', 'mk-opt'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(String(o.value) === String(value)));
+          if (String(o.value) === String(value)) b.dataset.autofocus = '';
+          b.appendChild(el('span', 'mk-radio')); b.appendChild(el('span', 'mk-lb', o.label));
+          b.onclick = () => m.close(o.value); list.appendChild(b);
+        });
+        m.box.appendChild(list);
+        m.then((v) => resolve(v === false ? undefined : v));
+      }, { sheet: true, label: title });
+    });
+  }
+
+  /* ---- open an approved https link ---- */
+  function safeUrl(u){ try { const x = new URL(String(u || ''), location.href); return x.protocol === 'https:' ? x.href : null; } catch { return null; } }
+  /* message with a tappable link (used when the device refuses or the app reports failure) */
+  function linkDialog(url){
+    const u = safeUrl(url); if (!u) return;
+    modal((m) => {
+      const med = el('div', 'mk-medal'); med.innerHTML = icon('company'); m.box.appendChild(med);
+      m.box.appendChild(el('h2', '', t('url_blocked_t'))); m.box.appendChild(el('p', '', t('url_blocked')));
+      const a = el('a', 'mk-link', u); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; m.box.appendChild(a);
+      const acts = el('div', 'mk-acts');
+      const cp = el('button', 'mk-btn gold'); cp.type = 'button'; cp.innerHTML = icon('copy'); cp.appendChild(el('span', '', t('copy')));
+      cp.onclick = async () => { try { await navigator.clipboard.writeText(u); toast(t('copied')); } catch { const r = document.createRange(); r.selectNodeContents(a); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } };
+      const cl = el('button', 'mk-btn ghost'); cl.type = 'button'; cl.appendChild(el('span', '', t('close'))); cl.onclick = () => m.close();
+      acts.append(cp, cl); m.box.appendChild(acts);
+    }, { label: t('url_blocked_t') });
+  }
+  /* company website: the app's own handler first (e.g. in-app browser / native), else the browser */
+  async function openCompany(handlers, eventName, url){
+    const h = handlers || {};
+    if (typeof h['open-company-site'] === 'function'){
+      try { const r = await h['open-company-site'](url || null); if (r === false) throw new Error('refused'); return true; }
+      catch (e){ url ? linkDialog(url) : toast(t('e_fail')); return false; }
+    }
+    if (!url){ toast(t('url_none')); document.dispatchEvent(new CustomEvent(eventName, { detail: { action:'open-company-site', value:null, respond(){} } })); return false; }
+    const u = safeUrl(url); if (!u){ toast(t('url_bad')); return false; }
+    let ok = true; try { window.open(u, '_blank', 'noopener,noreferrer'); } catch { ok = false; }   /* with noopener the browser returns null even on success */
+    if (!ok) linkDialog(u);
+    document.dispatchEvent(new CustomEvent(eventName, { detail: { action:'open-company-site', value:u, respond(){} } }));
+    return ok;
+  }
+
+  /* logout flow shared by the side menu and the settings screen */
+  function logout(handlers, eventName){
+    return confirm({ icon:'logout', title:t('lo_title'), text:t('lo_text'), note:t('lo_note'), ok:t('lo_ok'), cancel:t('cancel'),
+      run: () => call(handlers, eventName, 'logout', null) });
+  }
+
+  return { ITEMS, L, t, icon, row, call, errText, toast, modal, confirm, choose, safeUrl, linkDialog, openCompany, logout, lang };
+})();
+/* @end shared menu-kit.js */
+</script>
+<script>
+/* ==========================================================
+   AL RED LINE — Account screens controller (UI only, real data from the app)
+   Data:     window.ALRL_ACCOUNT.update({...})  or preset window.ALRL_ACCOUNT_DATA = {...}
+             { me:{ id, name, handle, email, photo, initials },
+               accounts:[{ id, name, handle, email, photo, initials, current }], accountsSupported:true|false,
+               settings:[{ id, title:{ar,en}, items:[{ id, type:'toggle'|'choice'|'info'|'link', label:{ar,en}, hint:{ar,en}, value, icon, options:[{ value, label:{ar,en} }] }] }],
+               languages:['ar','en'], terms:{ updated, sections:[{ title:{ar,en}|text, body:{ar,en}|text|[lines] }] } | { ar:{…}, en:{…} },
+               termsUrl, companyUrl, version }
+   Views:    #settings (default) · #accounts · #language · #terms   — window.ALRL_ACCOUNT.open('accounts')
+   Actions:  window.ALRL_ACCOUNT_ACTIONS[action](value) → value | Promise   or DOM event "alrl:account-action"
+             { action, value, respond(ok, info) }  (the app must call respond for: setting-change · account-switch · logout)
+             back · setting-change {id,value} · setting-open id · account-switch {accountId} · account-add · logout · lang code
+             open-company-site url · open-terms-url url
+   ========================================================== */
+{
+'use strict';
+const K = ALRLMenuKit;
+const $ = (s, r = document) => r.querySelector(s);
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOW = REDUCE || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
+const EVT = 'alrl:account-action';
+const VIEWS = ['settings', 'accounts', 'language', 'terms'];
+
+const I18N = {
+  ar: {
+    t_settings:'الإعدادات', t_accounts:'تبديل الحساب', t_language:'تغيير اللغة', t_terms:'شروط الاستخدام',
+    a_back:'رجوع', a_top:'العودة إلى أعلى الصفحة',
+    sec_account:'الحساب', sec_prefs:'اللغة والعرض', sec_about:'حول التطبيق',
+    language:'اللغة', saved:'تم حفظ التغيير', not_saved:'لم يُحفظ التغيير',
+    acc_lead:'اختر الحساب الذي تريد استخدامه. كل حساب مستقل ببياناته.',
+    acc_current:'الحساب الحالي', acc_switch:'تبديل', acc_add:'إضافة حساب آخر', acc_add_s:'سجّل الدخول بحساب آخر دون حذف هذا الحساب',
+    acc_switched:'تم التبديل إلى حساب {n}', acc_note:'لا تُدمج بيانات الحسابات، ولا يُحذف أي حساب عند التبديل. يبقى كل حساب بمنشوراته ورسائله وألقابه.',
+    acc_single:'النظام الحالي يحفظ حساباً واحداً على هذا الجهاز. لاستخدام حساب آخر أضِفه بتسجيل الدخول به.',
+    acc_empty_t:'لا توجد بيانات حسابات', acc_empty:'لم يرسل التطبيق بيانات الحسابات المحفوظة بعد.',
+    lng_lead:'اختر لغة التطبيق. يتغير التطبيق كله واتجاه الكتابة، وتبقى اللغة محفوظة بعد إعادة التشغيل.',
+    lng_current:'اللغة الحالية', lng_rtl:'من اليمين إلى اليسار', lng_ltr:'من اليسار إلى اليمين', lng_done:'تم تغيير اللغة إلى العربية',
+    terms_updated:'آخر تحديث: {d}', terms_sections:'{n} بنود',
+    terms_none_t:'لم يُعثر على شروط الاستخدام الأصلية', terms_none:'لم يرسل التطبيق نص شروط الاستخدام المعتمد، لذلك لا يُعرض هنا أي نص بديل.',
+    terms_open:'فتح صفحة شروط الاستخدام',
+    version:'الإصدار {v}'
+  },
+  en: {
+    t_settings:'Settings', t_accounts:'Switch account', t_language:'Change language', t_terms:'Terms of use',
+    a_back:'Back', a_top:'Back to top',
+    sec_account:'Account', sec_prefs:'Language & display', sec_about:'About the app',
+    language:'Language', saved:'Change saved', not_saved:'The change was not saved',
+    acc_lead:'Choose the account you want to use. Each account keeps its own data.',
+    acc_current:'Current account', acc_switch:'Switch', acc_add:'Add another account', acc_add_s:'Sign in with another account without removing this one',
+    acc_switched:'Switched to {n}', acc_note:'Account data is never merged and no account is deleted when you switch. Each account keeps its posts, messages and titles.',
+    acc_single:'The current system keeps one account on this device. To use another account, add it by signing in.',
+    acc_empty_t:'No account data', acc_empty:'The app has not sent the saved accounts yet.',
+    lng_lead:'Choose the app language. The whole app and the writing direction change, and it stays after a restart.',
+    lng_current:'Current language', lng_rtl:'Right to left', lng_ltr:'Left to right', lng_done:'Language changed to English',
+    terms_updated:'Last updated: {d}', terms_sections:'{n} sections',
+    terms_none_t:'The original terms of use were not found', terms_none:'The app has not sent the approved terms of use text, so no substitute text is shown here.',
+    terms_open:'Open the terms of use page',
+    version:'Version {v}'
+  }
+};
+let lang = K.lang.get();
+const t = (k, v) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
+const pick = (x) => x == null ? '' : typeof x === 'object' && !Array.isArray(x) ? String(x[lang] ?? x.ar ?? x.en ?? '') : String(x);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+const announce = (m) => { const l = $('#live'); l.textContent = ''; requestAnimationFrame(() => { l.textContent = m; }); };
+const safeImg = (u) => { const s = String(u || ''); return /^(https:|data:image\/|blob:)/i.test(s) ? s : (/^\/(?!\/)/.test(s) ? s : ''); };
+const fmtDate = (d) => { const x = new Date(d); return isNaN(x) ? String(d || '') : new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { year:'numeric', month:'long', day:'numeric' }).format(x); };
+
+/* ---------- state ---------- */
+const data = { me:null, accounts:null, accountsSupported:undefined, settings:[], languages:['ar','en'], terms:null, termsUrl:'', companyUrl:'', version:'' };
+let view = 'settings', entry = 'settings', busy = false;
+
+function act(action, value){
+  const h = window.ALRL_ACCOUNT_ACTIONS || {};
+  if (typeof h[action] === 'function'){ try { h[action](value); } catch (e){ console.error('[ALRL account]', action, e); } return; }
+  document.dispatchEvent(new CustomEvent(EVT, { detail: { action, value, respond(){} } }));
+}
+const ask = (action, value, ms) => K.call(window.ALRL_ACCOUNT_ACTIONS, EVT, action, value, ms);
+
+function avatar(p, sm){
+  const a = el('span', 'av' + (sm ? ' sm' : '')), src = safeImg(p && p.photo);
+  if (src){ const i = el('img'); i.alt = ''; i.decoding = 'async'; i.loading = 'lazy'; i.src = src; i.onerror = () => i.replaceWith(el('span', '', initials(p))); a.appendChild(i); }
+  else a.appendChild(el('span', '', initials(p)));
+  return a;
+}
+const initials = (p) => (p && (p.initials || String(p.name || '').trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase())) || '•';
+
+/* ---------- views ---------- */
+function vSettings(){
+  const v = el('div');
+  if (data.me && (data.me.name || data.me.handle || data.me.email)){
+    const card = el('div', 'mk-panel me'); card.appendChild(avatar(data.me));
+    const tx = el('div', 'me-tx'); tx.appendChild(el('div', 'me-name', data.me.name || data.me.handle || ''));
+    const sub = data.me.handle ? '@' + String(data.me.handle).replace(/^@/, '') : data.me.email; if (sub) tx.appendChild(el('div', 'me-sub', sub));
+    card.appendChild(tx); v.appendChild(card);
+  }
+  const group = (title, rows) => { if (!rows.length) return; v.appendChild(el('div', 'mk-sec', title)); const p = el('div', 'mk-panel'); rows.forEach((r, i) => { if (i) p.appendChild(el('div', 'mk-sep')); p.appendChild(r); }); v.appendChild(p); };
+  const item = (id) => K.ITEMS.find(x => x.id === id);
+  group(t('sec_account'), [K.row(item('accounts'), { action:'go-accounts' }), K.row(item('logout'), { action:'logout' })]);
+  const lr = K.row(item('language'), { action:'go-language', label: t('language'), subText: K.lang.supported[lang].native });
+  group(t('sec_prefs'), [lr]);
+  (data.settings || []).forEach(sec => { const rows = (sec.items || []).map(settingRow).filter(Boolean); group(pick(sec.title), rows); });
+  group(t('sec_about'), [K.row(item('terms'), { action:'go-terms' }), K.row(item('company'), { action:'company' })]);
+  v.appendChild(el('div', 'foot', 'AL RED LINE · FROM SD GENESIS' + (data.version ? ' · ' + t('version', { v: data.version }) : '')));
+  return v;
+}
+
+/* the app's own settings (only what the app sends — nothing decorative is invented here) */
+function settingRow(it){
+  if (!it || it.id == null) return null;
+  const ic = it.icon && K.icon(it.icon) ? it.icon : 'gear';
+  const shell = (tag) => { const r = el(tag, 'mk-row'); r.dataset.setting = it.id;
+    r.innerHTML = `<span class="mk-ico sv">${K.icon(ic)}</span><span class="mk-tx"><span class="mk-lb"></span><span class="mk-sb"></span></span><span class="mk-tr"></span>`;
+    r.querySelector('.mk-lb').textContent = pick(it.label); const hs = pick(it.hint); const sb = r.querySelector('.mk-sb'); if (hs) sb.textContent = hs; else sb.remove(); return r; };
+  if (it.type === 'toggle'){
+    const r = shell('button'); r.type = 'button'; const sw = el('span', 'mk-sw'); sw.setAttribute('role', 'switch'); sw.setAttribute('aria-checked', String(!!it.value));
+    r.setAttribute('role', 'switch'); r.setAttribute('aria-checked', String(!!it.value)); sw.removeAttribute('role');
+    r.querySelector('.mk-tr').appendChild(sw);
+    r.onclick = async () => {
+      if (r.getAttribute('aria-busy') === 'true') return;
+      const next = !it.value; set(next); r.setAttribute('aria-busy', 'true'); sw.setAttribute('aria-busy', 'true');
+      try { await ask('setting-change', { id: it.id, value: next }, 10000); it.value = next; K.toast(t('saved')); }
+      catch (e){ set(!!it.value); K.toast(t('not_saved') + ' — ' + K.errText(e)); }
+      finally { r.removeAttribute('aria-busy'); sw.removeAttribute('aria-busy'); }
+    };
+    function set(on){ r.setAttribute('aria-checked', String(on)); sw.setAttribute('aria-checked', String(on)); }
+    return r;
+  }
+  if (it.type === 'choice' && Array.isArray(it.options) && it.options.length){
+    const r = shell('button'); r.type = 'button'; r.setAttribute('aria-haspopup', 'dialog');
+    const val = el('span', 'val'); const cur = () => { const o = it.options.find(o => String(o.value) === String(it.value)); return o ? pick(o.label) : ''; };
+    val.textContent = cur(); r.querySelector('.mk-tr').append(val); r.querySelector('.mk-tr').insertAdjacentHTML('beforeend', K.icon('chev', 'mk-flip'));
+    r.onclick = async () => {
+      const v = await K.choose({ title: pick(it.label), value: it.value, options: it.options.map(o => ({ value: o.value, label: pick(o.label) })) });
+      if (v === undefined || String(v) === String(it.value)) return;
+      const prev = it.value; it.value = v; val.textContent = cur(); r.setAttribute('aria-busy', 'true');
+      try { await ask('setting-change', { id: it.id, value: v }, 10000); K.toast(t('saved')); }
+      catch (e){ it.value = prev; val.textContent = cur(); K.toast(t('not_saved') + ' — ' + K.errText(e)); }
+      finally { r.removeAttribute('aria-busy'); }
+    };
+    return r;
+  }
+  if (it.type === 'link'){ const r = shell('button'); r.type = 'button'; r.querySelector('.mk-tr').innerHTML = K.icon('chev', 'mk-flip'); r.onclick = () => act('setting-open', it.id); return r; }
+  if (it.type === 'info'){ const r = shell('div'); r.style.cursor = 'default'; r.querySelector('.mk-tr').appendChild(el('span', 'val', pick(it.value))); return r; }
+  return null;
+}
+
+function vAccounts(){
+  const v = el('div'); v.appendChild(el('p', 'lead', t('acc_lead')));
+  let list = Array.isArray(data.accounts) ? data.accounts.filter(a => a && a.id != null) : [];
+  if (!list.length && data.me && data.me.id != null) list = [{ ...data.me, current: true }];
+  if (!list.length){
+    const e = el('div', 'mk-panel empty'); e.innerHTML = `<div class="mk-medal">${K.icon('swap')}</div>`; e.appendChild(el('h2', '', t('acc_empty_t'))); e.appendChild(el('p', '', t('acc_empty'))); v.appendChild(e);
+  } else {
+    const cur = list.find(a => a.current) || (data.me && list.find(a => String(a.id) === String(data.me.id)));
+    const ordered = cur ? [cur, ...list.filter(a => a !== cur)] : list;
+    const p = el('div', 'mk-panel em');
+    ordered.forEach(a => {
+      const r = el('div', 'acc'); r.dataset.account = a.id; r.appendChild(avatar(a, true));
+      const tx = el('div', 'me-tx'); tx.appendChild(el('div', 'me-name', a.name || a.handle || a.email || ''));
+      const sub = a.handle ? '@' + String(a.handle).replace(/^@/, '') : a.email; if (sub) tx.appendChild(el('div', 'me-sub', sub));
+      if (a === cur){ const tg = el('span', 'tag'); tg.innerHTML = K.icon('check'); tg.appendChild(el('span', '', t('acc_current'))); tx.appendChild(tg); }
+      r.appendChild(tx);
+      if (a !== cur){
+        const b = el('button', 'mk-btn gold acc-go'); b.type = 'button'; b.appendChild(el('span', '', t('acc_switch')));
+        b.setAttribute('aria-label', t('acc_switch') + ': ' + (a.name || a.handle || ''));
+        b.onclick = async () => {
+          if (busy) return; busy = true; b.setAttribute('aria-busy', 'true'); v.querySelectorAll('.acc-go').forEach(x => { if (x !== b) x.disabled = true; });
+          try {
+            await ask('account-switch', { accountId: a.id }, 20000);
+            (data.accounts || []).forEach(x => { x.current = String(x.id) === String(a.id); });
+            data.me = { ...(data.me || {}), ...a, current: undefined };
+            K.toast(t('acc_switched', { n: a.name || a.handle || '' })); render(true);
+          } catch (e){ K.toast(K.errText(e)); b.removeAttribute('aria-busy'); v.querySelectorAll('.acc-go').forEach(x => x.disabled = false); }
+          finally { busy = false; }
+        };
+        r.appendChild(b);
+      }
+      p.appendChild(r);
+    });
+    v.appendChild(p);
+  }
+  const addP = el('div', 'mk-panel'); addP.style.marginTop = '12px';
+  const add = K.row({ id:'add', icon:'userplus', tone:'em' }, { action:'account-add', label: t('acc_add'), subText: t('acc_add_s') });
+  add.querySelector('.mk-tr').innerHTML = K.icon('plus'); addP.appendChild(add); v.appendChild(addP);
+  const n = el('div', 'note'); n.innerHTML = K.icon(data.accountsSupported === false ? 'info' : 'shield');
+  n.appendChild(el('span', '', data.accountsSupported === false ? t('acc_single') : t('acc_note'))); v.appendChild(n);
+  return v;
+}
+
+function vLanguage(){
+  const v = el('div'); v.appendChild(el('p', 'lead', t('lng_lead')));
+  const g = el('div', 'langs'); g.setAttribute('role', 'radiogroup'); g.setAttribute('aria-label', t('t_language'));
+  (data.languages || ['ar','en']).filter(c => K.lang.supported[c]).forEach(code => {
+    const L = K.lang.supported[code], on = code === lang;
+    const b = el('button', 'mk-panel lng' + (on ? ' em' : '')); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(on)); b.dataset.lang = code; b.lang = code;
+    b.appendChild(el('span', 'glyph' + (code === 'en' ? ' en' : ''), code === 'ar' ? 'ع' : 'Aa'));
+    const tx = el('span', 'lng-tx'); tx.appendChild(el('span', 'lng-name' + (code === 'en' ? ' en' : ''), L.native));
+    tx.appendChild(el('span', 'lng-sub', (on ? t('lng_current') + ' · ' : '') + (L.dir === 'rtl' ? t('lng_rtl') + ' · RTL' : t('lng_ltr') + ' · LTR'))); b.appendChild(tx);
+    const tk = el('span', 'tick'); tk.innerHTML = K.icon('check'); b.appendChild(tk);
+    b.onclick = () => setLang(code);
+    g.appendChild(b);
+  });
+  v.appendChild(g);
+  return v;
+}
+function setLang(code){
+  if (code === lang || !K.lang.set(code)) return;
+  lang = code; render(true); act('lang', code);
+  try { window.ALRL_AUTH && typeof window.ALRL_AUTH.setLanguage === 'function' && window.ALRL_AUTH.setLanguage(code); } catch {}
+  K.toast(t('lng_done')); announce(t('lng_done'));
+  requestAnimationFrame(() => { const b = document.querySelector(`.lng[data-lang="${code}"]`); b && b.focus({ preventScroll:true }); });
+}
+
+/* terms: the app's approved text only */
+function termsDoc(){
+  const T = data.terms; if (!T) return null;
+  const d = (T.ar || T.en) && !T.sections ? (T[lang] || T.ar || T.en) : T;
+  const secs = Array.isArray(d && d.sections) ? d.sections.filter(s => s && (pick(s.title) || pick(s.body) || Array.isArray(s.body))) : [];
+  return secs.length ? { updated: d.updated || T.updated, title: pick(d.title || T.title), secs } : null;
+}
+function vTerms(){
+  const v = el('div'), doc = termsDoc();
+  if (!doc){
+    const e = el('div', 'mk-panel empty'); e.innerHTML = `<div class="mk-medal">${K.icon('doc')}</div>`;
+    e.appendChild(el('h2', '', t('terms_none_t'))); e.appendChild(el('p', '', t('terms_none')));
+    const u = data.termsUrl && (K.safeUrl(data.termsUrl) || (/^\/(?!\/)/.test(data.termsUrl) ? data.termsUrl : ''));
+    if (u){ const b = el('button', 'mk-btn gold'); b.type = 'button'; b.innerHTML = K.icon('ext'); b.appendChild(el('span', '', t('terms_open'))); b.onclick = () => act('open-terms-url', u); e.appendChild(b); }
+    v.appendChild(e); return v;
+  }
+  const head = el('div', 'mk-panel t-head'); head.insertAdjacentHTML('beforeend', `<span class="mk-ico">${K.icon('doc')}</span>`);
+  const tx = el('div'); tx.appendChild(el('h2', '', doc.title || t('t_terms')));
+  const meta = [doc.updated ? t('terms_updated', { d: fmtDate(doc.updated) }) : '', t('terms_sections', { n: doc.secs.length })].filter(Boolean).join(' · ');
+  tx.appendChild(el('div', 't-meta', meta)); head.appendChild(tx); v.appendChild(head);
+  if (doc.secs.length > 2){
+    const toc = el('nav', 'toc'); toc.setAttribute('aria-label', t('t_terms'));
+    doc.secs.forEach((s, i) => { const b = el('button', '', (i + 1) + '. ' + (pick(s.title) || '')); b.type = 'button'; b.onclick = () => { const x = document.getElementById('ts' + i); x && x.scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block:'start' }); }; toc.appendChild(b); });
+    v.appendChild(toc);
+  }
+  const art = el('article', 'mk-panel doc');
+  doc.secs.forEach((s, i) => {
+    const sec = el('section'); sec.id = 'ts' + i;
+    const title = pick(s.title); if (title){ const h = el('h3'); h.appendChild(el('span', 'n', String(i + 1))); h.appendChild(el('span', '', title)); sec.appendChild(h); }
+    const body = Array.isArray(s.body) ? s.body.map(pick).join('\n') : pick(s.body);
+    let ul = null;
+    body.split(/\n/).forEach(line => {
+      const l = line.trim(); if (!l){ ul = null; return; }
+      if (/^[-•*]\s+/.test(l)){ if (!ul){ ul = el('ul'); sec.appendChild(ul); } ul.appendChild(el('li', '', l.replace(/^[-•*]\s+/, ''))); }
+      else { ul = null; sec.appendChild(el('p', '', l)); }
+    });
+    art.appendChild(sec);
+  });
+  v.appendChild(art);
+  return v;
+}
+
+/* ---------- render / routing ---------- */
+const BUILD = { settings: vSettings, accounts: vAccounts, language: vLanguage, terms: vTerms };
+function render(keep, dirBack){
+  const root = document.documentElement; root.lang = lang; root.dir = K.lang.dir(lang);
+  document.title = 'AL RED LINE — ' + t('t_' + view);
+  $('#viewTitle').textContent = t('t_' + view);
+  const back = $('#back'); back.innerHTML = K.icon('back', 'mk-flip'); back.setAttribute('aria-label', t('a_back'));
+  const top = $('#toTop'); top.innerHTML = K.icon('back'); top.setAttribute('aria-label', t('a_top'));
+  const main = $('#main'), y = keep ? scrollY : 0;
+  const sec = el('section', 'view' + (keep ? '' : ' in' + (dirBack ? ' back' : ''))); sec.dataset.view = view; sec.setAttribute('aria-labelledby', 'viewTitle');
+  sec.appendChild(BUILD[view]()); main.replaceChildren(sec);
+  if (keep) scrollTo(0, y); else scrollTo(0, 0);
+  onScroll();
+}
+function show(v, { push = true, back = false } = {}){
+  if (!VIEWS.includes(v)) v = 'settings';
+  const changed = v !== view; view = v;
+  if (push && changed) history.pushState({ alrl: v }, '', '#' + v);
+  render(false, back);
+  if (changed){ $('#main').focus({ preventScroll:true }); announce(t('t_' + v)); }
+}
+function goBack(){
+  if (view !== entry && history.state && history.state.alrl) history.back();
+  else if (view !== entry){ show(entry, { push:false, back:true }); history.replaceState(null, '', '#' + entry); }
+  else act('back');
+}
+function onScroll(){
+  const p = $('#progress');
+  if (view === 'terms'){ const h = document.documentElement.scrollHeight - innerHeight; p.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%'; }
+  else p.style.width = '0';
+  $('#toTop').classList.toggle('on', view === 'terms' && scrollY > 600);
+}
+
+function bind(){
+  $('#back').addEventListener('click', goBack);
+  $('#toTop').addEventListener('click', () => scrollTo({ top:0, behavior: REDUCE ? 'auto' : 'smooth' }));
+  addEventListener('scroll', onScroll, { passive:true });
+  addEventListener('popstate', () => { const v = (location.hash || '').slice(1); show(VIEWS.includes(v) ? v : entry, { push:false, back:true }); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.mk-scrim') && view !== entry) goBack(); });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-action]'); if (!b || !$('#main').contains(b)) return;
+    const a = b.dataset.action;
+    if (a === 'go-accounts') return show('accounts');
+    if (a === 'go-language') return show('language');
+    if (a === 'go-terms') return show('terms');
+    if (a === 'logout') return K.logout(window.ALRL_ACCOUNT_ACTIONS, EVT);
+    if (a === 'company') return K.openCompany(window.ALRL_ACCOUNT_ACTIONS, EVT, data.companyUrl);
+    if (a === 'account-add') return act('account-add');
+  });
+  /* another screen changed the language → follow it */
+  K.lang.onChange((code) => { if (code !== lang){ lang = code; render(true); } });
+}
+
+/* ---------- background: the same digital space as the home screen (shared code, full screen here) ---------- */
+const SPACE = { bands: null };
+function DigitalSpace(canvas){
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const Q = LOW ? .55 : 1;
+  // far → near: faint & small → bright & large (3D depth)
+  const LAYERS = [ { fs: 9,  gap: 16, sp: 30,  a: .3, p: .78 }, { fs: 12, gap: 24, sp: 56, a: .6, p: .66 }, { fs: 16, gap: 38, sp: 98, a: .95, p: .52 } ];
+  const TINT = { silver: '226,230,238', gold: '243,214,124', green: '16,255,140', white: '255,250,240' };
+  let w = 0, h = 0, dpr = 1, bg = null, dust = null, fogs = [], GL = [], streams = [], stars = [], raf = 0, last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const layer = (cw, ch) => { const c = document.createElement('canvas'); c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); const g = c.getContext('2d'); g.scale(dpr, dpr); return [c, g]; };
+  function blob(g, x, y, r, rgb, a, sy = 1){
+    g.save(); g.translate(x, y); g.scale(1, sy);
+    const rg = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    rg.addColorStop(0, `rgba(${rgb},${a})`); rg.addColorStop(.45, `rgba(${rgb},${a * .45})`); rg.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = rg; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+  }
+  function star(g, x, y, r, rgb, a){ g.globalAlpha = a; g.fillStyle = `rgb(${rgb})`; if (r < 1) g.fillRect(x, y, r, r); else { g.beginPath(); g.arc(x, y, r * .6, 0, 6.2832); g.fill(); } }
+  function sprite(fs, ch, color, glow){
+    const pad = glow ? 12 : 2, box = fs + pad * 2, [c, g] = layer(box, box);
+    g.font = `700 ${fs}px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (glow){ g.shadowColor = 'rgba(16,255,140,.95)'; g.shadowBlur = glow; g.fillStyle = color; g.fillText(ch, box / 2, box / 2); }
+    g.fillStyle = color; g.fillText(ch, box / 2, box / 2);
+    return { c, box };
+  }
+  function buildBg(){
+    let g; [bg, g] = layer(w, h);
+    const base = g.createLinearGradient(0, 0, 0, h); base.addColorStop(0, '#010103'); base.addColorStop(.5, '#020304'); base.addColorStop(1, '#010102');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const L = Math.hypot(w, h), bw = Math.max(100, Math.min(w, h) * .26);
+    g.globalCompositeOperation = 'lighter';
+    // cosmic fog far from the galaxy
+    for (let i = 0; i < 4; i++) blob(g, rnd(0, w), rnd(0, h), rnd(.3, .5) * L, [TINT.green, TINT.gold, TINT.silver, TINT.green][i], rnd(.01, .018));
+    // far stars everywhere
+    for (let i = 0, n = Math.round(w * h / 620 * Q); i < n; i++){
+      const c = Math.random(); star(g, rnd(0, w), rnd(0, h), Math.random() < .93 ? rnd(.35, .8) : rnd(.9, 1.5), c < .8 ? TINT.silver : (c < .9 ? TINT.gold : TINT.green), rnd(.12, .55));
+    }
+    g.globalAlpha = 1;
+    // the galactic band
+    g.save(); g.translate(w * .5, h * .5); g.rotate(-1.08);
+    for (const [k, rgb, a] of [[1.5, TINT.silver, .05], [.85, TINT.silver, .11], [.42, TINT.white, .13], [1.1, TINT.green, .02]]){
+      const gr = g.createLinearGradient(0, -bw * k, 0, bw * k);
+      gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(.5, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = gr; g.fillRect(-L, -bw * k, 2 * L, 2 * bw * k);
+    }
+    // nebula clouds along the band
+    const tints = [TINT.silver, TINT.silver, TINT.gold, TINT.green, TINT.white, TINT.gold, TINT.green];
+    for (let i = 0, n = LOW ? 16 : 30; i < n; i++) blob(g, rnd(-L * .5, L * .5), gauss() * bw * .32, rnd(40, 170), tints[i % tints.length], rnd(.045, .1), rnd(.35, .7));
+    // bright galactic core
+    const cx = rnd(-L * .12, L * .12);
+    blob(g, cx, 0, bw * 1.25, TINT.gold, .1, .5); blob(g, cx, 0, bw * .7, TINT.white, .14, .42); blob(g, cx, 0, bw * .3, TINT.white, .16, .5);
+    // dense star field + glittering clusters inside the band
+    for (let i = 0, n = Math.round(3000 * Q); i < n; i++){
+      const c = Math.random(); star(g, rnd(-L * .5, L * .5), gauss() * bw * .34, Math.random() < .9 ? rnd(.3, .85) : rnd(.9, 1.7), c < .82 ? TINT.white : (c < .93 ? TINT.gold : TINT.green), rnd(.2, .95));
+    }
+    for (let k = 0, n = LOW ? 7 : 13; k < n; k++){
+      const x0 = rnd(-L * .45, L * .45), y0 = gauss() * bw * .28, s = rnd(6, 18);
+      blob(g, x0, y0, s * 2.4, TINT.white, .06);
+      for (let i = 0; i < 46; i++) star(g, x0 + gauss() * s, y0 + gauss() * s, rnd(.3, 1.1), Math.random() < .85 ? TINT.white : TINT.gold, rnd(.4, 1));
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    // dark dust lanes cutting through the band (depth)
+    for (let i = 0, n = LOW ? 14 : 26; i < n; i++) blob(g, rnd(-L * .5, L * .5), gauss() * bw * .1, rnd(30, 95), '0,0,0', rnd(.35, .6), rnd(.22, .45));
+    g.restore();
+    // a few bright stars with soft spikes
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 8; i++){
+      const x = rnd(0, w), y = rnd(0, h), r = rnd(.9, 1.6), c = [TINT.white, TINT.gold, TINT.green, TINT.white][i % 4];
+      blob(g, x, y, r * 6, c, .22); g.globalAlpha = .45; g.fillStyle = `rgb(${c})`;
+      g.fillRect(x - r * 6, y - .35, r * 12, .7); g.fillRect(x - .35, y - r * 6, .7, r * 12); g.globalAlpha = 1;
+    }
+    g.globalCompositeOperation = 'source-over';
+    // vignette for depth
+    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, L * .62);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
+  }
+  function buildDust(){   // tileable layer of star-dust and faint wisps; drifts slowly over the galaxy
+    let g; [dust, g] = layer(w, h);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0, n = LOW ? 10 : 20; i < n; i++) blob(g, rnd(0, w), rnd(0, h), rnd(25, 80), [TINT.silver, TINT.gold, TINT.green][i % 3], rnd(.008, .018), rnd(.35, .7));
+    for (let i = 0, n = Math.round(700 * Q); i < n; i++) star(g, rnd(0, w), rnd(0, h), rnd(.4, 1), Math.random() < .75 ? TINT.white : TINT.gold, rnd(.08, .4));
+    // two soft fog sprites that breathe slowly
+    fogs = [[TINT.green, rnd(.15, .45), rnd(.2, .45)], [TINT.gold, rnd(.55, .85), rnd(.55, .85)]].map(([rgb, fx, fy], i) => {
+      const R = Math.max(w, h) * .45, [c, gg] = layer(R * 2, R * 2); gg.globalCompositeOperation = 'lighter'; blob(gg, R, R, R, rgb, .04, .6);
+      return { c, R, fx, fy, ph: i * 2.1 };
+    });
+  }
+  function newStream(li, x, init){
+    const L = LAYERS[li], len = Math.round(rnd(8, 22));
+    return { li, x, y: init ? rnd(-h * .2, h * 1.1) : rnd(-h * .35, -10), len, sp: L.sp * rnd(.8, 1.25),
+      cells: Array.from({ length: len }, () => ({ ch: Math.random() < .5 ? 0 : 1, g: li > 0 && Math.random() < .14 })) };
+  }
+  function setup(){
+    w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return;
+    dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1 : 1.5);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildBg(); buildDust();
+    GL = LAYERS.map(L => ({ b: [sprite(L.fs, '0', '#00e676', 0), sprite(L.fs, '1', '#00e676', 0)],
+                            g: [sprite(L.fs, '0', '#7dffbe', 7), sprite(L.fs, '1', '#7dffbe', 7)],
+                            h: [sprite(L.fs, '0', '#effff6', 13), sprite(L.fs, '1', '#effff6', 13)] }));
+    streams = [];
+    LAYERS.forEach((L, li) => { for (let x = L.gap / 2; x < w; x += L.gap) if (Math.random() < L.p * (LOW ? .8 : 1)) streams.push(newStream(li, x + rnd(-2, 2), true)); });
+    stars = Array.from({ length: Math.round(50 * Q) }, () => ({ x: rnd(0, w), y: rnd(0, h), z: rnd(.2, 1), p: rnd(0, 6.3), c: Math.random() < .6 ? TINT.white : (Math.random() < .5 ? TINT.gold : '141,255,191') }));
+    draw(performance.now(), 0);
+  }
+  const inBand = (y0, y1) => { const b = SPACE.bands; return !b || y0 < b[0] || y1 > b[1]; };
+  function draw(now, dt){
+    const b = SPACE.bands, t = now / 1000;
+    ctx.save();
+    if (b){ ctx.beginPath(); ctx.rect(0, 0, w, b[0]); ctx.rect(0, b[1], w, h - b[1]); ctx.clip(); }
+    ctx.drawImage(bg, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    // breathing cosmic fog
+    for (const f of fogs){
+      ctx.globalAlpha = .55 + .45 * Math.sin(t * .25 + f.ph);
+      ctx.drawImage(f.c, f.fx * w - f.R + Math.sin(t * .05 + f.ph) * 20, f.fy * h - f.R + Math.cos(t * .04 + f.ph) * 14, f.R * 2, f.R * 2);
+    }
+    // drifting star-dust (wraps vertically)
+    const oy = (t * 5) % h, ox = Math.sin(t * .07) * 10;
+    ctx.globalAlpha = .9; ctx.drawImage(dust, ox, oy - h, w, h); ctx.drawImage(dust, ox, oy, w, h);
+    // near twinkling stars with slow parallax
+    for (const s of stars){
+      s.y += s.z * 3 * dt; if (s.y > h + 2){ s.y = -2; s.x = rnd(0, w); }
+      if (!inBand(s.y - 4, s.y + 4)) continue;
+      const a = .3 + .6 * (.5 + .5 * Math.sin(now * .0013 * (.5 + s.z) + s.p)), r = .6 + s.z * 1.4;
+      ctx.globalAlpha = a; ctx.fillStyle = `rgb(${s.c})`; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 6.2832); ctx.fill();
+      if (s.z > .8){ ctx.globalAlpha = a * .45; ctx.fillRect(s.x - r * 3, s.y - .3, r * 6, .6); ctx.fillRect(s.x - .3, s.y - r * 3, .6, r * 6); }
+    }
+    // emerald 0/1 streams — additive so they glow into the galaxy light
+    for (const s of streams){
+      const L = LAYERS[s.li], G = GL[s.li], cs = L.fs * 1.18;
+      s.y += s.sp * dt;
+      if (s.y - s.len * cs > h){ Object.assign(s, newStream(s.li, s.x, false)); continue; }
+      if (Math.random() < .03){ const c = s.cells[Math.random() * s.len | 0]; c.ch ^= 1; }
+      for (let i = 0; i < s.len; i++){
+        const y = s.y - i * cs; if (y < -cs || y > h + cs) continue;
+        if (b && y > b[0] + cs && y < b[1] - cs) continue;
+        const cell = s.cells[i], sp = i === 0 ? G.h[cell.ch] : (cell.g ? G.g[cell.ch] : G.b[cell.ch]);
+        ctx.globalAlpha = i === 0 ? Math.min(1, L.a + .15) : L.a * Math.pow(1 - i / s.len, 1.25);
+        ctx.drawImage(sp.c, s.x - sp.box / 2, y - sp.box / 2, sp.box, sp.box);
+      }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+  }
+  function loop(now){
+    raf = requestAnimationFrame(loop);
+    const step = SPACE.bands ? (LOW ? 66 : 45) : (LOW ? 50 : 33);   // fewer frames while only the bar strips are visible
+    if (now - last < step) return;
+    const dt = last ? Math.min(.12, (now - last) / 1000) : step / 1000; last = now; draw(now, dt);
+  }
+  const start = () => { if (!raf && !document.hidden && !REDUCE){ last = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  new ResizeObserver(setup).observe(canvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  setup(); start();
+}
+
+/* ---------- public API ---------- */
+window.ALRL_ACCOUNT = Object.freeze({
+  update(p = {}){
+    if (p.me !== undefined) data.me = p.me && typeof p.me === 'object' ? { ...p.me } : null;
+    if (Array.isArray(p.accounts)) data.accounts = p.accounts.map(a => ({ ...a }));
+    if ('accountsSupported' in p) data.accountsSupported = p.accountsSupported;
+    if (Array.isArray(p.settings)) data.settings = p.settings.map(s => ({ ...s, items: (s.items || []).map(i => ({ ...i })) }));
+    if (Array.isArray(p.languages) && p.languages.length) data.languages = p.languages.filter(c => K.lang.supported[c]);
+    if ('terms' in p) data.terms = p.terms || null;
+    for (const k of ['termsUrl', 'companyUrl', 'version']) if (k in p) data[k] = p[k] ? String(p[k]) : '';
+    if (!busy) render(true);
+  },
+  open(v){ if (VIEWS.includes(v)) show(v); },
+  /* the app confirms a switch made elsewhere */
+  setCurrentAccount(id){ (data.accounts || []).forEach(a => { a.current = String(a.id) === String(id); }); render(true); }
+});
+
+/* ---------- start ---------- */
+const start = (location.hash || '').slice(1) || window.ALRL_ACCOUNT_VIEW || 'settings';
+view = entry = VIEWS.includes(start) ? start : 'settings';
+history.replaceState(null, '', '#' + view);
+bind();
+if (window.ALRL_ACCOUNT_DATA) window.ALRL_ACCOUNT.update(window.ALRL_ACCOUNT_DATA);
+render(false);
+DigitalSpace(document.getElementById('space'));
+}
+</script>
+</body>
+</html>

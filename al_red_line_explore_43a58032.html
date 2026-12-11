@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AL RED LINE — استكشاف</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D4AF37',
+        'on-primary': '#1A1400',
+        'primary-container': '#4A3A00',
+        'on-primary-container': '#FFE89E',
+        'red-line': '#F5D061',
+        'secondary': '#8D919A',
+        'on-secondary': '#0B0B0E',
+        'secondary-container': '#2C3138',
+        'on-secondary-container': '#DFE2EC',
+        'tertiary': '#FFE082',
+        'on-tertiary': '#241A00',
+        'tertiary-container': '#574500',
+        'on-tertiary-container': '#FFF0B8',
+        'background': '#111114',
+        'on-background': '#F2EFE9',
+        'surface': '#111114',
+        'surface-container-lowest': '#0A0A0D',
+        'surface-container-low': '#16161A',
+        'surface-container': '#1C1C21',
+        'surface-container-high': '#25252B',
+        'surface-container-highest': '#303038',
+        'on-surface': '#F2EFE9',
+        'on-surface-variant': '#C8C5CA',
+        'outline': '#6E6550',
+        'outline-variant': '#332E22',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#10B981',
+        'on-success': '#052E16',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Titillium Web"', 'sans-serif'],
+        'headline': ['"Titillium Web"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Cairo:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Cairo', 'PT Sans', sans-serif; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-surface-container-lowest text-on-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Top Persistent Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-primary px-page-margin py-gutter-sm">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home/Home.html" aria-label="العودة للرئيسية" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span class="font-headline text-title-lg text-on-surface tracking-wide" dir="ltr" data-design-text-token="title-lg">AL RED LINE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../spatial-ranking/SpatialRanking.html" aria-label="النطاق المكاني" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-red-line hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">public</span>
+        </a>
+        <button type="button" aria-label="الإشعارات" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant text-on-surface hover:border-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          <span class="absolute -top-1 -end-1 px-1 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+        </button>
+        <a href="#profile" aria-label="الحساب الشخصي" class="w-9 h-9 rounded-full overflow-hidden border border-tertiary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmaJPgmhuc6269yom_m-O2yuZK7c6SqqbJbzkqI12krBW1nCsKlyuRHTlGcTIuVg7rJYUEp0F4MwfA-Axcfmv0BJpRglFS2wI0YeoU7b9urThs_14L-6XmG5eX_zkQzEBUnoPSBcmEMgteTSV9yPxr-5A5l9dPDHNSd79uXueMfzcqUkOWskt0aCXtZkjb3LzEy-sQ0Z9Ejg5k1_pdwj0mVNsZHHCgXJvnW2xn0U2TnUn3OC4" alt="صورة الحساب الشخصي" class="w-full h-full object-cover">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-section px-page-margin py-gutter-md pb-gutter-xl">
+
+    <!-- Screen Title & Search -->
+    <section class="flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">استكشاف الكيانات</h1>
+        <span class="font-mono text-mono-sm text-red-line tabular-nums" data-design-text-token="mono-sm">15 فئة</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        انتقل بين جميع فئات الكيانات المصنفة وحدد النطاق المكاني والزماني لكل فئة.
+      </p>
+
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm w-full px-gutter-md py-gutter-sm rounded-full bg-surface-container-low border border-outline-variant focus-within:border-primary">
+        <input id="explore-search" type="search" aria-label="تصفية الفئات والكيانات" placeholder="ابحث عن فئة أو نوع كيان..." class="w-full bg-transparent border-none p-0 text-body-md text-on-surface placeholder:text-secondary focus:ring-0">
+        <button type="submit" aria-label="بحث" class="inline-flex items-center justify-center text-red-line">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Filter Chips -->
+    <section class="flex flex-wrap gap-gutter-xs" aria-label="تصفية سريعة">
+      <button type="button" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary border border-red-line font-label text-label-md">الكل</button>
+      <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary">بشري ومؤسسي</button>
+      <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary">تقني وصناعي</button>
+      <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:border-primary">ثقافة ورياضة</button>
+    </section>
+
+    <!-- All 15 Entity Categories Grid -->
+    <section class="grid grid-cols-3 gap-gutter-sm">
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">person</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الأشخاص</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">apartment</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الشركات</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">account_balance</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">المؤسسات</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">school</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">المدارس</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">local_hospital</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">المستشفيات</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">المتاجر</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">المنتجات</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">directions_car</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">السيارات</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">smartphone</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الهواتف</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">pets</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الحيوانات</span>
+      </a>
+      <a href="../ranking-results/RankingResults.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">sports_esports</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الألعاب</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">sports_soccer</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الرياضة</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">palette</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">الفنون</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">science</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">العلوم</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" class="flex flex-col items-center gap-gutter-xs p-gutter-sm rounded-md bg-surface-container border border-outline-variant hover:border-primary text-center">
+        <span class="material-symbols-outlined text-red-line text-headline-md" aria-hidden="true">memory</span>
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">التكنولوجيا</span>
+      </a>
+    </section>
+
+    <!-- Spatiotemporal Launcher Card -->
+    <section class="p-gutter-md rounded-lg bg-surface-container-low border border-outline-variant border-s-2 border-s-primary flex flex-col gap-gutter-sm">
+      <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">تخصيص التصنيف بالزمان والمكان</h2>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        اختر أياً من الفئات أعلاه ثم حدد المستوى الجغرافي والفترة التاريخية بدقة.
+      </p>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../spatial-ranking/SpatialRanking.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary border border-red-line font-label text-label-md">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">public</span>
+          <span data-design-text-token="label-md">التصنيف المكاني</span>
+        </a>
+        <a href="../temporal-ranking/TemporalRanking.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container-high text-on-surface border border-outline font-label text-label-md hover:border-red-line">
+          <span class="material-symbols-outlined text-red-line text-label-lg" aria-hidden="true">schedule</span>
+          <span data-design-text-token="label-md">التصنيف الزماني</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Persistent Navigation Bar -->
+  <nav aria-label="التنقل الرئيسي" class="sticky bottom-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-sm py-gutter-xs">
+    <div class="grid grid-cols-5 items-center text-center">
+      <a href="../home/Home.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الرئيسية</span>
+      </a>
+      <a href="../explore/Explore.html" class="flex flex-col items-center gap-1 py-1 text-red-line">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">استكشاف</span>
+      </a>
+      <a href="../spatial-ranking/SpatialRanking.html" aria-label="تصنيف مكاني وزماني" class="flex items-center justify-center mx-auto w-11 h-11 rounded-full bg-primary text-on-primary border border-red-line">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+      </a>
+      <a href="../temporal-ranking/TemporalRanking.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">الزمان</span>
+      </a>
+      <a href="../ranking-results/RankingResults.html" class="flex flex-col items-center gap-1 py-1 text-secondary hover:text-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">leaderboard</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">النتائج</span>
+      </a>
+    </div>
+  </nav>
+
+
+
+</body></html>

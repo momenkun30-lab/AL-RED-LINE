@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — تسجيل الدخول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — Login Screen
+   Palette (strict): Black · Gold · Silver · Green
+   ========================================================== */
+:root{
+  --k0:#000000; --k1:#050506; --k2:#0a0b0d; --k3:#111216; --k4:#181a1f;
+  --g:#d4af37;  --g-hi:#f3d67c; --g-lo:#8c6a16;
+  --s:#c4c8ce;  --s-hi:#eceef1; --s-lo:#878d96; --s-dim:#4a4f57;
+  --n:#1fe07a;  --n-hi:#8dffbf; --n-lo:#0b6e3c;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{
+  min-height:100dvh;font-family:var(--font-ar);color:var(--s-hi);overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(120% 55% at 50% -12%,rgba(212,175,55,.11),transparent 62%),
+    radial-gradient(90% 45% at 50% 112%,rgba(31,224,122,.06),transparent 70%),
+    var(--k1);
+}
+html[lang="en"] body{font-family:var(--font-en)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir="ltr"] .flip-rtl{transform:scaleX(-1)}
+html[dir="rtl"] .flip-ltr{transform:scaleX(-1)}
+
+/* ---------- Layout ---------- */
+.screen{
+  position:relative;max-width:460px;margin-inline:auto;min-height:100dvh;
+  padding:max(14px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:18px;
+}
+.reveal{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
+
+/* ---------- Top bar ---------- */
+.topbar{display:flex;justify-content:flex-end;align-items:center}
+.lang-btn{
+  display:inline-flex;align-items:center;gap:8px;height:38px;padding-inline:14px;border-radius:999px;
+  border:1px solid rgba(196,200,206,.22);background:rgba(17,18,22,.6);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font:600 13px/1 var(--font-en);letter-spacing:.08em;color:var(--s-hi);
+  transition:border-color .2s var(--ease),box-shadow .2s var(--ease),transform .15s var(--ease);
+}
+.lang-btn .i{width:18px;height:18px;color:var(--g)}
+.lang-btn:hover{border-color:rgba(212,175,55,.55);box-shadow:0 0 18px -6px rgba(212,175,55,.5)}
+.lang-btn:active{transform:scale(.96)}
+.lang-btn:focus-visible{outline:2px solid var(--g-hi);outline-offset:3px}
+
+/* ---------- Identity ---------- */
+.identity{display:flex;flex-direction:column;align-items:center;text-align:center}
+.wordmark{
+  font-family:var(--font-brand);font-weight:700;font-size:clamp(31px,9.6vw,44px);line-height:1.1;
+  letter-spacing:.16em;padding-left:.16em;direction:ltr;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g) 0%,var(--g-hi) 14%,var(--s-hi) 24%,var(--g) 36%,var(--g-lo) 50%,var(--g) 64%,var(--g-hi) 76%,var(--s) 88%,var(--g) 100%);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 14px rgba(212,175,55,.25));
+  animation:rise 1s var(--ease) .1s both,sheen 9s linear 1.2s infinite;
+}
+.wordmark-rule{
+  position:relative;width:min(190px,52vw);height:1px;margin-top:10px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.8),rgba(196,200,206,.6),rgba(212,175,55,.8),transparent);
+}
+.wordmark-rule::after{
+  content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+  transform:translate(-50%,-50%);background:var(--n);box-shadow:0 0 10px var(--n),0 0 2px var(--n-hi);
+}
+.wordmark-sub{
+  margin-top:8px;font:600 10.5px/1 var(--font-en);letter-spacing:.42em;padding-left:.42em;color:var(--s-lo);direction:ltr;
+}
+
+/* Emblem: circular swapping logo + profession orbits (design units 350x320, scaled by --k) */
+.emblem{position:relative;width:100%;max-width:350px;height:calc(320px * var(--k,1));margin-top:6px}
+.stage{position:absolute;left:50%;top:0;width:350px;height:320px;margin-left:-175px;transform:scale(var(--k,1));transform-origin:50% 0}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.halo{position:absolute;left:50%;top:50%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(212,175,55,.24) 0%,rgba(31,224,122,.08) 42%,transparent 68%);animation:breathe 5.5s ease-in-out infinite}
+.emblem-floor{position:absolute;left:50%;top:calc(50% + 70px);width:150px;height:24px;margin-left:-75px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(212,175,55,.3),rgba(31,224,122,.06) 50%,transparent 72%);filter:blur(6px)}
+.m-reveal{position:absolute;left:50%;top:50%;width:152px;height:152px;margin:-76px 0 0 -76px;z-index:2;perspective:800px;animation:emblemIn 1.6s var(--ease) .2s both}
+.m-float{width:100%;height:100%;animation:float 6.5s ease-in-out 1.8s infinite}
+.medallion{
+  --cycle:12s;--swap-delay:2.4s;
+  position:relative;width:100%;height:100%;border-radius:50%;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .45s var(--ease);
+  box-shadow:0 26px 40px -14px rgba(0,0,0,.95),0 0 42px rgba(212,175,55,.34),0 0 84px rgba(31,224,122,.15);
+}
+.m-ticks{position:absolute;inset:-8px;border-radius:50%;border:1px dashed rgba(212,175,55,.5);pointer-events:none;animation:spin 48s linear infinite reverse}
+.m-ring{position:absolute;inset:-4px;border-radius:50%;overflow:hidden;pointer-events:none;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.m-ring::before{content:"";position:absolute;inset:-25%;animation:spin 9s linear infinite;
+  background:conic-gradient(var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-lo),var(--s),var(--g-hi),var(--n-lo),var(--g-lo))}
+.m-core{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#000;isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.m-logo{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.m-a{animation:swapA var(--cycle) linear var(--swap-delay) infinite}
+.m-b{clip-path:inset(0 0 100% 0);animation:swapB var(--cycle) linear var(--swap-delay) infinite}
+.m-scan{position:absolute;inset:0;pointer-events:none;opacity:0;animation:scan var(--cycle) linear var(--swap-delay) infinite}
+.m-scan i{position:absolute;left:-10%;right:-10%;top:-16px;height:32px;
+  background:linear-gradient(to bottom,transparent,rgba(31,224,122,.2) 38%,rgba(141,255,191,.95) 48.5%,rgba(236,238,241,.95) 50%,rgba(141,255,191,.95) 51.5%,rgba(31,224,122,.2) 62%,transparent),
+             repeating-linear-gradient(90deg,rgba(31,224,122,.45) 0 2px,transparent 2px 7px);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 65%,transparent)}
+.m-sweep{position:absolute;top:-30%;bottom:-30%;left:0;width:42%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,rgba(243,214,124,.5) 35%,rgba(236,238,241,.7) 50%,rgba(243,214,124,.45) 65%,transparent);
+  animation:goldSweep var(--cycle) linear var(--swap-delay) infinite}
+.m-bevel{position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(110% 60% at 50% -8%,rgba(236,238,241,.2),transparent 46%);
+  box-shadow:inset 0 2px 1px rgba(236,238,241,.5),inset 0 -18px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.55)}
+.m-pulse{position:absolute;inset:-6px;border-radius:50%;pointer-events:none;opacity:0;
+  box-shadow:0 0 0 1.5px rgba(243,214,124,.9),0 0 26px 4px rgba(212,175,55,.55),0 0 52px 10px rgba(31,224,122,.3);
+  animation:pulseGlow var(--cycle) ease-out var(--swap-delay) infinite}
+
+/* Profession icons */
+.profs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.prof{position:absolute;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;
+  will-change:transform,opacity;opacity:0;
+  background:radial-gradient(circle at 34% 26%,#3a3c42 0%,#16171a 46%,#050506 82%);
+  box-shadow:inset 0 1px 0 rgba(236,238,241,.4),inset 0 -5px 8px rgba(0,0,0,.75),0 7px 12px -5px rgba(0,0,0,.95),0 0 0 1px rgba(212,175,55,.6),0 0 14px -4px rgba(212,175,55,.55);
+  transition:box-shadow .35s var(--ease)}
+.prof::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.prof svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2.5px currentColor)}
+.prof[data-tone="gold"]{color:var(--g-hi)}
+.prof[data-tone="silver"]{color:var(--s-hi)}
+.prof[data-tone="green"]{color:var(--n)}
+.prof.is-on{box-shadow:inset 0 1px 0 rgba(236,238,241,.5),inset 0 -5px 8px rgba(0,0,0,.6),0 0 0 1.5px var(--g-hi),0 0 22px 3px rgba(212,175,55,.7),0 0 38px 8px rgba(31,224,122,.35)}
+.prof:focus-visible{outline:2px solid var(--g-hi);outline-offset:3px}
+.prof-label{position:absolute;left:0;top:0;z-index:4;padding:5px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;
+  font-size:12.5px;font-weight:700;line-height:1.3;color:var(--g-hi);background:rgba(5,6,7,.94);border:1px solid rgba(212,175,55,.6);
+  box-shadow:0 0 18px -4px rgba(212,175,55,.65),0 0 24px -8px rgba(31,224,122,.6);opacity:0;transition:opacity .3s var(--ease)}
+.prof-label.is-on{opacity:1}
+.badge{
+  display:inline-flex;white-space:nowrap;align-items:center;gap:8px;margin-top:2px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.07);
+  font:600 10.5px/1.2 var(--font-en);letter-spacing:.14em;color:var(--g-hi);direction:ltr;
+}
+.badge i{width:4px;height:4px;border-radius:50%;background:var(--n);box-shadow:0 0 8px var(--n)}
+.lead{margin-top:12px;max-width:36ch;font-size:13.5px;line-height:1.85;color:var(--s)}
+
+/* ---------- Feature tiles ---------- */
+/* ---------- Cyber portal ---------- */
+.portal{
+  position:relative;border-radius:26px;padding:1px;
+  background:linear-gradient(160deg,rgba(212,175,55,.6),rgba(196,200,206,.14) 28%,rgba(31,224,122,.14) 62%,rgba(212,175,55,.38));
+  box-shadow:0 30px 60px -28px rgba(0,0,0,.95),0 0 60px -16px rgba(31,224,122,.18),0 0 40px -18px rgba(212,175,55,.3);
+}
+.portal-body{
+  position:relative;border-radius:25px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(120% 80% at 50% 0%,#07130d 0%,#040607 52%,#020203 100%);
+}
+.portal-body>canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.portal-veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(70% 45% at 50% 0%,rgba(212,175,55,.12),transparent 70%),
+    radial-gradient(60% 40% at 100% 100%,rgba(31,224,122,.10),transparent 70%),
+    radial-gradient(120% 95% at 50% 42%,transparent 38%,rgba(2,3,3,.78) 100%),
+    linear-gradient(to bottom,transparent 45%,rgba(2,3,3,.5));
+}
+.hud{position:absolute;z-index:2;width:16px;height:16px;pointer-events:none;border-color:rgba(212,175,55,.7);border-style:solid;border-width:0}
+.hud-tl{top:12px;left:12px;border-top-width:1.5px;border-left-width:1.5px;border-top-left-radius:6px}
+.hud-tr{top:12px;right:12px;border-top-width:1.5px;border-right-width:1.5px;border-top-right-radius:6px}
+.hud-bl{bottom:12px;left:12px;border-bottom-width:1.5px;border-left-width:1.5px;border-bottom-left-radius:6px;border-color:rgba(31,224,122,.6)}
+.hud-br{bottom:12px;right:12px;border-bottom-width:1.5px;border-right-width:1.5px;border-bottom-right-radius:6px;border-color:rgba(31,224,122,.6)}
+.portal-inner{position:relative;z-index:3;padding:22px 18px 20px}
+.portal-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:var(--n-hi)}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--n);box-shadow:0 0 0 0 rgba(31,224,122,.6);animation:ping 2.4s ease-out infinite}
+.portal-code{font:600 10px/1 var(--font-en);letter-spacing:.24em;color:var(--s-lo);direction:ltr}
+.portal-title{margin-top:12px;font-size:21px;font-weight:800;line-height:1.35;color:var(--s-hi)}
+.portal-title::after{content:"";display:block;width:38px;height:2px;margin-top:8px;border-radius:2px;background:linear-gradient(90deg,var(--g),var(--n))}
+html[dir="rtl"] .portal-title::after{background:linear-gradient(270deg,var(--g),var(--n))}
+.portal-sub{margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--s-lo)}
+
+/* ---------- Views ---------- */
+.view{margin-top:18px;animation:viewIn .5s var(--ease) both}
+.view-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.back{display:inline-flex;align-items:center;gap:6px;height:34px;padding-inline:10px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--s);
+  border:1px solid rgba(196,200,206,.14);background:rgba(10,11,13,.6);transition:border-color .2s,color .2s}
+.back .i{width:16px;height:16px}
+.back:hover{color:var(--g-hi);border-color:rgba(212,175,55,.45)}
+.view-hero{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.view-hero-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:var(--n);flex:none;
+  border:1px solid rgba(31,224,122,.35);background:rgba(31,224,122,.07);box-shadow:0 0 22px -8px rgba(31,224,122,.6)}
+.view-hero h3{font-size:17px;font-weight:800;color:var(--s-hi)}
+.view-hero p{font-size:12.5px;color:var(--s-lo);line-height:1.6}
+.view-hero p b{color:var(--g-hi);font-family:var(--font-en);font-weight:600;word-break:break-all}
+
+/* ---------- Buttons ---------- */
+.btn{
+  position:relative;width:100%;min-height:62px;display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:17px;
+  text-align:start;color:var(--s-hi);overflow:hidden;-webkit-user-select:none;user-select:none;
+  transition:transform .16s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease),background-color .3s;
+}
+.btn:active:not(:disabled){transform:scale(.982)}
+.btn:focus-visible{outline:2px solid var(--g-hi);outline-offset:3px}
+.btn:disabled{cursor:default}
+.btn-ico{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:13px;
+  background:rgba(236,238,241,.04);border:1px solid rgba(196,200,206,.15)}
+.btn-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.btn-txt strong{font-size:15.5px;font-weight:700;line-height:1.3}
+.btn-txt small{font-size:11.5px;color:var(--s-lo);line-height:1.4}
+.btn-chev{margin-inline-start:auto;width:18px;height:18px;color:var(--s-lo);transition:transform .25s var(--ease),color .25s}
+.btn:hover .btn-chev{color:var(--g-hi);transform:translateX(-3px)}
+html[dir="ltr"] .btn:hover .btn-chev{transform:scaleX(-1) translateX(-3px)}
+
+/* ===== Google identity (login options only) ===== */
+:root{--gb:#4285F4;--gr:#EA4335;--gy:#FBBC05;--gg:#34A853}
+@property --ga{syntax:'<angle>';inherits:false;initial-value:0deg}
+.btn-google{
+  border:1.5px solid transparent;
+  background:linear-gradient(180deg,#121417,#0a0b0d) padding-box,
+             conic-gradient(from var(--ga),var(--gb),var(--gr),var(--gy),var(--gg),var(--gb)) border-box;
+  box-shadow:0 0 18px -8px rgba(66,133,244,.6),-6px 0 18px -10px rgba(234,67,53,.45),6px 0 18px -10px rgba(52,168,83,.45),0 6px 18px -10px rgba(251,188,5,.45),0 10px 24px -14px rgba(0,0,0,.9);
+  animation:gspin 7s linear infinite;
+}
+.btn-google:hover,.btn-google:focus-visible{box-shadow:0 0 26px -6px rgba(66,133,244,.75),-8px 0 24px -8px rgba(234,67,53,.55),8px 0 24px -8px rgba(52,168,83,.55),0 8px 24px -8px rgba(251,188,5,.55)}
+.btn-google:active:not(:disabled){box-shadow:0 0 0 3px rgba(66,133,244,.22),0 0 30px -4px rgba(66,133,244,.8),-8px 0 26px -6px rgba(234,67,53,.6),8px 0 26px -6px rgba(52,168,83,.6)}
+.btn-google .btn-ico{border-color:rgba(236,238,241,.14);background:radial-gradient(circle at 32% 25%,#24272c,#0d0e10 75%)}
+.i-g{width:22px;height:22px}
+
+.btn-email{
+  overflow:visible;border:1.5px solid transparent;
+  background:linear-gradient(180deg,#121417,#0a0b0d) padding-box,
+             linear-gradient(90deg,rgba(66,133,244,.45),rgba(234,67,53,.45),rgba(251,188,5,.45),rgba(52,168,83,.45)) border-box;
+  box-shadow:0 10px 24px -14px rgba(0,0,0,.9);
+}
+.btn-email .btn-ico{border-color:rgba(236,238,241,.14);background:radial-gradient(circle at 32% 25%,#24272c,#0d0e10 75%)}
+.btn-email:hover,.btn-email:focus-visible{box-shadow:0 0 24px -8px rgba(66,133,244,.6),0 0 24px -10px rgba(52,168,83,.5)}
+.btn-email:active:not(:disabled){box-shadow:0 0 0 3px rgba(66,133,244,.2),0 0 28px -6px rgba(66,133,244,.7)}
+.btn-email .trace{opacity:1}
+.btn-email .trace rect{animation-play-state:running}
+.i-mail-g{width:22px;height:22px;fill:none;stroke:url(#gMail);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn-google .btn-chev,.btn-email .btn-chev{color:var(--s-lo)}
+.btn-google:hover .btn-chev,.btn-email:hover .btn-chev{color:var(--gb)}
+
+.divider{display:flex;align-items:center;gap:12px;margin:14px 0;font:600 11px/1 var(--font-en);letter-spacing:.2em;color:var(--s-lo)}
+html[lang="ar"] .divider{font-family:var(--font-ar);letter-spacing:0;font-size:12px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(196,200,206,.25),transparent)}
+
+.btn-primary{
+  justify-content:center;min-height:54px;margin-top:16px;border-radius:15px;color:var(--s-hi);font-size:16px;font-weight:800;letter-spacing:.01em;
+  border:1.5px solid transparent;
+  background:linear-gradient(180deg,#15181d,#0a0b0e) padding-box,
+             linear-gradient(90deg,var(--gb),var(--gr),var(--gy),var(--gg),var(--gb)) border-box;
+  background-size:100% 100%,300% 100%;animation:gflow 6s linear infinite;
+  box-shadow:0 0 20px -10px rgba(66,133,244,.7),0 0 20px -12px rgba(52,168,83,.6),0 10px 24px -14px rgba(0,0,0,.9);
+}
+.btn-primary:hover,.btn-primary:focus-visible{box-shadow:0 0 28px -6px rgba(66,133,244,.7),-8px 0 24px -8px rgba(234,67,53,.5),8px 0 24px -8px rgba(52,168,83,.55),0 8px 24px -8px rgba(251,188,5,.5)}
+.btn-primary:active:not(:disabled){box-shadow:0 0 0 3px rgba(66,133,244,.22),0 0 32px -4px rgba(66,133,244,.8),0 0 30px -8px rgba(251,188,5,.6)}
+.btn-primary:disabled:not(.is-loading){opacity:.6}
+.btn-label{display:inline-flex;align-items:center;gap:8px;transition:opacity .2s}
+
+.spinner{display:none;position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;
+  border:2.4px solid var(--gg);border-top-color:var(--gb);border-right-color:var(--gr);border-bottom-color:var(--gy);animation:spin .8s linear infinite}
+.btn.is-loading .spinner{display:block}
+.btn.is-loading .btn-label{opacity:0}
+.btn-google.is-loading .i-g{opacity:0}
+
+.link{display:inline;font-size:13px;font-weight:700;color:var(--g-hi);padding:4px 2px;border-radius:6px;text-decoration:none;
+  background-image:linear-gradient(var(--g),var(--g));background-size:0 1px;background-repeat:no-repeat;background-position:100% 100%;
+  transition:background-size .3s var(--ease),color .2s}
+html[dir="ltr"] .link{background-position:0 100%}
+.link:hover{background-size:100% 1px;color:var(--g)}
+.link:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.link:disabled{color:var(--s-lo);background-size:0 1px;cursor:default}
+.switch-line{margin-top:16px;text-align:center;font-size:13px;color:var(--s-lo)}
+.row-end{display:flex;justify-content:flex-end;margin-top:10px}
+.row-center{display:flex;justify-content:center;margin-top:12px}
+
+/* ---------- Tabs ---------- */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-top:4px;border-radius:14px;
+  background:rgba(6,7,8,.8);border:1px solid rgba(196,200,206,.12)}
+.tab{height:40px;border-radius:10px;font-size:13.5px;font-weight:700;color:var(--s-lo);transition:all .25s var(--ease)}
+.tab[aria-selected="true"]{color:var(--g-hi);background:linear-gradient(180deg,rgba(212,175,55,.16),rgba(212,175,55,.05));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.4),0 0 18px -8px rgba(212,175,55,.6)}
+.tab:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+
+/* ---------- Fields + travelling light ---------- */
+.field{margin-top:14px}
+.field>label{display:block;margin-bottom:7px;font-size:12.5px;font-weight:600;color:var(--s)}
+.control{
+  position:relative;display:flex;align-items:center;height:54px;border-radius:14px;
+  background:rgba(5,6,7,.88);border:1px solid rgba(196,200,206,.17);
+  transition:border-color .3s var(--ease),box-shadow .3s var(--ease);
+}
+.control-ico{display:grid;place-items:center;width:44px;height:100%;flex:none;color:var(--s-lo);transition:color .3s}
+.control-ico .i{width:18px;height:18px}
+.control input{
+  flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;
+  font:500 16px/1.2 var(--font-en);color:var(--s-hi);caret-color:var(--gb);padding-inline:0 14px;
+}
+.control input::placeholder{color:var(--s-dim)}
+.control input:-webkit-autofill{-webkit-text-fill-color:var(--s-hi);-webkit-box-shadow:0 0 0 40px #07090a inset;transition:background-color 9999s}
+.ltr-input{direction:ltr}
+html[dir="rtl"] .ltr-input{text-align:right}
+.control.is-lit{border-color:rgba(66,133,244,.4);box-shadow:0 0 0 4px rgba(66,133,244,.07),0 0 26px -12px rgba(66,133,244,.6),0 0 26px -14px rgba(52,168,83,.5)}
+.control.is-lit .control-ico{color:var(--gb)}
+.control.is-invalid{border-color:rgba(212,175,55,.85);animation:shake .38s var(--ease)}
+.trace{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
+.control.is-lit .trace{opacity:1}
+.trace rect{fill:none;stroke-linecap:round;animation:trace 3.4s linear infinite;animation-play-state:paused}
+.control.is-lit .trace rect{animation-play-state:running}
+.trace rect{animation-duration:3.6s}
+.trace .t-b,.trace .t-r,.trace .t-y,.trace .t-g{stroke-width:1.9;stroke-dasharray:8.4 91.6}
+.trace .w-b,.trace .w-r,.trace .w-y,.trace .w-g{stroke-width:6;opacity:.2;stroke-dasharray:8.4 91.6}
+.trace .t-b,.trace .w-b{stroke:var(--gb);animation-delay:-.864s}
+.trace .t-r,.trace .w-r{stroke:var(--gr);animation-delay:-.576s}
+.trace .t-y,.trace .w-y{stroke:var(--gy);animation-delay:-.288s}
+.trace .t-g,.trace .w-g{stroke:var(--gg);animation-delay:0s}
+
+.eye{display:grid;place-items:center;width:46px;height:100%;flex:none;color:var(--s-lo);border-radius:0 14px 14px 0;transition:color .2s}
+html[dir="rtl"] .eye{border-radius:14px 0 0 14px}
+.eye:hover,.eye[aria-pressed="true"]{color:var(--g-hi)}
+.eye:focus-visible{outline:2px solid var(--g-hi);outline-offset:-4px}
+.eye .i{width:19px;height:19px}
+.eye .i-off{display:none}
+.eye[aria-pressed="true"] .i-on{display:none}
+.eye[aria-pressed="true"] .i-off{display:block}
+
+.code-input{text-align:center!important;letter-spacing:.55em;font-size:22px!important;font-weight:700!important;padding-inline:.55em 0!important}
+
+.meter{display:flex;align-items:center;gap:5px;margin-top:8px;min-height:14px}
+.meter i{flex:1;height:3px;border-radius:3px;background:rgba(196,200,206,.12);transition:background .3s}
+.meter span{min-width:64px;font-size:11px;font-weight:600;color:var(--s-lo);text-align:end}
+.meter[data-score="1"] i:nth-child(-n+1){background:var(--g-lo)}
+.meter[data-score="2"] i:nth-child(-n+2){background:var(--g)}
+.meter[data-score="3"] i:nth-child(-n+3){background:linear-gradient(90deg,var(--g),var(--n))}
+.meter[data-score="4"] i:nth-child(-n+4){background:var(--n)}
+
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--s)}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:2px;border-radius:6px;
+  border:1.5px solid rgba(196,200,206,.4);background:rgba(5,6,7,.9);display:grid;place-items:center;transition:all .2s var(--ease)}
+.check input::after{content:"";width:10px;height:6px;border:2px solid #050505;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .2s var(--ease)}
+.check input:checked{background:var(--g);border-color:var(--g-hi);box-shadow:0 0 14px -4px rgba(212,175,55,.8)}
+.check input:checked::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.check input:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.check.is-invalid input{border-color:var(--g);animation:shake .38s var(--ease)}
+.check a{color:var(--g-hi);font-weight:700;text-decoration:none}
+.check a:hover{text-decoration:underline}
+
+/* ---------- Messages ---------- */
+.msg{display:none;align-items:flex-start;gap:9px;margin-top:14px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.6}
+.msg .i{width:17px;height:17px;margin-top:2px}
+.msg.is-error{display:flex;color:var(--g-hi);background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.4);animation:viewIn .35s var(--ease)}
+.msg.is-success{display:flex;color:var(--n-hi);background:rgba(31,224,122,.08);border:1px solid rgba(31,224,122,.38);animation:viewIn .35s var(--ease)}
+
+/* ---------- Success ---------- */
+.success{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 6px 8px;animation:viewIn .5s var(--ease) both}
+.success-ring{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;color:var(--n);
+  border:1.5px solid rgba(31,224,122,.5);background:radial-gradient(circle,rgba(31,224,122,.14),transparent 70%);
+  box-shadow:0 0 34px -6px rgba(31,224,122,.7),inset 0 0 18px rgba(31,224,122,.18)}
+.success-ring::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(212,175,55,.45);border-top-color:transparent;border-bottom-color:transparent;animation:spin 3s linear infinite}
+.success-ring .i{width:34px;height:34px;stroke-width:2.4;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s var(--ease) .15s forwards}
+.success h3{margin-top:8px;font-size:18px;font-weight:800;color:var(--s-hi)}
+.success p{font-size:13px;color:var(--s-lo)}
+.success-bar{width:140px;height:2px;margin-top:8px;border-radius:2px;overflow:hidden;background:rgba(196,200,206,.12)}
+.success-bar::after{content:"";display:block;width:40%;height:100%;background:linear-gradient(90deg,var(--g),var(--n));animation:bar 1.2s ease-in-out infinite}
+
+/* ---------- Footer ---------- */
+.legal{text-align:center;font-size:11.5px;line-height:1.9;color:var(--s-lo);padding-inline:8px}
+.legal a{color:var(--s);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(212,175,55,.35);transition:color .2s,border-color .2s}
+.legal a:hover{color:var(--g-hi);border-color:var(--g)}
+.legal .copy{display:block;margin-top:6px;font:500 9.5px/1.5 var(--font-en);letter-spacing:.12em;color:var(--s-dim);direction:ltr}
+
+/* ---------- Keyframes ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes sheen{from{background-position:0% 0}to{background-position:200% 0}}
+@keyframes swapA{0%,34%{transform:scale(1)}41%{transform:scale(.93)}48%,83%{transform:scale(.95)}90%{transform:scale(.93)}97%,100%{transform:scale(1)}}
+@keyframes swapB{0%,34%{clip-path:inset(0 0 100% 0);transform:scale(1.1)}48%,83%{clip-path:inset(0 0 0 0);transform:scale(1)}97%,100%{clip-path:inset(0 0 100% 0);transform:scale(1.1)}}
+@keyframes scan{0%,34%{transform:translateY(0);opacity:0}35.5%,46.5%{opacity:1}48%{transform:translateY(100%);opacity:0}83%{transform:translateY(100%);opacity:0}84.5%,95.5%{opacity:1}97%,100%{transform:translateY(0);opacity:0}}
+@keyframes goldSweep{0%,40%{transform:translateX(-110%) skewX(-18deg);opacity:0}42%{opacity:1}52%{transform:translateX(340%) skewX(-18deg);opacity:0}53%,89%{transform:translateX(-110%) skewX(-18deg);opacity:0}91%{opacity:1}100%{transform:translateX(340%) skewX(-18deg);opacity:0}}
+@keyframes pulseGlow{0%,36%{opacity:0;transform:scale(.97)}48%{opacity:1;transform:scale(1.03)}62%,85%{opacity:0;transform:scale(.97)}96%{opacity:1;transform:scale(1.03)}100%{opacity:0;transform:scale(1)}}
+@keyframes emblemIn{
+  0%{opacity:0;transform:scale(.5) rotateY(-55deg);filter:blur(12px) brightness(2.2)}
+  55%{opacity:1;filter:blur(0) brightness(1.5)}
+  100%{opacity:1;transform:none;filter:none}
+}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-6px) rotateY(5deg)}}
+@keyframes breathe{0%,100%{transform:scale(.92);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+@keyframes specular{0%,55%{background-position:160% 0}85%,100%{background-position:-60% 0}}
+@keyframes sweep{0%,60%{background-position:150% 0}90%,100%{background-position:-50% 0}}
+@keyframes gspin{to{--ga:360deg}}
+@keyframes gflow{from{background-position:0 0,0% 0}to{background-position:0 0,150% 0}}
+@keyframes flow{from{background-position:0% 0}to{background-position:300% 0}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,224,122,.6)}80%,100%{box-shadow:0 0 0 9px rgba(31,224,122,0)}}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes bar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+
+/* ---------- Low-power & reduced motion ---------- */
+html.lowfx .wordmark{filter:none;animation:rise 1s var(--ease) .1s both}
+html.lowfx .btn-google{animation:none}
+html.lowfx .halo{animation:none}
+html.lowfx .prof svg{filter:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .trace{display:none}
+  .control.is-lit{border-color:var(--gb)}
+  .spinner{animation-duration:1.4s!important;animation-iteration-count:infinite!important}
+}
+@media (max-width:350px){
+  .screen{padding-inline:12px}
+  .badge{font-size:9px;letter-spacing:.08em;padding:6px 10px}
+  .portal-inner{padding:18px 14px}
+}
+@media (min-height:860px){.screen{gap:22px}}
+</style>
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gMail" gradientUnits="userSpaceOnUse" x1="2" y1="4" x2="22" y2="20">
+      <stop offset="0" stop-color="#4285F4"/><stop offset=".38" stop-color="#EA4335"/><stop offset=".68" stop-color="#FBBC05"/><stop offset="1" stop-color="#34A853"/>
+    </linearGradient>
+    <linearGradient id="trG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f3d67c"/><stop offset="1" stop-color="#1fe07a"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<main class="screen">
+  <header class="topbar reveal" style="--d:.05s">
+    <button class="lang-btn" id="langBtn" type="button" data-i18n-aria="lang_aria">
+      <svg class="i"><use href="#i-lang"/></svg><span data-i18n="lang_btn">EN</span>
+    </button>
+  </header>
+
+  <!-- ===== Visual identity: name ABOVE logo ===== -->
+  <section class="identity" aria-label="AL RED LINE">
+    <h1 class="wordmark">AL RED LINE</h1>
+    <div class="wordmark-rule reveal" style="--d:.35s" aria-hidden="true"></div>
+    <p class="wordmark-sub reveal" style="--d:.45s" aria-hidden="true">SECURE&nbsp;IDENTITY&nbsp;SYSTEM</p>
+
+    <div class="emblem" id="emblem">
+      <div class="stage" id="stage">
+        <canvas id="orbitCanvas" aria-hidden="true"></canvas>
+        <div class="halo" aria-hidden="true"></div>
+        <div class="emblem-floor" aria-hidden="true"></div>
+        <div class="m-reveal">
+          <div class="m-float">
+            <div class="medallion" id="medallion" role="img" aria-label="SD GENESIS · AL RED LINE">
+              <span class="m-ticks" aria-hidden="true"></span>
+              <span class="m-ring" aria-hidden="true"></span>
+              <div class="m-core">
+                <img class="m-logo m-a" src="assets/sd-genesis-logo-round.jpg" width="512" height="512" alt="" decoding="async" fetchpriority="high">
+                <img class="m-logo m-b" src="assets/al-red-line-logo-round.jpg" width="512" height="512" alt="" decoding="async">
+                <span class="m-scan" aria-hidden="true"><i></i></span>
+                <span class="m-sweep" aria-hidden="true"></span>
+                <span class="m-bevel" aria-hidden="true"></span>
+              </div>
+              <span class="m-pulse" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+        <div class="profs" id="profs"></div>
+        <span class="prof-label" id="profLabel" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="badge reveal" style="--d:.7s">SD GENESIS <i></i> ACCOUNTS &amp; GOVERNANCE</p>
+    <p class="lead reveal" style="--d:.8s" data-i18n="lead"></p>
+  </section>
+
+  <!-- ===== Cyber-space login portal ===== -->
+  <section class="portal reveal" style="--d:1s" id="portal" aria-labelledby="portalTitle">
+    <div class="portal-body">
+      <canvas id="cyberCanvas" aria-hidden="true"></canvas>
+      <div class="portal-veil" aria-hidden="true"></div>
+      <span class="hud hud-tl" aria-hidden="true"></span><span class="hud hud-tr" aria-hidden="true"></span>
+      <span class="hud hud-bl" aria-hidden="true"></span><span class="hud hud-br" aria-hidden="true"></span>
+
+      <div class="portal-inner">
+        <div class="portal-head">
+          <span class="status"><i class="status-dot"></i><span data-i18n="portal_status"></span></span>
+          <span class="portal-code">ACCESS&nbsp;·&nbsp;GATE&nbsp;01</span>
+        </div>
+        <h2 class="portal-title" id="portalTitle" data-i18n="portal_title"></h2>
+        <p class="portal-sub" data-i18n="portal_sub"></p>
+
+        <!-- choose -->
+        <div class="view" data-view="choose">
+          <button class="btn btn-google" id="googleBtn" type="button">
+            <span class="btn-ico">
+              <svg class="i-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+              <span class="spinner"></span>
+            </span>
+            <span class="btn-txt"><strong data-i18n="google_t"></strong><small data-i18n="google_s"></small></span>
+            <svg class="i btn-chev flip-rtl"><use href="#i-chev"/></svg>
+          </button>
+
+          <div class="divider"><span data-i18n="or"></span></div>
+
+          <button class="btn btn-email" id="emailBtn" type="button">
+            <span class="btn-ico"><svg class="i-mail-g" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2.5"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span class="spinner"></span></span>
+            <span class="btn-txt"><strong data-i18n="email_t"></strong><small data-i18n="email_s"></small></span>
+            <svg class="i btn-chev flip-rtl"><use href="#i-chev"/></svg>
+          </button>
+
+          <p class="switch-line"><span data-i18n="no_account"></span> <button type="button" class="link" data-go="register" data-i18n="create_account"></button></p>
+          <div class="msg" role="alert"></div>
+        </div>
+
+        <!-- login -->
+        <form class="view" data-view="login" id="loginForm" novalidate hidden>
+          <div class="view-top"><button type="button" class="back" data-go="choose"><svg class="i flip-rtl"><use href="#i-back"/></svg><span data-i18n="back"></span></button></div>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" class="tab" aria-selected="true" data-go="login" data-i18n="tab_login"></button>
+            <button type="button" role="tab" class="tab" aria-selected="false" data-go="register" data-i18n="tab_register"></button>
+          </div>
+          <div class="field">
+            <label for="loginEmail" data-i18n="email_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-mail"/></svg></span>
+              <input id="loginEmail" name="email" type="email" class="ltr-input" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="email_ph" required></div>
+          </div>
+          <div class="field">
+            <label for="loginPassword" data-i18n="pw_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+              <input id="loginPassword" name="password" type="password" class="ltr-input" autocomplete="current-password" data-i18n-ph="pw_ph" required>
+              <button type="button" class="eye" data-eye aria-pressed="false" data-i18n-aria="show_pw"><svg class="i i-on"><use href="#i-eye"/></svg><svg class="i i-off"><use href="#i-eyeoff"/></svg></button></div>
+          </div>
+          <div class="row-end"><button type="button" class="link" data-go="forgot" data-i18n="forgot"></button></div>
+          <div class="msg" role="alert"></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label" data-i18n="login_submit"></span><span class="spinner"></span></button>
+        </form>
+
+        <!-- register -->
+        <form class="view" data-view="register" id="registerForm" novalidate hidden>
+          <div class="view-top"><button type="button" class="back" data-go="choose"><svg class="i flip-rtl"><use href="#i-back"/></svg><span data-i18n="back"></span></button></div>
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" class="tab" aria-selected="false" data-go="login" data-i18n="tab_login"></button>
+            <button type="button" role="tab" class="tab" aria-selected="true" data-go="register" data-i18n="tab_register"></button>
+          </div>
+          <div class="field">
+            <label for="regEmail" data-i18n="email_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-mail"/></svg></span>
+              <input id="regEmail" name="email" type="email" class="ltr-input" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="email_ph" required></div>
+          </div>
+          <div class="field">
+            <label for="regPassword" data-i18n="pw_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+              <input id="regPassword" name="password" type="password" class="ltr-input" autocomplete="new-password" data-i18n-ph="pw_ph_new" minlength="8" required>
+              <button type="button" class="eye" data-eye aria-pressed="false" data-i18n-aria="show_pw"><svg class="i i-on"><use href="#i-eye"/></svg><svg class="i i-off"><use href="#i-eyeoff"/></svg></button></div>
+            <div class="meter" data-meter-for="regPassword" aria-live="polite"><i></i><i></i><i></i><i></i><span></span></div>
+          </div>
+          <div class="field">
+            <label for="regConfirm" data-i18n="pw_confirm_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+              <input id="regConfirm" name="confirm" type="password" class="ltr-input" autocomplete="new-password" data-i18n-ph="pw_ph" required>
+              <button type="button" class="eye" data-eye aria-pressed="false" data-i18n-aria="show_pw"><svg class="i i-on"><use href="#i-eye"/></svg><svg class="i i-off"><use href="#i-eyeoff"/></svg></button></div>
+          </div>
+          <label class="check" id="termsCheck"><input type="checkbox" id="regTerms" name="terms">
+            <span><span data-i18n="agree_prefix"></span> <a data-href="terms" target="_blank" rel="noopener" data-i18n="terms"></a> <span data-i18n="and"></span> <a data-href="privacy" target="_blank" rel="noopener" data-i18n="privacy"></a></span></label>
+          <div class="msg" role="alert"></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label" data-i18n="register_submit"></span><span class="spinner"></span></button>
+        </form>
+
+        <!-- verify (one-time code) -->
+        <form class="view" data-view="verify" id="verifyForm" novalidate hidden>
+          <div class="view-top"><button type="button" class="back" data-go="login"><svg class="i flip-rtl"><use href="#i-back"/></svg><span data-i18n="back"></span></button></div>
+          <div class="view-hero"><span class="view-hero-ico"><svg class="i"><use href="#i-shield"/></svg></span>
+            <div><h3 data-i18n="verify_title"></h3><p><span data-i18n="verify_desc"></span> <b class="js-email" dir="ltr"></b></p></div></div>
+          <div class="field">
+            <label for="verifyCode" data-i18n="code_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-hash"/></svg></span>
+              <input id="verifyCode" name="code" type="text" class="ltr-input code-input" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" placeholder="••••••" required></div>
+          </div>
+          <div class="msg" role="alert"></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label" data-i18n="verify_submit"></span><span class="spinner"></span></button>
+          <div class="row-center"><button type="button" class="link js-resend" data-resend="verify"></button></div>
+        </form>
+
+        <!-- forgot -->
+        <form class="view" data-view="forgot" id="forgotForm" novalidate hidden>
+          <div class="view-top"><button type="button" class="back" data-go="login"><svg class="i flip-rtl"><use href="#i-back"/></svg><span data-i18n="back"></span></button></div>
+          <div class="view-hero"><span class="view-hero-ico"><svg class="i"><use href="#i-key"/></svg></span>
+            <div><h3 data-i18n="forgot_title"></h3><p data-i18n="forgot_desc"></p></div></div>
+          <div class="field">
+            <label for="forgotEmail" data-i18n="email_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-mail"/></svg></span>
+              <input id="forgotEmail" name="email" type="email" class="ltr-input" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" data-i18n-ph="email_ph" required></div>
+          </div>
+          <div class="msg" role="alert"></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label" data-i18n="forgot_submit"></span><span class="spinner"></span></button>
+        </form>
+
+        <!-- reset -->
+        <form class="view" data-view="reset" id="resetForm" novalidate hidden>
+          <div class="view-top"><button type="button" class="back" data-go="forgot"><svg class="i flip-rtl"><use href="#i-back"/></svg><span data-i18n="back"></span></button></div>
+          <div class="view-hero"><span class="view-hero-ico"><svg class="i"><use href="#i-key"/></svg></span>
+            <div><h3 data-i18n="reset_title"></h3><p><span data-i18n="verify_desc"></span> <b class="js-email" dir="ltr"></b></p></div></div>
+          <div class="field">
+            <label for="resetCode" data-i18n="code_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-hash"/></svg></span>
+              <input id="resetCode" name="code" type="text" class="ltr-input code-input" inputmode="numeric" autocomplete="one-time-code" pattern="\d{6}" maxlength="6" placeholder="••••••" required></div>
+          </div>
+          <div class="field">
+            <label for="resetPassword" data-i18n="pw_new_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+              <input id="resetPassword" name="password" type="password" class="ltr-input" autocomplete="new-password" data-i18n-ph="pw_ph_new" minlength="8" required>
+              <button type="button" class="eye" data-eye aria-pressed="false" data-i18n-aria="show_pw"><svg class="i i-on"><use href="#i-eye"/></svg><svg class="i i-off"><use href="#i-eyeoff"/></svg></button></div>
+            <div class="meter" data-meter-for="resetPassword" aria-live="polite"><i></i><i></i><i></i><i></i><span></span></div>
+          </div>
+          <div class="field">
+            <label for="resetConfirm" data-i18n="pw_confirm_label"></label>
+            <div class="control"><span class="control-ico"><svg class="i"><use href="#i-lock"/></svg></span>
+              <input id="resetConfirm" name="confirm" type="password" class="ltr-input" autocomplete="new-password" data-i18n-ph="pw_ph" required>
+              <button type="button" class="eye" data-eye aria-pressed="false" data-i18n-aria="show_pw"><svg class="i i-on"><use href="#i-eye"/></svg><svg class="i i-off"><use href="#i-eyeoff"/></svg></button></div>
+          </div>
+          <div class="msg" role="alert"></div>
+          <button class="btn btn-primary" type="submit"><span class="btn-label" data-i18n="reset_submit"></span><span class="spinner"></span></button>
+          <div class="row-center"><button type="button" class="link js-resend" data-resend="reset"></button></div>
+        </form>
+
+        <!-- success -->
+        <div class="view" data-view="success" hidden>
+          <div class="success">
+            <div class="success-ring"><svg class="i"><use href="#i-check"/></svg></div>
+            <h3 data-i18n="success_title"></h3>
+            <p data-i18n="success_desc"></p>
+            <div class="success-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="legal reveal" style="--d:1.1s">
+    <span data-i18n="footer_prefix"></span>
+    <a data-href="terms" target="_blank" rel="noopener" data-i18n="terms"></a>
+    <span data-i18n="and"></span>
+    <a data-href="privacy" target="_blank" rel="noopener" data-i18n="privacy"></a>
+    <span class="copy">© 2026 SD GENESIS FOR MODERN TECHNOLOGY CO. LTD</span>
+  </footer>
+</main>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+/* ==========================================================
+   AL RED LINE — Login controller
+   This screen does NOT implement authentication itself.
+   Every action calls the app's EXISTING auth system through
+   window.ALRL_AUTH (see auth bridge contract below).
+   ========================================================== */
+(() => {
+'use strict';
+
+/* ---------- Config (override with window.ALRL_CONFIG before this script) ---------- */
+const CONFIG = Object.assign({
+  termsUrl: '/terms',
+  privacyUrl: '/privacy',
+  defaultLang: 'ar',
+  resendCooldown: 60,
+  successRedirect: null
+}, window.ALRL_CONFIG || {});
+
+/* ---------- i18n ---------- */
+const I18N = {
+  ar: {
+    doc_title:'AL RED LINE — تسجيل الدخول', lang_btn:'EN', lang_aria:'Switch to English',
+    lead:'نظام التصنيف الزمكاني والهوية العالمي.',
+    p_doctor:'الطبيب', p_lawyer:'المحامي', p_teacher:'المدرّس', p_police:'الشرطي', p_engineer:'المهندس', p_programmer:'المبرمج',
+    p_business:'رجل الأعمال', p_driver:'السائق', p_worker:'العامل', p_farmer:'المزارع', p_craftsman:'الحرفي', p_employee:'الموظف',
+    portal_status:'النظام متصل', portal_title:'بوابة الدخول الآمنة', portal_sub:'اختر طريقة الدخول إلى النظام.',
+    google_t:'المتابعة باستخدام Google', google_s:'دخول سريع بحسابك في Google',
+    or:'أو', email_t:'الدخول بالبريد الإلكتروني', email_s:'تسجيل الدخول أو إنشاء حساب جديد',
+    no_account:'ليس لديك حساب؟', create_account:'إنشاء حساب جديد', back:'رجوع',
+    tab_login:'تسجيل الدخول', tab_register:'حساب جديد',
+    email_label:'البريد الإلكتروني', email_ph:'name@example.com',
+    pw_label:'كلمة المرور', pw_ph:'••••••••', pw_ph_new:'8 أحرف على الأقل',
+    pw_new_label:'كلمة المرور الجديدة', pw_confirm_label:'تأكيد كلمة المرور',
+    show_pw:'إظهار كلمة المرور', hide_pw:'إخفاء كلمة المرور',
+    forgot:'نسيت كلمة المرور؟', login_submit:'متابعة', register_submit:'إنشاء الحساب',
+    agree_prefix:'أوافق على', terms:'شروط الاستخدام', and:'و', privacy:'سياسة الخصوصية',
+    verify_title:'تحقّق من بريدك', verify_desc:'أرسلنا رمزاً مؤقتاً من 6 أرقام إلى', code_label:'رمز التحقق', verify_submit:'تأكيد الرمز',
+    resend:'إعادة إرسال الرمز', resend_in:'إعادة الإرسال بعد {s} ث',
+    forgot_title:'استعادة كلمة المرور', forgot_desc:'أدخل بريدك وسنرسل لك رمز استعادة مؤقتاً.', forgot_submit:'إرسال رمز الاستعادة',
+    reset_title:'تعيين كلمة مرور جديدة', reset_submit:'حفظ كلمة المرور',
+    s0:'', s1:'ضعيفة', s2:'متوسطة', s3:'قوية', s4:'قوية جداً',
+    success_title:'تم الدخول بنجاح', success_desc:'جارٍ تجهيز مساحتك…',
+    footer_prefix:'بالمتابعة فإنك توافق على', loading:'جارٍ التحقق…',
+    e_email:'أدخل بريداً إلكترونياً صحيحاً.', e_pw_req:'أدخل كلمة المرور.', e_pw_short:'كلمة المرور يجب ألا تقل عن 8 أحرف.',
+    e_pw_match:'كلمتا المرور غير متطابقتين.', e_terms:'يجب الموافقة على الشروط وسياسة الخصوصية للمتابعة.', e_code:'أدخل الرمز المكوّن من 6 أرقام.',
+    e_credentials:'البريد الإلكتروني أو كلمة المرور غير صحيحة.', e_popup:'أُغلقت نافذة Google قبل إكمال الدخول.',
+    e_popup_blocked:'منع المتصفح نافذة Google — اسمح بالنوافذ المنبثقة وحاول مجدداً.',
+    e_network:'تعذّر الاتصال — تحقق من الإنترنت وحاول مجدداً.', e_too_many:'محاولات كثيرة — انتظر قليلاً ثم حاول مجدداً.',
+    e_exists:'هذا البريد مسجّل مسبقاً — سجّل الدخول بدلاً من ذلك.', e_code_invalid:'الرمز غير صحيح أو انتهت صلاحيته.',
+    e_not_verified:'لم يتم تأكيد البريد بعد — أدخل رمز التحقق.', e_generic:'حدث خطأ غير متوقع — حاول مجدداً.',
+    e_unwired:'نظام المصادقة غير مربوط بهذه الواجهة بعد.',
+    ok_code_sent:'تم إرسال الرمز إلى بريدك.', ok_link_sent:'تم إرسال رابط الاستعادة إلى بريدك.',
+    ok_reset:'تم تحديث كلمة المرور — سجّل الدخول الآن.', ok_verified:'تم تأكيد البريد — سجّل الدخول الآن.'
+  },
+  en: {
+    doc_title:'AL RED LINE — Sign in', lang_btn:'عربي', lang_aria:'التبديل إلى العربية',
+    lead:'The global spatio-temporal classification & identity system.',
+    p_doctor:'Doctor', p_lawyer:'Lawyer', p_teacher:'Teacher', p_police:'Police officer', p_engineer:'Engineer', p_programmer:'Programmer',
+    p_business:'Businessman', p_driver:'Driver', p_worker:'Worker', p_farmer:'Farmer', p_craftsman:'Craftsman', p_employee:'Employee',
+    portal_status:'System online', portal_title:'Secure Access Gateway', portal_sub:'Choose how you want to enter the system.',
+    google_t:'Continue with Google', google_s:'Quick sign-in with your Google account',
+    or:'OR', email_t:'Continue with email', email_s:'Sign in or create an account',
+    no_account:"Don't have an account?", create_account:'Create one', back:'Back',
+    tab_login:'Sign in', tab_register:'New account',
+    email_label:'Email', email_ph:'name@example.com',
+    pw_label:'Password', pw_ph:'••••••••', pw_ph_new:'At least 8 characters',
+    pw_new_label:'New password', pw_confirm_label:'Confirm password',
+    show_pw:'Show password', hide_pw:'Hide password',
+    forgot:'Forgot password?', login_submit:'Continue', register_submit:'Create account',
+    agree_prefix:'I agree to the', terms:'Terms of Use', and:'and', privacy:'Privacy Policy',
+    verify_title:'Verify your email', verify_desc:'We sent a 6-digit code to', code_label:'Verification code', verify_submit:'Confirm code',
+    resend:'Resend code', resend_in:'Resend in {s}s',
+    forgot_title:'Reset your password', forgot_desc:"Enter your email and we'll send you a one-time reset code.", forgot_submit:'Send reset code',
+    reset_title:'Set a new password', reset_submit:'Save password',
+    s0:'', s1:'Weak', s2:'Fair', s3:'Strong', s4:'Very strong',
+    success_title:'Signed in', success_desc:'Preparing your workspace…',
+    footer_prefix:'By continuing you agree to the', loading:'Verifying…',
+    e_email:'Enter a valid email address.', e_pw_req:'Enter your password.', e_pw_short:'Password must be at least 8 characters.',
+    e_pw_match:"Passwords don't match.", e_terms:'You must accept the Terms and Privacy Policy.', e_code:'Enter the 6-digit code.',
+    e_credentials:'Incorrect email or password.', e_popup:'The Google window was closed before sign-in finished.',
+    e_popup_blocked:'Your browser blocked the Google window — allow pop-ups and try again.',
+    e_network:'Connection failed — check your internet and try again.', e_too_many:'Too many attempts — please wait and try again.',
+    e_exists:'This email is already registered — sign in instead.', e_code_invalid:'The code is incorrect or has expired.',
+    e_not_verified:'Email not verified yet — enter your verification code.', e_generic:'Something went wrong — please try again.',
+    e_unwired:'The authentication system is not connected to this screen yet.',
+    ok_code_sent:'Code sent to your email.', ok_link_sent:'A reset link was sent to your email.',
+    ok_reset:'Password updated — sign in now.', ok_verified:'Email verified — sign in now.'
+  }
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch {} }
+};
+
+let lang = (store.get('alrl.lang') || CONFIG.defaultLang) === 'en' ? 'en' : 'ar';
+const t = (key, vars) => {
+  let s = (I18N[lang] && I18N[lang][key]) ?? I18N.ar[key] ?? key;
+  if (vars) for (const k in vars) s = s.replace('{' + k + '}', vars[k]);
+  return s;
+};
+
+function applyLang(){
+  const root = document.documentElement;
+  root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('doc_title');
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(el => {
+    const key = el.matches('[data-eye]') && el.getAttribute('aria-pressed') === 'true' ? 'hide_pw' : el.dataset.i18nAria;
+    el.setAttribute('aria-label', t(key));
+  });
+  $$('[data-href]').forEach(a => { a.href = a.dataset.href === 'terms' ? CONFIG.termsUrl : CONFIG.privacyUrl; });
+  $$('.meter').forEach(updateMeter);
+  updateResend();
+}
+
+/* ---------- Auth bridge ----------
+   window.ALRL_AUTH = {
+     signInWithGoogle()                         -> Promise<result>
+     signInWithEmail(email, password)           -> Promise<result | {needsVerification:true}>
+     register(email, password)                  -> Promise<{needsVerification?:boolean}>
+     verifyCode(email, code)                    -> Promise<result | {signedIn:false}>
+     resendCode(email)                          -> Promise<any>
+     requestPasswordReset(email)                -> Promise<{mode?:'code'|'link'}>
+     resetPassword(email, code, newPassword)    -> Promise<any>
+     setLanguage?(lang)                         -> void   (optional)
+   }
+   result may include { redirect: '/same-origin/path' }.
+   Errors: throw an Error with .code (Firebase codes are understood) or a readable .message.
+*/
+const ERR = {
+  'unwired':'e_unwired',
+  'auth/invalid-email':'e_email','invalid-email':'e_email',
+  'auth/wrong-password':'e_credentials','auth/user-not-found':'e_credentials','auth/invalid-credential':'e_credentials',
+  'auth/invalid-login-credentials':'e_credentials','invalid-credentials':'e_credentials',
+  'auth/popup-closed-by-user':'e_popup','auth/cancelled-popup-request':'e_popup','popup-closed':'e_popup',
+  'auth/popup-blocked':'e_popup_blocked',
+  'auth/network-request-failed':'e_network','network':'e_network',
+  'auth/too-many-requests':'e_too_many','too-many-requests':'e_too_many','rate-limited':'e_too_many',
+  'auth/email-already-in-use':'e_exists','email-exists':'e_exists',
+  'invalid-code':'e_code_invalid','expired-code':'e_code_invalid','auth/invalid-action-code':'e_code_invalid','auth/expired-action-code':'e_code_invalid',
+  'auth/weak-password':'e_pw_short','weak-password':'e_pw_short',
+  'not-verified':'e_not_verified','email-not-verified':'e_not_verified'
+};
+function errText(err){
+  const code = err && (err.code || err.error);
+  if (code && ERR[code]) return t(ERR[code]);
+  if (!navigator.onLine) return t('e_network');
+  const m = err && typeof err.message === 'string' ? err.message.trim() : '';
+  if (m && !/^[\w./-]+$/.test(m) && m.length < 200) return m;
+  return t('e_generic');
+}
+async function auth(method, ...args){
+  const bridge = window.ALRL_AUTH;
+  if (!bridge || typeof bridge[method] !== 'function'){
+    const e = new Error('unwired'); e.code = 'unwired';
+    console.warn('[ALRL] Missing auth bridge method:', method);
+    throw e;
+  }
+  return bridge[method](...args);
+}
+function safeRedirect(u){
+  try { const url = new URL(u, location.href); return url.origin === location.origin ? url.href : null; }
+  catch { return null; }
+}
+
+/* ---------- State & helpers ---------- */
+const state = { email: '', busy: false, cooldownUntil: 0, view: 'choose' };
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const isFine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOW = REDUCE || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
+if (LOW) document.documentElement.classList.add('lowfx');
+
+const announce = (msg) => { const l = $('#live'); l.textContent = ''; requestAnimationFrame(() => { l.textContent = msg; }); };
+
+function viewEl(name){ return $(`.view[data-view="${name}"]`); }
+function showMsg(view, type, text){
+  const box = $('.msg', viewEl(view)); if (!box) return;
+  box.className = 'msg is-' + type;
+  box.replaceChildren();
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'i');
+  const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+  use.setAttribute('href', type === 'error' ? '#i-alert' : '#i-ok');
+  svg.appendChild(use);
+  const span = document.createElement('span'); span.textContent = text;
+  box.append(svg, span);
+}
+function clearMsgs(){ $$('.msg').forEach(m => { m.className = 'msg'; m.replaceChildren(); }); }
+function invalid(input, view, key){
+  const ctrl = input.closest('.control') || input.closest('.check');
+  if (ctrl){ ctrl.classList.remove('is-invalid'); void ctrl.offsetWidth; ctrl.classList.add('is-invalid'); }
+  input.setAttribute('aria-invalid', 'true');
+  showMsg(view, 'error', t(key));
+  input.focus({ preventScroll: true });
+}
+function clearInvalid(e){
+  const ctrl = e.target.closest('.control, .check');
+  if (ctrl) ctrl.classList.remove('is-invalid');
+  e.target.removeAttribute('aria-invalid');
+}
+
+function setBusy(btn, on){
+  state.busy = on;
+  btn.classList.toggle('is-loading', on);
+  btn.setAttribute('aria-busy', String(on));
+  const scope = btn.closest('form') || btn.closest('.view');
+  $$('input, button', scope).forEach(el => { el.disabled = on; });
+  if (on) announce(t('loading'));
+  else updateResend();
+}
+async function run(btn, view, fn){
+  if (state.busy) return;
+  clearMsgs();
+  setBusy(btn, true);
+  try { await fn(); }
+  catch (err){ showMsg(view, 'error', errText(err)); }
+  finally { setBusy(btn, false); }
+}
+
+/* ---------- Travelling light border (Google colours: blue → red → yellow → green) ---------- */
+function decorateControl(el, radius = 14){
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'trace'); svg.setAttribute('aria-hidden', 'true');
+  ['w-g','w-y','w-r','w-b','t-g','t-y','t-r','t-b'].forEach(cls => {
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('class', cls);
+    r.setAttribute('x', '0'); r.setAttribute('y', '0');
+    r.setAttribute('width', '100%'); r.setAttribute('height', '100%');
+    r.setAttribute('rx', String(radius)); r.setAttribute('ry', String(radius));
+    r.setAttribute('pathLength', '100');
+    svg.appendChild(r);
+  });
+  el.appendChild(svg);
+}
+function light(ctrl){
+  $$('.control.is-lit').forEach(c => { if (c !== ctrl) c.classList.remove('is-lit'); });
+  if (ctrl) ctrl.classList.add('is-lit');
+}
+
+/* ---------- Views ---------- */
+function go(name, opts = {}){
+  if (!viewEl(name)) return;
+  const prevEmail = currentEmailValue();
+  $$('.view').forEach(v => { v.hidden = v.dataset.view !== name; });
+  state.view = name;
+  clearMsgs();
+  $('.portal-sub').hidden = name !== 'choose';
+  // carry email across views
+  if (prevEmail) $$('input[type="email"]', viewEl(name)).forEach(i => { if (!i.value) i.value = prevEmail; });
+  $$('.js-email', viewEl(name)).forEach(b => { b.textContent = state.email; });
+  const first = $('.control', viewEl(name));
+  light(first || null);
+  if (opts.focus !== false && first && isFine){
+    const inp = $('input', first); setTimeout(() => inp && inp.focus({ preventScroll: true }), 60);
+  }
+  if (opts.scroll){
+    $('#portal').scrollIntoView({ behavior: REDUCE ? 'auto' : 'smooth', block: 'start' });
+  }
+  updateResend();
+}
+function currentEmailValue(){
+  const v = viewEl(state.view);
+  const i = v && $('input[type="email"]', v);
+  return i ? i.value.trim() : '';
+}
+
+/* ---------- Password visibility & strength ---------- */
+function bindEyes(){
+  $$('[data-eye]').forEach(btn => {
+    btn.addEventListener('pointerdown', e => e.preventDefault()); // keep keyboard open on mobile
+    btn.addEventListener('click', () => {
+      const input = $('input', btn.closest('.control'));
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(show));
+      btn.setAttribute('aria-label', t(show ? 'hide_pw' : 'show_pw'));
+    });
+  });
+}
+function scorePw(pw){
+  if (!pw) return 0;
+  let s = 0;
+  if (pw.length >= 8) s++;
+  if (pw.length >= 12) s++;
+  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++;
+  if (/\d/.test(pw)) s++;
+  if (/[^\w\s]/.test(pw)) s++;
+  return Math.max(1, Math.min(4, s));
+}
+function updateMeter(meter){
+  const input = document.getElementById(meter.dataset.meterFor);
+  const sc = scorePw(input ? input.value : '');
+  meter.dataset.score = String(sc);
+  $('span', meter).textContent = t('s' + sc);
+}
+
+/* ---------- Resend cooldown ---------- */
+let cdTimer = 0;
+function startCooldown(){
+  state.cooldownUntil = Date.now() + CONFIG.resendCooldown * 1000;
+  clearInterval(cdTimer);
+  cdTimer = setInterval(() => { updateResend(); if (Date.now() >= state.cooldownUntil) clearInterval(cdTimer); }, 1000);
+  updateResend();
+}
+function updateResend(){
+  const left = Math.ceil((state.cooldownUntil - Date.now()) / 1000);
+  $$('.js-resend').forEach(b => {
+    const waiting = left > 0;
+    b.disabled = waiting || state.busy;
+    b.textContent = waiting ? t('resend_in', { s: left }) : t('resend');
+  });
+}
+
+/* ---------- Success ---------- */
+function onSignedIn(result){
+  go('success', { focus: false });
+  announce(t('success_title'));
+  document.dispatchEvent(new CustomEvent('alrl:signed-in', { detail: result || null }));
+  const target = (result && result.redirect) || CONFIG.successRedirect;
+  const url = target && safeRedirect(target);
+  if (url) setTimeout(() => location.assign(url), 900);
+}
+
+/* ---------- Wiring ---------- */
+function bind(){
+  $$('.control').forEach(c => decorateControl(c));
+  decorateControl($('#emailBtn'), 17);
+
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-go]');
+    if (g && !state.busy){ e.preventDefault(); go(g.dataset.go); }
+  });
+
+  // light follows focus
+  document.addEventListener('focusin', e => {
+    const ctrl = e.target.closest && e.target.closest('.control');
+    if (ctrl) light(ctrl);
+    if (e.target.matches && e.target.matches('input')){
+      setTimeout(() => {
+        const f = e.target.closest('.field');
+        if (f && document.activeElement === e.target) f.scrollIntoView({ block: 'center', behavior: REDUCE ? 'auto' : 'smooth' });
+      }, 300);
+    }
+  });
+  if (window.visualViewport){
+    visualViewport.addEventListener('resize', () => {
+      const a = document.activeElement;
+      if (a && a.matches('input')) { const f = a.closest('.field'); f && f.scrollIntoView({ block: 'center' }); }
+    });
+  }
+  document.addEventListener('input', clearInvalid);
+  document.addEventListener('change', clearInvalid);
+
+  $$('.meter').forEach(m => {
+    const inp = document.getElementById(m.dataset.meterFor);
+    inp && inp.addEventListener('input', () => updateMeter(m));
+  });
+  $$('.code-input').forEach(inp => inp.addEventListener('input', () => {
+    const d = inp.value.replace(/\D/g, '').slice(0, 6);
+    if (d !== inp.value) inp.value = d;
+  }));
+  bindEyes();
+
+  $('#langBtn').addEventListener('click', () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    store.set('alrl.lang', lang);
+    applyLang();
+    const b = window.ALRL_AUTH;
+    if (b && typeof b.setLanguage === 'function'){ try { b.setLanguage(lang); } catch {} }
+  });
+
+  // Google
+  $('#googleBtn').addEventListener('click', e => run(e.currentTarget, 'choose', async () => {
+    const res = await auth('signInWithGoogle');
+    onSignedIn(res);
+  }));
+
+  // Email entry → login view with animated field light
+  $('#emailBtn').addEventListener('click', () => go('login', { scroll: true }));
+
+  // Login
+  $('#loginForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, email = $('#loginEmail').value.trim().toLowerCase(), pw = $('#loginPassword').value;
+    if (!EMAIL_RE.test(email)) return invalid($('#loginEmail'), 'login', 'e_email');
+    if (!pw) return invalid($('#loginPassword'), 'login', 'e_pw_req');
+    run($('button[type="submit"]', f), 'login', async () => {
+      state.email = email;
+      const res = await auth('signInWithEmail', email, pw);
+      if (res && res.needsVerification){ go('verify'); startCooldown(); showMsg('verify', 'success', t('ok_code_sent')); return; }
+      onSignedIn(res);
+    });
+  });
+
+  // Register
+  $('#registerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, email = $('#regEmail').value.trim().toLowerCase(), pw = $('#regPassword').value, cf = $('#regConfirm').value;
+    if (!EMAIL_RE.test(email)) return invalid($('#regEmail'), 'register', 'e_email');
+    if (pw.length < 8) return invalid($('#regPassword'), 'register', 'e_pw_short');
+    if (pw !== cf) return invalid($('#regConfirm'), 'register', 'e_pw_match');
+    if (!$('#regTerms').checked) return invalid($('#regTerms'), 'register', 'e_terms');
+    run($('button[type="submit"]', f), 'register', async () => {
+      state.email = email;
+      const res = await auth('register', email, pw);
+      if (res && res.needsVerification === false){ onSignedIn(res); return; }
+      go('verify'); startCooldown(); showMsg('verify', 'success', t('ok_code_sent'));
+    });
+  });
+
+  // Verify code
+  $('#verifyForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, code = $('#verifyCode').value;
+    if (!/^\d{6}$/.test(code)) return invalid($('#verifyCode'), 'verify', 'e_code');
+    run($('button[type="submit"]', f), 'verify', async () => {
+      const res = await auth('verifyCode', state.email, code);
+      $('#verifyCode').value = '';
+      if (res && res.signedIn === false){ go('login'); $('#loginEmail').value = state.email; showMsg('login', 'success', t('ok_verified')); return; }
+      onSignedIn(res);
+    });
+  });
+
+  // Forgot → request reset
+  $('#forgotForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, email = $('#forgotEmail').value.trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) return invalid($('#forgotEmail'), 'forgot', 'e_email');
+    run($('button[type="submit"]', f), 'forgot', async () => {
+      state.email = email;
+      const res = await auth('requestPasswordReset', email);
+      if (res && res.mode === 'link'){ showMsg('forgot', 'success', t('ok_link_sent')); return; }
+      go('reset'); startCooldown(); showMsg('reset', 'success', t('ok_code_sent'));
+    });
+  });
+
+  // Reset password
+  $('#resetForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.currentTarget, code = $('#resetCode').value, pw = $('#resetPassword').value, cf = $('#resetConfirm').value;
+    if (!/^\d{6}$/.test(code)) return invalid($('#resetCode'), 'reset', 'e_code');
+    if (pw.length < 8) return invalid($('#resetPassword'), 'reset', 'e_pw_short');
+    if (pw !== cf) return invalid($('#resetConfirm'), 'reset', 'e_pw_match');
+    run($('button[type="submit"]', f), 'reset', async () => {
+      await auth('resetPassword', state.email, code, pw);
+      f.reset(); $$('.meter', f).forEach(updateMeter);
+      go('login'); $('#loginEmail').value = state.email; $('#loginPassword').value = '';
+      showMsg('login', 'success', t('ok_reset'));
+    });
+  });
+
+  // Resend (verify / reset)
+  $$('.js-resend').forEach(btn => btn.addEventListener('click', () => {
+    if (Date.now() < state.cooldownUntil) return;
+    const view = btn.dataset.resend;
+    run(btn, view, async () => {
+      if (view === 'reset') await auth('requestPasswordReset', state.email);
+      else await auth('resendCode', state.email);
+      startCooldown();
+      showMsg(view, 'success', t('ok_code_sent'));
+    });
+  }));
+
+  // Subtle 3D tilt on pointer devices
+  const emblem = $('#emblem'), med = $('#medallion');
+  if (isFine && !REDUCE){
+    emblem.addEventListener('pointermove', e => {
+      const r = emblem.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      med.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg');
+      med.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');
+    });
+    emblem.addEventListener('pointerleave', () => { med.style.setProperty('--ry', '0deg'); med.style.setProperty('--rx', '0deg'); });
+  }
+}
+
+/* ==========================================================
+   Lightweight canvas scenes (single rAF loop, paused when hidden)
+   ========================================================== */
+const RGB = { gold:'243,214,124', goldDeep:'212,175,55', silver:'236,238,241', green:'31,224,122' };
+const SPR = {};
+function sprite(rgb){
+  const c = document.createElement('canvas'), n = 48; c.width = c.height = n;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(n/2, n/2, 0, n/2, n/2, n/2);
+  gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(.16, `rgba(${rgb},.9)`);
+  gr.addColorStop(.42, `rgba(${rgb},.22)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, n, n); return c;
+}
+for (const k in RGB) SPR[k] = sprite(RGB[k]);
+
+function mulberry32(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+const scenes = [];
+function mountScene(canvas, factory){
+  const ctx = canvas.getContext('2d');
+  const sc = { ctx, w: 0, h: 0, dpr: 1, visible: true, canvas };
+  Object.assign(sc, factory(sc));
+  const ro = new ResizeObserver(() => {
+    const r = { width: canvas.clientWidth, height: canvas.clientHeight };
+    sc.dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1.25 : 2);
+    sc.w = r.width; sc.h = r.height;
+    canvas.width = Math.max(1, Math.round(r.width * sc.dpr));
+    canvas.height = Math.max(1, Math.round(r.height * sc.dpr));
+    ctx.setTransform(sc.dpr, 0, 0, sc.dpr, 0, 0);
+    sc.resize && sc.resize();
+    if (REDUCE) sc.frame(4000, 16);
+  });
+  ro.observe(canvas);
+  new IntersectionObserver(([en]) => { sc.visible = en.isIntersecting; }).observe(canvas);
+  scenes.push(sc);
+}
+
+/* Profession icons orbiting the circular logo (DOM buttons positioned by the shared rAF loop) */
+const PROF_SVG = {
+  doctor:'<path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M5 2v2M11 2v2"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  lawyer:'<path d="M12 3v18M7 21h10"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>',
+  teacher:'<rect x="3" y="3" width="18" height="12" rx="1.5"/><path d="M7 7.5h6M7 11h9"/><path d="m8 21 2.5-6M16 21l-2.5-6"/>',
+  police:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m12 7.5 1.3 2.6 2.9.4-2.1 2 .5 2.9L12 14l-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/>',
+  engineer:'<circle cx="12" cy="5" r="2"/><path d="m3 21 8.02-14.26"/><path d="m12.99 6.74 1.93 3.44"/><path d="M19.14 12a10 10 0 0 1-14.28 0"/><path d="m21 21-2.16-3.84"/>',
+  programmer:'<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 7.5-2.5 2.5L9 12.5M15 7.5l2.5 2.5-2.5 2.5"/>',
+  business:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/><path d="M10.5 12h3v2.5h-3z"/>',
+  driver:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 14.2V21M9.8 12H3M14.2 12H21"/>',
+  worker:'<path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/>',
+  farmer:'<path d="M12 22V7"/><path d="M12 12c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 12c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z"/><path d="M12 17c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 17c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4z"/><path d="M12 7c-1.4-1-1.9-2.4-1.4-4 1.4.5 1.9 1.8 1.4 4zM12 7c1.4-1 1.9-2.4 1.4-4-1.4.5-1.9 1.8-1.4 4z"/>',
+  craftsman:'<path d="m15 12-8.37 8.37a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.91-1.91A2 2 0 0 1 19 8.17V7l-2.26-1.13a6 6 0 0 0-2.63-.62H11.5l.92.82A6.18 6.18 0 0 1 14 10.12V11l2 2h1.17a2 2 0 0 1 1.42.59l1.91 1.91"/>',
+  employee:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8.5h3M15 12h3"/><path d="M6 16.5c.5-1.5 1.7-2 3-2s2.5.5 3 2"/>'
+};
+/* inner ring: 5 · outer ring: 7 — tones alternate gold / silver / green */
+const PROFS = [
+  ['doctor','green'], ['lawyer','gold'], ['programmer','green'], ['teacher','silver'], ['engineer','gold'],
+  ['police','silver'], ['business','gold'], ['driver','silver'], ['farmer','green'], ['worker','gold'], ['craftsman','silver'], ['employee','gold']
+];
+const RINGS = [
+  { rx:122, ry:104, period:40000, dir: 1, from:0, n:5, phase:-Math.PI / 2, stroke:'212,175,55',  streak:'31,224,122' },
+  { rx:162, ry:142, period:60000, dir:-1, from:5, n:7, phase:-Math.PI / 2 + Math.PI / 7, stroke:'196,200,206', streak:'243,214,124' }
+];
+const STAGE_W = 350, STAGE_H = 320;
+const orbitState = { clock: 0, speed: 1, speedTarget: 1, active: -1, until: 0, els: [], boost: [], label: null, lw: 0, lh: 0, fade: 0, sc: null };
+
+function fitStage(){
+  const emblem = $('#emblem');
+  const apply = () => { const k = Math.min(1, (emblem.clientWidth || STAGE_W) / STAGE_W); emblem.style.setProperty('--k', k.toFixed(4)); };
+  apply();
+  new ResizeObserver(apply).observe(emblem);
+}
+
+function buildProfs(){
+  const host = $('#profs');
+  orbitState.label = $('#profLabel');
+  PROFS.forEach(([key, tone], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'prof'; b.dataset.tone = tone;
+    b.dataset.i18nAria = 'p_' + key;
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${PROF_SVG[key]}</svg>`;
+    b.addEventListener('click', () => activateProf(i));
+    b.addEventListener('focus', () => { if (orbitState.active !== i) activateProf(i); });
+    host.appendChild(b);
+    orbitState.els.push(b); orbitState.boost.push(1);
+  });
+}
+
+function activateProf(i){
+  const o = orbitState;
+  if (o.active > -1 && o.active !== i) o.els[o.active].classList.remove('is-on');
+  o.active = i;
+  o.until = performance.now() + 2200;
+  o.speedTarget = .12;
+  o.els[i].classList.add('is-on');
+  o.label.textContent = t('p_' + PROFS[i][0]);
+  o.lw = o.label.offsetWidth; o.lh = o.label.offsetHeight;
+  o.label.classList.add('is-on');
+  announce(o.label.textContent);
+  if (!raf && o.sc){ // reduced motion / paused loop: render statically and release later
+    o.sc.frame(performance.now(), 0);
+    setTimeout(() => { releaseProf(); o.sc.frame(performance.now(), 0); }, 2200);
+  }
+}
+function releaseProf(){
+  const o = orbitState;
+  if (o.active > -1) o.els[o.active].classList.remove('is-on');
+  o.active = -1; o.speedTarget = 1;
+  o.label.classList.remove('is-on');
+}
+
+function OrbitScene(sc){
+  const o = orbitState; o.sc = sc;
+  const TAU = Math.PI * 2;
+  const pos = new Array(PROFS.length);
+  function drawRing(ctx, cx, cy, r){
+    // back half (behind the logo) faint and dashed, front half brighter
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 6]); ctx.strokeStyle = `rgba(${r.stroke},${.16 * o.fade})`;
+    ctx.beginPath(); ctx.ellipse(cx, cy, r.rx, r.ry, 0, Math.PI, TAU); ctx.stroke();
+    ctx.setLineDash([]); ctx.strokeStyle = `rgba(${r.stroke},${.32 * o.fade})`;
+    ctx.beginPath(); ctx.ellipse(cx, cy, r.rx, r.ry, 0, 0, Math.PI); ctx.stroke();
+    // travelling light streak (a line segment, not a sphere)
+    const head = r.phase + r.dir * o.clock * TAU / (r.period / 5);
+    ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    for (let k = 0; k < 10; k++){
+      const a0 = head - r.dir * k * .035, a1 = head - r.dir * (k + 1) * .035;
+      ctx.strokeStyle = `rgba(${r.streak},${(1 - k / 10) * .85 * o.fade})`;
+      ctx.beginPath(); ctx.ellipse(cx, cy, r.rx, r.ry, 0, Math.min(a0, a1), Math.max(a0, a1)); ctx.stroke();
+    }
+  }
+  return {
+    frame(now, dt){
+      const { ctx, w, h } = sc;
+      ctx.clearRect(0, 0, w, h);
+      if (o.active > -1 && now > o.until) releaseProf();
+      o.fade = REDUCE ? 1 : Math.min(1, o.fade + dt / 1600);
+      o.speed += (o.speedTarget - o.speed) * Math.min(1, dt / 380);
+      o.clock += dt * o.speed;
+      const cx = STAGE_W / 2, cy = STAGE_H / 2;
+      for (const r of RINGS){
+        drawRing(ctx, cx, cy, r);
+        for (let j = 0; j < r.n; j++){
+          const i = r.from + j, el = o.els[i];
+          const th = r.phase + r.dir * o.clock * TAU / r.period + j * TAU / r.n;
+          const x = cx + r.rx * Math.cos(th), y = cy + r.ry * Math.sin(th);
+          const depth = (Math.sin(th) + 1) / 2; // 1 = nearest to the viewer
+          const target = i === o.active ? 1.35 : 1;
+          o.boost[i] += (target - o.boost[i]) * Math.min(1, (dt || 16) / 160);
+          const s = (.78 + .3 * depth) * o.boost[i];
+          el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+          el.style.opacity = ((.55 + .45 * depth) * o.fade).toFixed(3);
+          el.style.zIndex = i === o.active ? 200 : Math.round(depth * 100);
+          pos[i] = [x, y];
+        }
+      }
+      if (o.active > -1){
+        const [x, y] = pos[o.active];
+        const up = y < cy; // label always on the outer side, never over the logo
+        let lx = x - o.lw / 2;
+        lx = Math.max(-8, Math.min(STAGE_W + 8 - o.lw, lx));
+        const ly = up ? y - 30 - o.lh : y + 30;
+        o.label.style.transform = `translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0)`;
+      }
+    }
+  };
+}
+
+/* Cyber-space scene: 3D star warp, circuit traces with light pulses, rising particles */
+function CyberScene(sc){
+  const rnd = mulberry32(42);
+  const N = LOW ? 60 : 130;
+  const pick = () => { const r = rnd(); return r < .62 ? 'silver' : (r < .82 ? 'gold' : 'green'); };
+  const stars = Array.from({ length: N }, () => ({ x: rnd() * 2 - 1, y: rnd() * 2 - 1, z: rnd() * .95 + .05, c: pick() }));
+  const motes = Array.from({ length: LOW ? 8 : 16 }, () => ({ x: rnd(), y: rnd(), s: .4 + rnd() * .8, p: rnd() * 6.28, c: rnd() < .7 ? 'green' : 'gold' }));
+  let traces = [], layer = null;
+
+  function buildLayer(){
+    const { w, h, dpr } = sc; if (!w || !h) return;
+    const r = mulberry32(7);
+    traces = [];
+    const count = LOW ? 5 : 8;
+    for (let i = 0; i < count; i++){
+      const left = i % 2 === 0, dir = left ? 1 : -1;
+      let x = left ? -2 : w + 2, y = h * (.08 + (i / count) * .84 + r() * .05);
+      const sx = x, pts = [[x, y]];
+      for (let s = 0; s < 5; s++){
+        const len = 18 + r() * w * .12;
+        if (s % 2 === 0) x += dir * len;
+        else { const dy = (r() < .5 ? -1 : 1) * len * .55; x += dir * Math.abs(dy); y = Math.max(8, Math.min(h - 8, y + dy)); }
+        pts.push([x, y]);
+        if (Math.abs(x - sx) > w * .34) break;
+      }
+      let total = 0; const lens = [0];
+      for (let k = 1; k < pts.length; k++){ total += Math.hypot(pts[k][0] - pts[k-1][0], pts[k][1] - pts[k-1][1]); lens.push(total); }
+      traces.push({ pts, lens, total, p: r() * 1.4, speed: .00007 + r() * .00007, c: r() < .65 ? 'green' : 'gold' });
+    }
+    layer = document.createElement('canvas');
+    layer.width = Math.round(w * dpr); layer.height = Math.round(h * dpr);
+    const g = layer.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // fine dot grid
+    g.fillStyle = 'rgba(196,200,206,.07)';
+    for (let gx = 11; gx < w; gx += 22) for (let gy = 11; gy < h; gy += 22) g.fillRect(gx, gy, 1, 1);
+    // traces + nodes
+    for (const tr of traces){
+      g.strokeStyle = tr.c === 'green' ? 'rgba(31,224,122,.16)' : 'rgba(212,175,55,.16)'; g.lineWidth = 1;
+      g.beginPath(); tr.pts.forEach(([px, py], k) => k ? g.lineTo(px, py) : g.moveTo(px, py)); g.stroke();
+      const [ex, ey] = tr.pts[tr.pts.length - 1];
+      g.strokeStyle = tr.c === 'green' ? 'rgba(31,224,122,.45)' : 'rgba(212,175,55,.5)';
+      g.beginPath(); g.arc(ex, ey, 2.4, 0, 6.2832); g.stroke();
+    }
+  }
+  function pointAt(tr, d){
+    for (let k = 1; k < tr.pts.length; k++){
+      if (d <= tr.lens[k]){
+        const seg = tr.lens[k] - tr.lens[k-1] || 1, f = (d - tr.lens[k-1]) / seg;
+        return [tr.pts[k-1][0] + (tr.pts[k][0] - tr.pts[k-1][0]) * f, tr.pts[k-1][1] + (tr.pts[k][1] - tr.pts[k-1][1]) * f];
+      }
+    }
+    return tr.pts[tr.pts.length - 1];
+  }
+  return {
+    resize: buildLayer,
+    frame(now, dt){
+      const { ctx, w, h } = sc; ctx.clearRect(0, 0, w, h);
+      if (layer) ctx.drawImage(layer, 0, 0, w, h);
+      const cx = w / 2, cy = h * .3, k = Math.max(w, h) * .16;
+      // star warp
+      for (const s of stars){
+        s.z -= dt * .000045;
+        let px = cx + s.x / s.z * k, py = cy + s.y / s.z * k;
+        if (s.z < .03 || px < -10 || px > w + 10 || py < -10 || py > h + 10){
+          s.x = rnd() * 2 - 1; s.y = rnd() * 2 - 1; s.z = 1; s.c = pick(); continue;
+        }
+        const depth = 1 - s.z, size = .5 + depth * 2.2;
+        ctx.globalAlpha = Math.min(1, depth * 1.25) * .9;
+        if (size > 1.7){ const q = size * 4; ctx.drawImage(SPR[s.c], px - q / 2, py - q / 2, q, q); }
+        else { ctx.fillStyle = `rgb(${RGB[s.c]})`; ctx.fillRect(px, py, size, size); }
+      }
+      // pulses along circuit traces
+      for (const tr of traces){
+        tr.p += dt * tr.speed; if (tr.p > 1.4) tr.p = 0;
+        if (tr.p > 1) continue;
+        for (let j = 5; j >= 0; j--){
+          const d = Math.max(0, tr.p * tr.total - j * 5);
+          const [px, py] = pointAt(tr, d), sz = (j ? 7 : 12) * (1 - j / 7);
+          ctx.globalAlpha = (1 - j / 6) * .95;
+          ctx.drawImage(SPR[tr.c], px - sz / 2, py - sz / 2, sz, sz);
+        }
+      }
+      // rising motes
+      for (const m of motes){
+        m.y -= dt * .000035 * m.s; if (m.y < -.05){ m.y = 1.05; m.x = rnd(); }
+        const px = (m.x + Math.sin(now * .0008 + m.p) * .015) * w, py = m.y * h, sz = 5 + m.s * 4;
+        ctx.globalAlpha = .35 + .3 * Math.sin(now * .002 + m.p);
+        ctx.drawImage(SPR[m.c], px - sz / 2, py - sz / 2, sz, sz);
+      }
+      ctx.globalAlpha = 1;
+    }
+  };
+}
+
+let raf = 0, last = 0;
+function loop(now){
+  raf = requestAnimationFrame(loop);
+  if (LOW && last && now - last < 30) return; // ~30fps on low-end devices
+  const dt = last ? Math.min(64, now - last) : 16; last = now;
+  for (const s of scenes) if (s.visible && s.w) s.frame(now, dt);
+}
+function start(){ if (!raf && !REDUCE && !document.hidden){ last = 0; raf = requestAnimationFrame(loop); } }
+function stop(){ cancelAnimationFrame(raf); raf = 0; }
+document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+/* ---------- Boot ---------- */
+buildProfs();
+fitStage();
+applyLang();
+bind();
+go('choose', { focus: false });
+mountScene($('#orbitCanvas'), OrbitScene);
+mountScene($('#cyberCanvas'), CyberScene);
+start();
+
+/* Minimal UI handle for the host app (e.g. return to the start view after sign-out) */
+window.ALRL_UI = Object.freeze({ go: (v) => go(v, { focus: false }) });
+})();
+</script>
+</body>
+</html>

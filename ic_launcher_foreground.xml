@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer orbital gold ring inside 66dp safe zone (radius 27 centered at 54,54) -->
+    <path
+        android:fillColor="#D4AF37"
+        android:pathData="M54,26 A28,28 0 1,0 54,82 A28,28 0 1,0 54,26 Z M54,31 A23,23 0 1,1 54,77 A23,23 0 1,1 54,31 Z" />
+    <!-- Equatorial spatiotemporal horizon bar -->
+    <path
+        android:fillColor="#F5D061"
+        android:pathData="M24,52 L84,52 L84,56 L24,56 Z" />
+    <!-- Central imperial diamond crest -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M54,36 L67,54 L54,72 L41,54 Z" />
+    <!-- Inner obsidian core cutout -->
+    <path
+        android:fillColor="#0A0A0D"
+        android:pathData="M54,44 L61,54 L54,64 L47,54 Z" />
+    <!-- Center star pin -->
+    <path
+        android:fillColor="#FFE082"
+        android:pathData="M54,50 A4,4 0 1,0 54,58 A4,4 0 1,0 54,50 Z" />
+</vector>

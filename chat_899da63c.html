@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — محادثة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — Private chat screen (same identity as Home)
+   Black · Gold · Silver · Green
+   ========================================================== */
+:root{
+  --k0:#000;--k1:#050506;--k2:#0a0b0d;--k3:#111216;--k4:#181a1f;
+  --g:#d4af37;--g-hi:#f3d67c;--g-lo:#8c6a16;
+  --s:#c4c8ce;--s-hi:#eceef1;--s-lo:#878d96;--s-dim:#4a4f57;
+  --n:#1fe07a;--n-hi:#8dffbf;--n-lo:#0b6e3c;
+  --line:rgba(196,200,206,.12);--line-2:rgba(196,200,206,.2);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,serif;
+  --bar-h:58px;--tab-h:64px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{font-family:var(--font-ar);color:var(--s-hi);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;background:var(--k1)}
+html[lang="en"] body{font-family:var(--font-en)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html[dir="ltr"] .flip-rtl{transform:scaleX(-1)}
+html[dir="rtl"] .flip-ltr{transform:scaleX(-1)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.app{max-width:520px;height:100dvh;margin-inline:auto;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  background:radial-gradient(120% 40% at 50% -6%,rgba(212,175,55,.10),transparent 62%),radial-gradient(90% 40% at 50% 108%,rgba(31,224,122,.05),transparent 70%),var(--k1)}
+
+/* ---------- App bar (identical to Home; back button as in the app) ---------- */
+.appbar{position:relative;z-index:30;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:linear-gradient(180deg,rgba(5,5,6,.92),rgba(5,5,6,.78))}
+.appbar::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),rgba(196,200,206,.35),rgba(212,175,55,.55),transparent)}
+.ab-start,.ab-end{display:flex;align-items:center;gap:6px}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:6px 4px;direction:ltr;font:700 16.5px/1 var(--font-brand);letter-spacing:.12em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 30%,var(--s-hi) 45%,var(--g) 60%,var(--g-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{width:7px;height:7px;border-radius:50%;background:var(--n);animation:ping 2.4s ease-out infinite;flex:none}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s,transform .15s}
+.icon-btn .i{width:20px;height:20px}
+.icon-btn:hover{border-color:rgba(212,175,55,.55);box-shadow:0 0 16px -6px rgba(212,175,55,.6)}
+.icon-btn:active,.pill-btn:active,.avatar-btn:active{transform:scale(.94)}
+.pill-btn{height:38px;min-width:42px;padding-inline:10px;border-radius:999px;font:700 12.5px/1 var(--font-en);color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2)}
+.badge{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding-inline:5px;border-radius:999px;display:grid;place-items:center;
+  font:800 10.5px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 2px var(--k1),0 0 10px rgba(212,175,55,.6)}
+.avatar-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(var(--g),var(--n),var(--g-hi),var(--g))}
+.avatar-btn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24262b,#0b0c0e);font:700 12.5px/1 var(--font-en);color:var(--g-hi)}
+
+/* ---------- Chat header ---------- */
+.chead{flex:none;display:flex;align-items:center;gap:12px;padding:10px 14px;background:linear-gradient(180deg,rgba(20,22,26,.92),rgba(12,13,15,.92));border-bottom:1px solid var(--line)}
+.chead-who{display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-align:start;border-radius:14px;padding:2px}
+.c-av{position:relative;flex:none;width:50px;height:50px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-lo));box-shadow:0 0 18px -6px rgba(212,175,55,.6)}
+.c-av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid var(--k2);background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);color:var(--g-hi);font:700 15px/1 var(--font-en)}
+.c-av .i{width:24px;height:24px}
+.c-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.c-name{font-size:15.5px;font-weight:800;color:var(--s-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-meta{font-size:12.5px;color:var(--s-lo)}
+.c-meta bdi{font-family:var(--font-en);font-weight:700;color:var(--n)}
+.kebab{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;color:var(--s-hi);transition:background .2s,color .2s}
+.kebab:hover{background:rgba(196,200,206,.06);color:var(--g-hi)}
+
+/* ---------- Messages ---------- */
+.thread{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 10px;display:flex;flex-direction:column;gap:6px;
+  background:radial-gradient(rgba(196,200,206,.06) 1px,transparent 1.2px) 0 0/22px 22px}
+.day{align-self:center;margin:8px 0;padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--s);background:rgba(17,18,22,.85);border:1px solid var(--line)}
+.msg{max-width:80%;display:flex;flex-direction:column;gap:3px;padding:8px 12px 6px;border-radius:18px;animation:rise .3s var(--ease) both}
+.msg .from{font-size:12px;font-weight:800;color:var(--n)}
+.msg .body{font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .time{align-self:flex-end;font:500 10.5px/1 var(--font-en);color:var(--s-lo)}
+.msg.in{align-self:flex-start;background:linear-gradient(180deg,rgba(28,30,35,.95),rgba(17,18,22,.95));border:1px solid var(--line-2);border-start-start-radius:6px}
+.msg.out{align-self:flex-end;color:#f7f1dc;background:linear-gradient(180deg,rgba(212,175,55,.26),rgba(140,106,22,.22));border:1px solid rgba(212,175,55,.45);border-start-end-radius:6px;box-shadow:0 0 18px -10px rgba(212,175,55,.6)}
+.msg.out .time{color:rgba(243,214,124,.75)}
+.msg.pending{opacity:.65}
+
+/* ---------- Composer ---------- */
+.composer{flex:none;padding:8px 12px 10px;background:linear-gradient(180deg,rgba(12,13,15,.96),rgba(7,7,8,.98));border-top:1px solid var(--line)}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 4px 8px}
+.tool{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--s);transition:color .2s,background .2s,transform .15s}
+.tool .i{width:22px;height:22px}
+.tool:hover{color:var(--g-hi);background:rgba(212,175,55,.08)}
+.tool:active{transform:scale(.9)}
+.tool.accent{color:var(--g-hi)}
+.tool.green{color:var(--n)}
+.row{display:flex;align-items:flex-end;gap:10px}
+.field{position:relative;flex:1;display:flex;border-radius:24px;background:rgba(12,13,15,.95);border:1px solid var(--line-2);transition:border-color .3s,box-shadow .3s}
+.field textarea{flex:1;min-height:50px;max-height:132px;resize:none;border:0;outline:0;background:transparent;padding:13px 16px;font-size:16px;line-height:1.5;color:var(--s-hi);caret-color:var(--g-hi)}
+.field textarea::placeholder{color:var(--s-dim)}
+.field:focus-within{border-color:rgba(212,175,55,.4);box-shadow:0 0 0 4px rgba(212,175,55,.06),0 0 26px -10px rgba(31,224,122,.5)}
+.trace{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none;opacity:0;transition:opacity .4s}
+.field:focus-within .trace{opacity:1}
+.trace rect{fill:none;stroke-linecap:round;animation:trace 3.6s linear infinite;animation-play-state:paused}
+.field:focus-within .trace rect{animation-play-state:running}
+.trace .t1{stroke:var(--g-hi);stroke-width:1.8;stroke-dasharray:12 88;animation-delay:-.45s}
+.trace .t2{stroke:var(--n);stroke-width:1.8;stroke-dasharray:9 91}
+.trace .w1{stroke:var(--g);stroke-width:5;opacity:.2;stroke-dasharray:12 88;animation-delay:-.45s}
+.send{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;color:#070707;
+  background:linear-gradient(180deg,var(--g-hi) 0%,var(--g) 55%,#b08a22 100%);box-shadow:inset 0 1px 0 rgba(255,250,230,.55),inset 0 -2px 0 rgba(0,0,0,.18),0 8px 20px -10px rgba(212,175,55,.8);transition:transform .15s,box-shadow .25s}
+.send .i{width:22px;height:22px;stroke-width:2.2}
+.send:hover{box-shadow:inset 0 1px 0 rgba(255,250,230,.55),0 0 24px -4px rgba(212,175,55,.8),0 0 28px -10px rgba(31,224,122,.6)}
+.send:active{transform:scale(.92)}
+
+/* ---------- Tab bar (identical to Home) ---------- */
+.tabbar{position:relative;z-index:30;flex:none;display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(7,7,8,.92),rgba(4,4,5,.98))}
+.tabbar::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),rgba(196,200,206,.3),rgba(212,175,55,.5),transparent)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--s-lo);font-size:11.5px;font-weight:700}
+.tab .i{width:23px;height:23px}
+.tab[aria-current="page"]{color:var(--g-hi)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--g),var(--n));box-shadow:0 0 12px rgba(212,175,55,.7)}
+
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,224,122,.6)}80%,100%{box-shadow:0 0 0 8px rgba(31,224,122,0)}}
+@keyframes trace{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.trace{display:none}}
+@media (max-width:350px){
+  .appbar{padding-inline:8px;gap:4px}.ab-start,.ab-end{gap:3px}.icon-btn,.avatar-btn,.pill-btn{width:32px;height:32px;min-width:32px;padding-inline:0}
+  .icon-btn .i{width:18px;height:18px}.pill-btn{font-size:11px}.brand{font-size:12.5px;letter-spacing:.04em;gap:5px;padding-inline:2px}
+  .tool{width:40px;height:40px}.send{width:48px;height:48px}
+}
+/* hide the bottom tab bar while typing on short screens so the input stays visible */
+@media (max-height:520px){.tabbar{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-kebab" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01" stroke-width="2.6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.76-.42L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.64l-19 6.5a.5.5 0 0 0-.03.94l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.93"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-6" stroke-width="3.2"/></symbol>
+  <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="appbar">
+    <div class="ab-start">
+      <button class="icon-btn" type="button" data-action="back" data-i18n-aria="a_back"><svg class="i flip-rtl"><use href="#i-back"/></svg></button>
+      <span class="brand"><i class="live" aria-hidden="true"></i>AL RED LINE</span>
+    </div>
+    <div class="ab-end">
+      <button class="pill-btn" type="button" data-action="lang" data-i18n="lang_btn">EN</button>
+      <button class="icon-btn" type="button" data-action="globe" data-i18n-aria="a_globe"><svg class="i"><use href="#i-globe"/></svg></button>
+      <button class="icon-btn" type="button" data-action="notifications" data-i18n-aria="a_notif"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge" hidden></span></button>
+      <button class="avatar-btn" type="button" data-action="profile" data-i18n-aria="a_profile"><span id="meInitials"></span></button>
+    </div>
+  </header>
+
+  <!-- chat header: avatar · name · members · ⋮ (same order as the app) -->
+  <div class="chead">
+    <button class="chead-who" type="button" data-action="chat-info">
+      <span class="c-av"><span id="cAv"></span></span>
+      <span class="c-txt"><span class="c-name" id="cName" dir="auto"></span><span class="c-meta" id="cMeta"></span></span>
+    </button>
+    <button class="kebab" type="button" data-action="chat-menu" data-i18n-aria="a_menu"><svg class="i"><use href="#i-kebab"/></svg></button>
+  </div>
+
+  <main class="thread" id="thread" aria-live="polite"></main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <div class="tools" role="toolbar" data-i18n-aria="a_tools">
+      <button class="tool" type="button" data-action="emoji" data-i18n-aria="a_emoji"><svg class="i"><use href="#i-smile"/></svg></button>
+      <button class="tool" type="button" data-action="image" data-i18n-aria="a_image"><svg class="i"><use href="#i-image"/></svg></button>
+      <button class="tool accent" type="button" data-action="video" data-i18n-aria="a_video"><svg class="i"><use href="#i-video"/></svg></button>
+      <button class="tool" type="button" data-action="attach" data-i18n-aria="a_attach"><svg class="i"><use href="#i-clip"/></svg></button>
+      <button class="tool green" type="button" data-action="location" data-i18n-aria="a_location"><svg class="i"><use href="#i-pin"/></svg></button>
+      <button class="tool" type="button" data-action="voice" data-i18n-aria="a_voice"><svg class="i"><use href="#i-mic"/></svg></button>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label class="sr-only" for="text" data-i18n="ph"></label>
+        <textarea id="text" rows="1" data-i18n-ph="ph" enterkeyhint="send"></textarea>
+      </div>
+      <button class="send" type="submit" data-i18n-aria="a_send"><svg class="i flip-ltr"><use href="#i-send"/></svg></button>
+    </div>
+  </form>
+
+  <nav class="tabbar" aria-label="main">
+    <button class="tab" type="button" data-tab="home"><svg class="i"><use href="#i-home"/></svg><span data-i18n="t_home"></span></button>
+    <button class="tab" type="button" data-tab="rankings"><svg class="i"><use href="#i-bars"/></svg><span data-i18n="t_rankings"></span></button>
+    <button class="tab" type="button" data-tab="reels"><svg class="i"><use href="#i-play-c"/></svg><span data-i18n="t_reels"></span></button>
+    <button class="tab" type="button" data-tab="messages" aria-current="page"><svg class="i"><use href="#i-chat"/></svg><span data-i18n="t_messages"></span></button>
+    <button class="tab" type="button" data-tab="profile"><svg class="i"><use href="#i-user"/></svg><span data-i18n="t_profile"></span></button>
+  </nav>
+</div>
+
+<script>
+/* ==========================================================
+   AL RED LINE — Chat controller (UI only)
+   Sending/receiving stays in the app's existing messaging system:
+     window.ALRL_CHAT_ACTIONS.send(text)  (or DOM event "alrl:chat-action" { action:'send', value:text })
+   The app renders data with:
+     window.ALRL_CHAT.update({ user, chat:{ name, initials, group, members }, messages:[...], messagesAppend:[...] })
+   message = { id, text, time, mine, from, pending }
+   ========================================================== */
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const I18N = {
+  ar: { doc_title:'AL RED LINE — محادثة', lang_btn:'EN', a_back:'رجوع', a_globe:'العالم', a_notif:'الإشعارات', a_profile:'ملفي', a_menu:'خيارات المحادثة',
+    a_tools:'أدوات الرسالة', a_emoji:'رموز تعبيرية', a_image:'صورة', a_video:'فيديو', a_attach:'إرفاق ملف', a_location:'الموقع', a_voice:'رسالة صوتية', a_send:'إرسال',
+    ph:'اكتب رسالتك هنا…', members:'{n} عضو', today:'اليوم', yesterday:'أمس',
+    t_home:'الرئيسية', t_rankings:'التصنيفات', t_reels:'ريلز', t_messages:'الرسائل', t_profile:'ملفي' },
+  en: { doc_title:'AL RED LINE — Chat', lang_btn:'عربي', a_back:'Back', a_globe:'World', a_notif:'Notifications', a_profile:'My profile', a_menu:'Chat options',
+    a_tools:'Message tools', a_emoji:'Emoji', a_image:'Image', a_video:'Video', a_attach:'Attach file', a_location:'Location', a_voice:'Voice message', a_send:'Send',
+    ph:'Type your message…', members:'{n} members', today:'Today', yesterday:'Yesterday',
+    t_home:'Home', t_rankings:'Rankings', t_reels:'Reels', t_messages:'Messages', t_profile:'Profile' }
+};
+let lang = store.get('alrl.lang') === 'en' ? 'en' : 'ar';
+const t = (k, v) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
+const loc = () => lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US';
+const data = { user:{}, chat:{ name:'', initials:'', group:false, members:null }, messages:[] };
+
+function act(action, value){
+  const h = window.ALRL_CHAT_ACTIONS || {};
+  if (typeof h[action] === 'function'){ try { h[action](value); } catch (e){ console.error('[ALRL chat]', action, e); } return; }
+  document.dispatchEvent(new CustomEvent('alrl:chat-action', { detail:{ action, value } }));
+}
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const toDate = (v) => { const d = typeof v === 'number' ? new Date(v) : new Date(String(v)); return isNaN(d) ? null : d; };
+function dayLabel(d){
+  const n = new Date(), y = new Date(n); y.setDate(n.getDate() - 1);
+  if (d.toDateString() === n.toDateString()) return t('today');
+  if (d.toDateString() === y.toDateString()) return t('yesterday');
+  return d.toLocaleDateString(loc(), { day:'numeric', month:'long', year:'numeric' });
+}
+
+function renderHeader(){
+  const c = data.chat, av = $('#cAv'); av.replaceChildren();
+  if (c.group || !c.initials){ av.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-users"/></svg>'; } else av.textContent = c.initials;
+  $('#cName').textContent = c.name || '…';
+  const m = $('#cMeta'); m.replaceChildren();
+  if (c.members != null){ const [a, b] = t('members', { n:'\u0000' }).split('\u0000'); m.append(a, el('bdi', '', String(c.members)), b); }
+  else if (c.status) m.textContent = c.status;
+}
+function renderThread(stick = true){
+  const th = $('#thread'), atBottom = th.scrollHeight - th.scrollTop - th.clientHeight < 80;
+  th.replaceChildren(); let lastDay = '';
+  data.messages.forEach(m => {
+    const d = toDate(m.time);
+    if (d){ const k = d.toDateString(); if (k !== lastDay){ lastDay = k; th.appendChild(el('div', 'day', dayLabel(d))); } }
+    const b = el('div', 'msg ' + (m.mine ? 'out' : 'in') + (m.pending ? ' pending' : ''));
+    if (!m.mine && data.chat.group && m.from) b.appendChild(el('span', 'from', m.from));
+    const body = el('span', 'body', m.text || ''); body.dir = 'auto'; b.appendChild(body);
+    if (d) b.appendChild(el('span', 'time', d.toLocaleTimeString(loc(), { hour:'numeric', minute:'2-digit' })));
+    th.appendChild(b);
+  });
+  if (stick || atBottom) th.scrollTop = th.scrollHeight;
+}
+function applyLang(){
+  const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('doc_title');
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
+  $$('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+  renderHeader(); renderThread(false);
+}
+
+function grow(){ const ta = $('#text'); ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 132) + 'px'; }
+function send(e){
+  e && e.preventDefault();
+  const ta = $('#text'), text = ta.value.trim(); if (!text) return ta.focus();
+  act('send', text);
+  ta.value = ''; grow(); ta.focus();
+}
+function bind(){
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'trace'); svg.setAttribute('aria-hidden', 'true');
+  ['w1','t2','t1'].forEach(c => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('class', c); r.setAttribute('width', '100%'); r.setAttribute('height', '100%'); r.setAttribute('rx', '24'); r.setAttribute('ry', '24'); r.setAttribute('pathLength', '100'); svg.appendChild(r); });
+  $('.field').appendChild(svg);
+  $('#composer').addEventListener('submit', send);
+  $('#text').addEventListener('input', grow);
+  $('#text').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(hover:hover)').matches){ send(e); } });
+  $('#text').addEventListener('focus', () => setTimeout(() => { const th = $('#thread'); th.scrollTop = th.scrollHeight; }, 300));
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('[data-tab]');
+    if (tab){ $$('[data-tab]').forEach(x => x.removeAttribute('aria-current')); tab.setAttribute('aria-current', 'page'); return act('tab-' + tab.dataset.tab); }
+    const a = e.target.closest('[data-action]'); if (!a) return;
+    if (a.dataset.action === 'lang'){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('alrl.lang', lang); applyLang(); return act('lang', lang); }
+    act(a.dataset.action);
+  });
+}
+
+window.ALRL_CHAT = Object.freeze({
+  update(p = {}){
+    if (p.user){ Object.assign(data.user, p.user); $('#meInitials').textContent = data.user.initials || '';
+      const n = Number(data.user.notifications) || 0, b = $('#notifBadge'); b.hidden = n <= 0; b.textContent = n > 99 ? '99+' : String(n); }
+    if (p.chat){ Object.assign(data.chat, p.chat); renderHeader(); }
+    let stick = false;
+    if (Array.isArray(p.messages)){ data.messages = p.messages.slice(); stick = true; }
+    if (Array.isArray(p.messagesAppend)){
+      const idx = new Map(data.messages.map((m, i) => [String(m.id), i]));
+      p.messagesAppend.forEach(m => { const i = idx.get(String(m.id)); if (i != null) data.messages[i] = m; else data.messages.push(m); });
+      stick = p.messagesAppend.some(m => m.mine);
+    }
+    if (Array.isArray(p.messages) || Array.isArray(p.messagesAppend)) renderThread(stick);
+  }
+});
+
+bind();
+applyLang();
+if (window.ALRL_CHAT_DATA) window.ALRL_CHAT.update(window.ALRL_CHAT_DATA);
+}
+</script>
+</body>
+</html>
