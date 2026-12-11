@@ -1,0 +1,98 @@
+================================================================================
+INDEPENDENT AI REASSEMBLY, VERIFICATION & TESTING PROMPT — AL RED LINE
+================================================================================
+
+You are receiving the complete extracted files of the **AL RED LINE** Android
+application project (by **SD GENESIS**). Your mission is to accurately reassemble,
+verify, compile, and test the entire project in a clean workspace while
+preserving 100% of its original directory structure, file paths, configurations,
+and source code.
+
+--------------------------------------------------------------------------------
+STRICT RULES (MANDATORY — DO NOT VIOLATE)
+--------------------------------------------------------------------------------
+1. Inspect all received archive and manifest files before creating anything.
+2. Read `PROJECT_STRUCTURE.txt` completely.
+3. Read `PROJECT_FILES_MANIFEST.txt` completely (including expected file count,
+   byte sizes, SHA-256 checksums, and the excluded-items log).
+4. Read `PROJECT_DOCUMENTATION.txt` completely.
+5. Read all core configuration and entry files (`settings.gradle.kts`,
+   `build.gradle.kts`, `gradle/libs.versions.toml`, `gradle.properties`,
+   `app/build.gradle.kts`, `app/src/main/AndroidManifest.xml`, `firebase.json`,
+   `firestore.rules`, `app/google-services.json`, `MainActivity.kt`,
+   `AlRedLineApp.kt`).
+6. Recreate every directory with its exact original name and hierarchy.
+7. Extract/place every file from `AL_RED_LINE_COMPLETE_PROJECT.zip` into its
+   exact original relative path.
+8. Do NOT rename any file or folder.
+9. Do NOT merge separate files or split files arbitrarily.
+10. Do NOT delete any file even if it appears unused (including
+    `legacy_logos_backup/` and `public/assets/aistudio/`).
+11. Do NOT rewrite, summarize, or abbreviate any source code without necessity.
+12. Do NOT replace any original code, HTML asset, font, or configuration with
+    placeholder/demo content.
+13. Do NOT invent or fabricate missing files or guess their contents.
+14. Preserve all package declarations, imports, cross-file calls, ViewModel
+    bindings, WebView JS bridges, and resource IDs (`R.string.*`, `R.drawable.*`,
+    `R.font.*`, `R.mipmap.*`).
+15. Ensure all Gradle dependencies from `gradle/libs.versions.toml` and
+    `app/build.gradle.kts` resolve cleanly without altering versions unless a
+    documented compatibility blocker occurs.
+16. Do NOT alter `firestore.rules`, `firebase-blueprint.json`, `firebase.json`, or
+    `firebase_applet_config.xml` database IDs unless fixing a verified bug.
+17. Do NOT inject sample/mock data in place of real project repositories.
+18. If any expected file from `PROJECT_FILES_MANIFEST.txt` is missing or has a
+    mismatched SHA-256 checksum, STOP, report the exact file path and discrepancy,
+    and request the missing/corrupted file rather than guessing its contents.
+
+--------------------------------------------------------------------------------
+PHASE A — INTEGRITY VERIFICATION AFTER REASSEMBLY
+--------------------------------------------------------------------------------
+After extracting/reassembling the files, run automated checks to verify:
+- Total extracted file count matches `PROJECT_FILES_MANIFEST.txt` (236 files).
+- Every relative path and filename matches `PROJECT_STRUCTURE.txt` identically.
+- Every file's byte size and SHA-256 hash matches `PROJECT_FILES_MANIFEST.txt`
+  100%.
+- Zero missing files, zero corrupted/empty binaries (`.png`, `.jpg`, `.ttf`,
+  `.jar`), and zero unintended duplicate files.
+- `debug.keystore` note: `debug.keystore` was intentionally excluded from the
+  ZIP for security; if missing during debug builds, generate a local debug
+  keystore using the `keytool` command documented in `PROJECT_DOCUMENTATION.txt`.
+- `.env` / `my-upload-key.jks` note: no real secrets are inside the ZIP; review
+  `.env.example` and `PROJECT_DOCUMENTATION.txt` before creating any local `.env`
+  or release signing configuration.
+
+--------------------------------------------------------------------------------
+PHASE B — REAL COMPILATION, TESTING & RUNTIME CHECKS
+--------------------------------------------------------------------------------
+Do NOT stop after checking files on disk. Actually run available build and
+test commands in your environment and report exact outputs:
+1. Resolve dependencies & compile the Android project:
+   - Run `gradle :app:assembleDebug` (or `./gradlew :app:assembleDebug`).
+2. Check for build errors, missing resources, unresolved Kotlin symbols,
+   AndroidManifest merge errors, or dependency resolution failures.
+3. Verify core screens & components exist (`MainActivity`, `AlRedLineApp`,
+   `HomeScreen`, `RankingsScreen`, `MessagesScreen`, `ChatDetailScreen`,
+   `RedLineVideoScreen`, `CommunityScreen`, `AccountScreen`, `AuthScreen`,
+   `AdminDashboardScreen`, and the 5 `app/src/main/assets/*.html` files).
+4. Execute the JVM & Robolectric test suite:
+   - Run `gradle :app:testDebugUnitTest --console=plain`.
+5. If Node.js & Firebase Emulator are available in your environment, execute
+   the Firestore Security Rules test suite (`firestore.test.js` on port `8085`):
+   - `FIRESTORE_EMULATOR_HOST="127.0.0.1:8085" node --test firestore.test.js`
+6. Check Firebase, database, and app configurations (`app/google-services.json`,
+   `firebase.json`, `firebase_applet_config.xml`, `firestore.rules`).
+
+--------------------------------------------------------------------------------
+PHASE C — HONEST FINAL REPORT REQUIREMENTS
+--------------------------------------------------------------------------------
+Deliver a clear verification report listing:
+1. File count comparison (expected vs extracted) and SHA-256 verification status.
+2. Any missing, mismatched, or external-setup-dependent items (e.g., local
+   `debug.keystore`, Firebase SHA-1 fingerprint for Google Sign-In on a new
+   machine, release keystore env vars).
+3. Exact results of `assembleDebug`, `testDebugUnitTest`, and `firestore.test.js`
+   (explicitly stating if any test could not run due to missing external tools
+   like Android Emulator/ADB, Node.js, or Firebase CLI — never claim an untested
+   item passed).
+================================================================================

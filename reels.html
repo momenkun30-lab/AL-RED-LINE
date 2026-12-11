@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="color-scheme" content="dark">
+<title>AL RED LINE — RED LINE REELS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   AL RED LINE — RED LINE REELS (viewing screen)
+   Identity: Black · Gold · Silver · Green
+   ========================================================== */
+:root{
+  --k0:#000;--k1:#050506;--k2:#0a0b0d;--k3:#111216;--k4:#181a1f;
+  --g:#d4af37;--g-hi:#f3d67c;--g-lo:#8c6a16;
+  --s:#c4c8ce;--s-hi:#eceef1;--s-lo:#878d96;--s-dim:#4a4f57;
+  --n:#1fe07a;--n-hi:#8dffbf;--n-lo:#0b6e3c;
+  --line:rgba(196,200,206,.12);--line-2:rgba(196,200,206,.2);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font-ar:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-en:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-brand:'Cinzel','Trajan Pro',Georgia,serif;
+  --bar-h:58px;--tab-h:64px;--head-h:118px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;background:var(--k0);color-scheme:dark}
+body{font-family:var(--font-ar);color:var(--s-hi);overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased;background:var(--k1)}
+html[lang="en"] body{font-family:var(--font-en)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-fill{fill:currentColor;stroke:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--g-hi);outline-offset:2px}
+.app{position:relative;max-width:520px;height:100dvh;margin-inline:auto;display:flex;flex-direction:column;overflow:hidden}
+
+/* ---------- App bar (same as home) ---------- */
+.appbar{position:relative;z-index:30;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:calc(var(--bar-h) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:rgba(5,5,6,.96)}
+.appbar::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),rgba(196,200,206,.35),rgba(212,175,55,.55),transparent)}
+.ab-start,.ab-end{display:flex;align-items:center;gap:6px}
+.brand{display:inline-flex;align-items:center;gap:7px;padding:6px 4px;direction:ltr;font:700 16.5px/1 var(--font-brand);letter-spacing:.12em;white-space:nowrap;
+  background:linear-gradient(100deg,var(--g),var(--g-hi) 30%,var(--s-hi) 45%,var(--g) 60%,var(--g-lo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.live{width:7px;height:7px;border-radius:50%;background:var(--n);animation:ping 2.4s ease-out infinite;flex:none}
+.icon-btn{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2);transition:border-color .2s,box-shadow .2s,transform .15s}
+.icon-btn .i{width:20px;height:20px}
+.icon-btn:hover{border-color:rgba(212,175,55,.55)}
+.icon-btn:active,.pill-btn:active,.avatar-btn:active{transform:scale(.94)}
+.pill-btn{height:38px;min-width:42px;padding-inline:10px;border-radius:999px;font:700 12.5px/1 var(--font-en);color:var(--s-hi);background:rgba(17,18,22,.7);border:1px solid var(--line-2)}
+.badge{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding-inline:5px;border-radius:999px;display:grid;place-items:center;
+  font:800 10.5px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 2px var(--k1),0 0 10px rgba(212,175,55,.6)}
+.avatar-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;padding:2px;background:conic-gradient(var(--g),var(--n),var(--g-hi),var(--g))}
+.avatar-btn span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#24262b,#0b0c0e);font:700 12.5px/1 var(--font-en);color:var(--g-hi)}
+
+/* ---------- Reels header + feed tabs ---------- */
+.rhead{position:relative;z-index:20;flex:none;padding:10px 14px 0;background:linear-gradient(180deg,rgba(5,5,6,.98),rgba(5,5,6,.9))}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rtitle{display:flex;align-items:center;gap:10px;min-width:0}
+.rlogo{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:10px;color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 16px -4px rgba(212,175,55,.7)}
+.rlogo .i{width:16px;height:16px}
+.rtitle h1{font:700 clamp(13px,4vw,17px)/1 var(--font-en);letter-spacing:.02em;color:var(--s-hi);white-space:nowrap;direction:ltr}
+.rtools{display:flex;align-items:center;gap:6px;flex:none}
+.seg{display:flex;padding:3px;border-radius:999px;background:rgba(17,18,22,.85);border:1px solid var(--line-2)}
+.seg button{display:grid;place-items:center;width:38px;height:34px;border-radius:999px;color:var(--s-lo);transition:all .2s}
+.seg button .i{width:19px;height:19px}
+.seg button[aria-pressed="true"]{color:var(--g-hi);background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 1px rgba(212,175,55,.45)}
+.post-btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding-inline:14px 16px;border-radius:999px;font-size:14px;font-weight:800;color:#070707;
+  background:linear-gradient(180deg,var(--g-hi),var(--g) 60%,#b08a22);box-shadow:inset 0 1px 0 rgba(255,250,230,.5),0 8px 20px -10px rgba(212,175,55,.8);transition:transform .15s,box-shadow .25s}
+.post-btn:hover{box-shadow:inset 0 1px 0 rgba(255,250,230,.5),0 0 22px -4px rgba(212,175,55,.8),0 0 26px -10px rgba(31,224,122,.6)}
+.post-btn:active{transform:scale(.95)}
+.post-btn .i{width:18px;height:18px;stroke-width:2.4}
+.ftabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0 12px;scrollbar-width:none}
+.ftabs::-webkit-scrollbar{display:none}
+.ftab{flex:none;height:38px;padding-inline:16px;border-radius:999px;font-size:13.5px;font-weight:700;color:var(--s);white-space:nowrap;background:rgba(17,18,22,.85);border:1px solid var(--line-2);transition:all .2s}
+.ftab:hover{color:var(--s-hi);border-color:rgba(212,175,55,.45)}
+.ftab[aria-selected="true"]{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi);box-shadow:0 0 16px -4px rgba(212,175,55,.65)}
+.ftab bdi{font-family:var(--font-en)}
+
+/* ================= REELS LAYOUT — separate regions, titles are part of the layout (never over the video) =================
+   1 fixed top bar · per reel: 2 publisher identity · 3 publisher title card · 4 the video · 5 the video's title card */
+.rhead{position:relative;z-index:20;flex:none;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:linear-gradient(180deg,#0b0c0e,#060607);border-bottom:1px solid rgba(212,175,55,.22);box-shadow:0 6px 16px -10px rgba(0,0,0,.9)}
+.rrow1{display:flex;align-items:center;gap:7px;height:36px}
+.rh-back{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding-inline:5px 7px;border-radius:999px;color:var(--g-hi);
+  background:rgba(8,9,11,.6);border:1.5px solid rgba(212,175,55,.6);box-shadow:0 0 12px -6px rgba(212,175,55,.8);transition:transform .15s}
+.rh-back .i{width:16px;height:16px}.rh-back .i-h{width:18px;height:18px}
+html[dir="rtl"] .rh-back svg:first-child{transform:scaleX(-1)}
+.rh-back:active,.rh-pub:active,.rh-search:active{transform:scale(.93)}
+.rrow1 .ftabs{flex:1;min-width:0;padding:0;gap:6px}
+.rhead .ftab{height:30px;padding-inline:12px;font-size:12.5px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.rhead .ftab[aria-selected="true"]{background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi)}
+.rhead .seg{flex:none;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16)}
+.rhead .seg button{width:30px;height:26px}
+.rh-search{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--g-hi);background:rgba(8,9,11,.6);border:1.5px solid rgba(212,175,55,.6);box-shadow:0 0 12px -6px rgba(212,175,55,.8);transition:transform .15s}
+.rh-search .i{width:18px;height:18px;stroke-width:2.2}
+.rh-search[aria-expanded="true"]{background:linear-gradient(180deg,var(--g-hi),var(--g));color:#070707}
+.rh-pub{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 12px -4px rgba(212,175,55,.8);transition:transform .15s}
+.rh-pub .i{width:17px;height:17px;stroke-width:2.4}
+/* a reel = a column of regions; the video takes what is left, never behind a title */
+.reel{display:flex;flex-direction:column;background:#000}
+.r-id{flex:none;position:relative;z-index:5;padding:12px 12px 10px;background:linear-gradient(180deg,#08090b,#030304)}
+.r-id.has-title{padding-top:14px}
+.r-vid{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.r-vt{flex:none;position:relative;z-index:5;padding:16px 12px calc(env(safe-area-inset-bottom) + 10px);background:linear-gradient(0deg,#08090b,#030304)}
+.reel .r-vid video{object-fit:cover;object-position:50% 50%}          /* always edge to edge (right → left); JS picks cover/contain from the real proportions */
+/* the rail always fits the video region (it gets shorter when titles take room): smaller → two columns → icons only */
+.r-vid{container-type:size;container-name:rv}
+@container rv (max-height:440px){ .r-vid .rail{gap:5px;bottom:10px} .r-vid .ra .ico{width:38px;height:38px} .r-vid .ra .ico .i{width:19px;height:19px} .r-vid .ra span.n,.r-vid .ra span.l{font-size:10.5px} .r-vid .info{bottom:10px} }
+@container rv (max-height:340px){ .r-vid .rail{display:grid;grid-template-columns:repeat(2,auto);gap:4px 6px} .r-vid .ra{min-width:42px} .r-vid .info{inset-inline-end:112px} .r-vid .info .desc{-webkit-line-clamp:1} }
+@container rv (max-height:240px){ .r-vid .ra span.n,.r-vid .ra span.l{display:none} .r-vid .ra{gap:0} .r-vid .rail{gap:6px} .r-vid .info .tags,.r-vid .info .handle{display:none} }
+/* publisher without a title: photo (far right) · name */
+.aid{--ph:52px;display:flex;align-items:center;gap:12px;min-width:0}
+.aid-ph{position:relative;flex:none;width:var(--ph);height:var(--ph)}
+.aid-av{display:block;width:100%;height:100%;border-radius:50%;padding:3px;border:0;cursor:pointer;background:conic-gradient(from 200deg,#4a4f57,#fbfcfd,#9aa0a8,#e6e9ee,#4a4f57);box-shadow:0 6px 14px -5px rgba(0,0,0,.95)}
+.aid-av>span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:800 15px/1 var(--font-en);color:var(--g-hi)}
+.aid-av img{width:100%;height:100%;object-fit:cover;display:block}
+.aid-name{display:block;max-width:100%;padding:0;border:0;background:none;cursor:pointer;font:800 15.5px/1.3 var(--font-ar);color:#fff;text-align:start;overflow-wrap:anywhere}
+html[dir="ltr"] .aid-name{font-family:var(--font-en)}
+/* follow (+): under the photo (also on the unified title card) · only when the user does not follow yet */
+.aid-follow{position:absolute;z-index:8;left:50%;bottom:-10px;transform:translateX(-50%);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;padding:0;color:#04140b;cursor:pointer;
+  background:linear-gradient(180deg,var(--n-hi),var(--n));border:2px solid #050506;box-shadow:0 0 0 1px rgba(141,255,191,.5),0 0 12px rgba(31,224,122,.6);transition:transform .15s}
+.aid-follow.on-tid{left:auto;bottom:auto;transform:none;inset-inline-start:calc(var(--wo) - 6px + var(--rs) / 2 - 12px);top:calc(var(--rs) / 2 - 10px)}
+.aid-follow .i{width:13px;height:13px;stroke-width:3.2}
+.aid-follow:active{transform:translateX(-50%) scale(.9)}.aid-follow.on-tid:active{transform:scale(.9)}
+.aid-follow[aria-busy="true"]{background:#0b0c0e;border-color:rgba(31,224,122,.7)}
+.aid-follow[aria-busy="true"] .i{display:none}
+.aid-follow[aria-busy="true"]::after{content:"";width:12px;height:12px;border-radius:50%;border:2px solid rgba(31,224,122,.25);border-top-color:var(--n-hi);animation:spin .8s linear infinite}
+.aid-follow.th-err{animation:shk .4s}.aid-follow.on-tid.th-err{animation:shk2 .4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shk{20%,60%{transform:translateX(calc(-50% - 4px))}40%,80%{transform:translateX(calc(-50% + 4px))}}
+@keyframes shk2{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+.r-id .tid,.r-vt .tid{--rs:56px}
+/* ================= VIDEO SEARCH ================= */
+.rsearch{position:absolute;z-index:30;inset:var(--rh,52px) 0 0 0;display:flex;flex-direction:column;background:linear-gradient(180deg,#07080a,#030304);animation:rsIn .22s var(--ease) both}
+.rsearch[hidden]{display:none}
+@keyframes rsIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.rs-bar{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}
+.rs-close{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--g-hi);background:rgba(255,255,255,.04);border:1.5px solid rgba(212,175,55,.5)}
+.rs-close .i{width:20px;height:20px}
+html[dir="rtl"] .rs-close .i{transform:scaleX(-1)}
+.rs-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:44px;padding-inline:12px 6px;border-radius:14px;background:rgba(255,255,255,.05);border:1.5px solid rgba(212,175,55,.55);box-shadow:0 0 16px -8px rgba(212,175,55,.8)}
+.rs-field:focus-within{border-color:var(--g-hi);box-shadow:0 0 0 3px rgba(212,175,55,.18),0 0 18px -6px rgba(212,175,55,.9)}
+.rs-field>.i{flex:none;width:18px;height:18px;color:var(--g-hi)}
+.rs-field input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#fff;font:600 15px/1.2 var(--font-ar)}
+html[dir="ltr"] .rs-field input{font-family:var(--font-en)}
+.rs-field input::placeholder{color:rgba(201,205,211,.6)}
+.rs-field input::-webkit-search-cancel-button{display:none}
+.rs-clear{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#c9cdd3;background:rgba(255,255,255,.06)}
+.rs-clear[hidden]{display:none}
+.rs-clear .i{width:16px;height:16px}
+.rs-cats{display:flex;gap:7px;overflow-x:auto;padding:4px 12px 10px;scrollbar-width:none}
+.rs-cats::-webkit-scrollbar{display:none}
+.rs-cat{flex:none;height:32px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800;color:#e6e9ee;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16)}
+.rs-cat[aria-selected="true"]{color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));border-color:var(--g-hi)}
+.rs-count{margin:0;padding:0 14px 6px;font-size:12px;font-weight:700;color:var(--s-lo);min-height:18px}
+.rs-list{flex:1;min-height:0;overflow-y:auto;padding:0 12px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.rs-empty{margin:28px 10px;text-align:center;color:var(--s-lo);font-size:14px;font-weight:700;line-height:1.6}
+.rs-item{display:flex;gap:12px;align-items:stretch;width:100%;padding:8px;border-radius:16px;text-align:start;background:linear-gradient(180deg,rgba(24,26,31,.9),rgba(10,11,13,.95));border:1px solid rgba(212,175,55,.25);transition:border-color .2s,transform .15s}
+.rs-item:active{transform:scale(.985)}
+.rs-thumb{position:relative;flex:none;width:74px;aspect-ratio:9/14;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1f3b2c,#0b0c0e 70%)}
+.rs-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rs-thumb .i{position:relative;width:24px;height:24px;color:#fff;filter:drop-shadow(0 2px 4px rgba(0,0,0,.8))}
+.rs-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding-block:2px}
+.rs-title{font-size:14.5px;font-weight:800;color:#fff;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rs-who{font-size:12.5px;font-weight:700;color:#c9cdd3}
+.rs-chips{display:flex;flex-wrap:wrap;gap:5px}
+.rs-chip,.rs-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11.5px;font-weight:800;color:var(--n-hi);background:rgba(31,224,122,.08);border:1px solid rgba(31,224,122,.35);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-chip.gold{color:var(--g-hi);background:rgba(212,175,55,.1);border-color:rgba(212,175,55,.5)}
+.rs-tag{color:#c9cdd3;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
+.r-toast{position:fixed;left:50%;top:calc(var(--rh,52px) + 10px);z-index:80;transform:translateX(-50%);max-width:86vw;padding:10px 16px;border-radius:14px;background:rgba(17,18,22,.96);border:1px solid rgba(212,175,55,.45);color:var(--g-hi);font-size:13px;font-weight:800;text-align:center}
+@media (max-width:360px){.rrow1{gap:5px}.rhead .ftab{padding-inline:10px;font-size:12px}.rhead .seg button{width:28px}.aid{--ph:48px}}
+/* short phones: the regions get tighter so the video keeps room */
+@media (max-height:720px){.r-id{padding:8px 10px 6px}.r-id.has-title{padding-top:10px}.r-vt{padding-top:14px;padding-bottom:calc(env(safe-area-inset-bottom) + 6px)}.r-id .tid,.r-vt .tid{--rs:50px}
+  .r-id .tid-txt,.r-vt .tid-txt{font-size:14px}.r-id .tid .rf-in,.r-vt .tid .rf-in{padding-top:7px}
+  .rail{gap:6px}.ra .ico{width:40px;height:40px}.ra .ico .i{width:20px;height:20px}}
+
+/* ---------- Reels viewport ---------- */
+.stage{position:relative;flex:1;min-height:0;background:#000}
+.feed{position:absolute;inset:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.reel-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,transparent 18%,transparent 52%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.85) 100%)}
+.tap{position:absolute;inset:0;z-index:1}
+.paused-ico{position:absolute;left:50%;top:50%;z-index:2;display:grid;place-items:center;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;pointer-events:none;
+  color:var(--g-hi);background:rgba(5,5,6,.55);border:1px solid rgba(212,175,55,.5);box-shadow:0 0 30px -6px rgba(212,175,55,.6);opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s var(--ease)}
+.paused-ico .i{width:30px;height:30px;margin-inline-start:4px}
+html[dir="rtl"] .paused-ico .i{margin-inline-start:0;margin-inline-end:4px}
+.reel.is-paused .paused-ico{opacity:1;transform:none}
+
+/* action rail (inline-end side, as in the app) */
+.rail{position:absolute;z-index:3;inset-inline-end:10px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px}
+.ra{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:52px;color:#fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.ra .ico{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.14);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);border:1.5px solid rgba(255,255,255,.55);transition:transform .2s var(--ease),border-color .3s,box-shadow .3s}
+/* video with an APPROVED title → gold rims + a light gold glow (icons stay white and clear) */
+.reel.titled .ra .ico{border-color:rgba(243,214,124,.95);box-shadow:0 0 10px -3px rgba(212,175,55,.75),inset 0 0 8px -5px rgba(243,214,124,.8)}
+.reel.titled[data-tier="legend"] .ra .ico{box-shadow:0 0 12px -3px rgba(243,214,124,.85),0 0 18px -8px rgba(31,224,122,.55),inset 0 0 8px -5px rgba(243,214,124,.8)}
+.reel.titled .ra span.n,.reel.titled .ra span.l{color:#fff3cf}
+.ra .ico .i{width:24px;height:24px}
+.ra:active .ico{transform:scale(.9)}
+.ra span.n{font:700 12px/1 var(--font-en)}
+.ra span.l{font-size:11.5px;font-weight:700}
+.ra[aria-pressed="true"]{color:var(--g-hi)}
+.reel:not(.titled) .ra[aria-pressed="true"] .ico{border-color:rgba(255,255,255,.85)}
+.ra[aria-pressed="true"] .ico{border-color:rgba(212,175,55,.6);box-shadow:0 0 16px -4px rgba(212,175,55,.6)}
+.ra[aria-pressed="true"] .ico .i{fill:var(--g);stroke:var(--g-hi)}
+.ra.pop .ico{animation:pop .45s var(--ease)}
+.ra-author .av{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;padding:2px;background:conic-gradient(from 200deg,var(--g-lo),var(--g-hi),var(--s-hi),var(--g),var(--n),var(--g-lo))}
+.ra-author .av span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2px solid #000;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font-size:16px;font-weight:800;color:var(--g-hi)}
+.ra-sound[aria-pressed="false"] .ico{color:var(--s-lo)}
+
+/* info block (inline-start side) */
+.info{position:absolute;z-index:3;inset-inline-start:14px;inset-inline-end:84px;bottom:calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.handle{font-size:16px;font-weight:800;color:var(--s-hi);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.achv{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--g-hi);
+  background:rgba(5,5,6,.6);border:1px solid rgba(212,175,55,.6);box-shadow:0 0 16px -6px rgba(212,175,55,.6);text-shadow:none}
+.achv .i{width:16px;height:16px;color:var(--g)}
+.achv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.desc{max-width:100%;font-size:13.5px;line-height:1.6;color:var(--s-hi);text-align:start;white-space:pre-line;overflow-wrap:anywhere}
+.desc.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{font:600 13px/1.5 var(--font-en);color:var(--n-hi);direction:ltr;max-width:100%;overflow-wrap:anywhere}
+.meta-row{display:flex;align-items:center;gap:10px;max-width:100%}
+.sound{display:inline-flex;align-items:center;gap:7px;min-width:0;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--s-hi);
+  background:rgba(5,5,6,.55);border:1px solid rgba(196,200,206,.3);text-shadow:none}
+.sound .i{width:15px;height:15px;color:var(--g)}
+.sound span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reel.is-playing .sound .i{animation:spinslow 4s linear infinite}
+.views{flex:none;font-size:12.5px;color:var(--s)}
+.views bdi{font-family:var(--font-en);font-weight:700;color:var(--s-hi)}
+.progress{position:absolute;z-index:4;inset-inline:0;bottom:0;height:3px;background:rgba(196,200,206,.15)}
+.progress i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--g),var(--g-hi),var(--n));box-shadow:0 0 8px rgba(212,175,55,.7)}
+html[dir="rtl"] .progress i{transform-origin:right center}
+
+/* list (grid) view */
+.grid{position:absolute;inset:0;overflow-y:auto;padding:12px 12px calc(16px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;background:var(--k1)}
+.gcard{position:relative;display:block;width:100%;height:0;padding:0;padding-top:177.78%;align-self:start;border-radius:16px;overflow:hidden;background:var(--k3);border:1px solid var(--line-2);text-align:start}
+.gcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.8))}
+.gcard b{position:absolute;z-index:1;inset-inline:10px;bottom:28px;font-size:12.5px;font-weight:800;color:var(--s-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard small{position:absolute;z-index:1;inset-inline-start:10px;bottom:10px;display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1 var(--font-en);color:var(--g-hi)}
+.gcard small .i{width:13px;height:13px}
+.gcard:hover{border-color:rgba(212,175,55,.5)}
+
+.empty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--s-lo);font-size:14px}
+.loading-more{height:56px;display:grid;place-items:center;scroll-snap-align:end}
+.loading-more i{width:24px;height:24px;border-radius:50%;border:2.4px solid rgba(212,175,55,.2);border-top-color:var(--g-hi);border-right-color:var(--n);animation:spin .8s linear infinite}
+
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(31,224,122,.6)}80%,100%{box-shadow:0 0 0 8px rgba(31,224,122,0)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinslow{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.feed{scroll-behavior:auto}}
+@media (max-width:420px){html[lang="en"] .brand{font-size:14px;letter-spacing:.06em}}
+@media (max-width:350px){
+  .appbar{padding-inline:8px;gap:4px}.ab-start,.ab-end{gap:3px}.icon-btn,.avatar-btn,.pill-btn{width:32px;height:32px;min-width:32px;padding-inline:0}
+  .icon-btn .i{width:18px;height:18px}.pill-btn{font-size:11px}.brand{font-size:12.5px;letter-spacing:.04em;gap:5px;padding-inline:2px}
+  .rhead{padding-inline:10px}.rtitle{gap:7px}.rlogo{width:28px;height:28px}.seg button{width:32px}.post-btn{padding-inline:10px 12px;font-size:13px}
+  .ra .ico{width:40px;height:40px}.rail{gap:10px}.info{inset-inline-end:70px}
+}
+@media (max-height:760px){.rail{gap:8px;bottom:16px}.ra .ico{width:40px;height:40px}.ra .ico .i{width:21px;height:21px}.ra-author .av{width:46px;height:46px}.info{bottom:16px}}
+@media (max-height:680px){.rail{gap:3px;bottom:12px}.ra{gap:1px}.ra .ico{width:36px;height:36px}.ra .ico .i{width:19px;height:19px}.ra span.n,.ra span.l{font-size:10.5px}.ra-author .av{width:40px;height:40px}.ra-author .av span{font-size:13px}.info{bottom:12px;gap:6px}.achv{padding:4px 10px;font-size:11.5px}.ftabs{padding:8px 0}}
+/* @shared home-bars.css */
+/* ===== Home screen fixed bars + digital space — copied from home.html (same code, same look). Do not edit here: change home.html and re-extract. ===== */
+/* notification badges (same as Home) */
+.badge{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;padding-inline:5px;border-radius:999px;display:grid;place-items:center;
+  font:800 10.5px/1 var(--font-en);color:#070707;background:linear-gradient(180deg,var(--g-hi),var(--g));box-shadow:0 0 0 2px var(--k1),0 0 10px rgba(212,175,55,.6)}
+/* ---------- Tab bar ---------- */
+.tabbar{position:fixed;bottom:0;left:0;right:0;margin-inline:auto;z-index:40;width:100%;max-width:520px;overflow:hidden;
+  display:grid;grid-template-columns:repeat(3,1fr);height:calc(var(--tab-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+  background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.36))}
+.tabbar::before{content:"";position:absolute;inset-inline:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.5),rgba(196,200,206,.3),rgba(212,175,55,.5),transparent)}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--s-lo);font-size:11.5px;font-weight:700;transition:color .2s}
+.tab .i{width:23px;height:23px}
+.tab[aria-current="page"]{color:var(--g-hi)}
+.tab[aria-current="page"]::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--g),var(--n));box-shadow:0 0 12px rgba(212,175,55,.7)}
+
+.tab[aria-current="page"] .i{filter:drop-shadow(0 0 6px rgba(212,175,55,.55))}
+
+/* ==========================================================
+   Fixed top bar · centre logo · starfield bars · opening motion · 3D post depth
+   ========================================================== */
+.topbar{position:fixed;top:0;left:0;right:0;margin-inline:auto;z-index:40;width:100%;max-width:520px;overflow:hidden;
+  padding-top:env(safe-area-inset-top);
+  background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.22))}
+.topbar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.6),rgba(196,200,206,.35),rgba(31,224,122,.5),transparent)}
+.bar-stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.tb-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;height:100px;padding:0 12px 10px}
+.tb-side{display:flex;align-items:center;gap:8px;align-self:end}
+.tb-end{justify-content:flex-end}
+.glow-btn{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:var(--s-hi);
+  background:radial-gradient(circle at 34% 26%,#24262b,#0b0c0e 72%);border:1px solid rgba(196,200,206,.22);
+  box-shadow:inset 0 1px 0 rgba(236,238,241,.18),0 0 14px -6px rgba(212,175,55,.5);transition:transform .15s var(--ease),box-shadow .25s,border-color .25s}
+.glow-btn .i{width:21px;height:21px}
+.glow-btn:hover{border-color:rgba(212,175,55,.6);box-shadow:inset 0 1px 0 rgba(236,238,241,.18),0 0 18px -4px rgba(212,175,55,.7)}
+.glow-btn:active{transform:scale(.92)}
+.glow-btn.search{color:var(--g-hi);border-color:rgba(212,175,55,.45);box-shadow:inset 0 1px 0 rgba(236,238,241,.2),0 0 16px -4px rgba(212,175,55,.65)}
+.glow-btn.msgs{color:var(--n)}
+.glow-btn .badge{top:-2px;inset-inline-end:-2px}
+.badge.green{color:#06140c;background:linear-gradient(180deg,var(--n-hi),var(--n));box-shadow:0 0 0 2px #020203,0 0 10px rgba(31,224,122,.6)}
+
+/* centre logo */
+.tb-logo{position:relative;align-self:start;width:78px;height:78px;margin-top:8px;border-radius:50%;padding:0;margin-inline:14px;display:grid;place-items:center}
+.tb-ring{position:absolute;inset:-4px;border-radius:50%;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.tb-ring::before{content:"";position:absolute;inset:-30%;animation:spin 5s linear infinite;
+  background:conic-gradient(var(--g-hi),var(--g),var(--s-hi),var(--s),var(--n),var(--n-lo),var(--g),var(--g-hi))}
+.tb-halo{position:absolute;inset:-8px;border-radius:50%;pointer-events:none;animation:haloCycle 6s linear infinite}
+.tb-core{position:relative;width:78px;height:78px;border-radius:50%;overflow:hidden;background:#000;box-shadow:inset 0 0 0 2.5px #020203;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.tb-core img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.tb-core img.is-off{opacity:0;transform:scale(1.12)}
+.tb-sweep{position:absolute;left:50%;top:50%;width:46%;height:220%;margin:-110% 0 0 -23%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:linear-gradient(90deg,transparent,rgba(243,214,124,.75) 32%,rgba(255,252,240,.95) 50%,rgba(141,255,191,.6) 68%,transparent);filter:blur(.5px)}
+.tb-bevel{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset 0 1px 1px rgba(236,238,241,.5),inset 0 -6px 10px rgba(0,0,0,.5)}
+.tb-logo:active .tb-core{transform:scale(.95)}
+
+/* profile photo + (+) */
+.me-chip{position:relative;width:42px;height:42px;flex:none}
+.me-photo{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;padding:2px;background:conic-gradient(var(--g-hi),var(--s-hi),var(--n),var(--g),var(--g-hi));
+  box-shadow:0 0 16px -4px rgba(212,175,55,.6);transition:transform .15s}
+.me-photo:active{transform:scale(.93)}
+.me-photo>#mePhoto{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #020203;
+  background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:800 14px/1 var(--font-ar);color:var(--g-hi)}
+.me-photo img{width:100%;height:100%;object-fit:cover}
+.me-add{position:absolute;bottom:-3px;inset-inline-end:-3px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#06140c;
+  background:var(--n);box-shadow:0 0 0 2.5px #020203,0 0 10px rgba(31,224,122,.7)}
+.me-add .i{width:12px;height:12px;stroke-width:3}
+.me-add::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+
+/* live stories strip (only when there are active stories) */
+.tb-stories{position:relative;z-index:1;display:flex;gap:12px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none}
+.tb-stories::-webkit-scrollbar{display:none}
+.st{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:56px}
+.st-ring{width:48px;height:48px;border-radius:50%;padding:2px;background:conic-gradient(var(--g-hi),var(--n),var(--g),var(--g-hi))}
+.st.seen .st-ring{background:var(--s-dim)}
+.st-ring span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #020203;background:#111216;font:700 13px/1 var(--font-ar);color:var(--g-hi)}
+.st-ring img{width:100%;height:100%;object-fit:cover}
+.st b{max-width:100%;font-size:11px;font-weight:700;color:var(--s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 3-button bottom bar (Reels stays in the centre) */
+.tabbar .bar-stars{z-index:0}
+.tab{z-index:1}
+.tab.reels .reel-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;margin-top:-2px;color:var(--n);
+  background:radial-gradient(circle at 34% 26%,#24262b,#0b0c0e 72%);box-shadow:0 0 0 1.5px rgba(31,224,122,.55),0 0 16px -4px rgba(31,224,122,.6)}
+.tab.reels .reel-ico .i{width:24px;height:24px}
+.tab.reels[aria-current="page"] .reel-ico{color:var(--g-hi);box-shadow:0 0 0 1.5px var(--g-hi),0 0 18px -2px rgba(212,175,55,.7)}
+
+
+/* ===== header labels, 5-button bottom bar, living edges ===== */
+.metal{background:linear-gradient(100deg,var(--g),var(--g-hi) 18%,var(--s-hi) 34%,var(--s) 46%,#10ff8c 62%,var(--n) 76%,var(--g-hi) 90%,var(--g));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:metalShift 7s linear infinite;filter:drop-shadow(0 0 5px rgba(31,224,122,.35)) drop-shadow(0 1px 0 rgba(0,0,0,.8))}
+@keyframes metalShift{to{background-position:150% 0}}
+.tb-side{position:relative}
+.tb-label{position:absolute;bottom:calc(100% + 7px);white-space:nowrap;pointer-events:none;line-height:1}
+.brandtxt{left:50%;transform:translateX(-50%);font:700 13px/1 var(--font-brand);letter-spacing:.14em;padding-left:.14em}
+.globe-wrap{position:relative;display:inline-flex}
+.from{left:50%;transform:translateX(-50%);font:700 9.5px/1 var(--font-en);letter-spacing:.08em}
+.glow-btn.globe{color:var(--n);border-color:rgba(31,224,122,.45);box-shadow:inset 0 1px 0 rgba(236,238,241,.2),0 0 16px -4px rgba(31,224,122,.6)}
+/* both groups hug the logo: globe directly beside it, search beyond the globe */
+.tb-start{justify-content:flex-end}
+.tb-end{justify-content:flex-start}
+.pair{position:relative;display:inline-flex;align-items:center;gap:8px}
+.tb-logo{margin-inline:34px}
+@media (max-width:350px){.pair{gap:5px}.tb-logo{margin-inline:26px}}
+
+.tabbar{grid-template-columns:repeat(5,1fr)}
+.tab{font-size:11px}
+.tab.reels .i{color:var(--n)}
+.tab.reels[aria-current="page"] .i{color:var(--g-hi)}
+.tab-ico{position:relative;display:grid;place-items:center}
+.tab-ico .badge{top:-9px;inset-inline-end:-15px}
+.tab.plus .plus-ico{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:#070707;
+  background:linear-gradient(180deg,var(--g-hi),var(--g) 60%,#b08a22);box-shadow:inset 0 1px 0 rgba(255,250,230,.5),0 0 14px -3px rgba(212,175,55,.7)}
+.tab.plus .plus-ico .i{width:18px;height:18px;stroke-width:2.6}
+.tab.plus{color:var(--g-hi)}
+.tab:active .plus-ico{transform:scale(.92)}
+
+/* edges of the fixed bars: colour cycles gold → silver → emerald with a light passing along them */
+.topbar::after,.tabbar::before{height:2px;
+  background:linear-gradient(90deg,var(--g-lo),var(--g),var(--g-hi),var(--s-hi),var(--s),#10ff8c,var(--n),var(--g),var(--g-lo));background-size:300% 100%;
+  animation:metalShift 8s linear infinite,edgeGlow 6s linear infinite}
+.topbar::before,.tabbar::after{content:"";position:absolute;z-index:2;width:28%;height:3px;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,252,240,.95),rgba(243,214,124,.6) 45%,rgba(16,255,140,.25) 75%,transparent);
+  animation:edgeRun 5.5s cubic-bezier(.45,0,.55,1) infinite;filter:blur(.3px)}
+.topbar::before{bottom:-.5px;left:0}
+.tabbar::after{top:-.5px;left:0;animation-delay:-2.75s;animation-direction:reverse}
+@keyframes edgeRun{from{transform:translateX(-110%)}to{transform:translateX(370%)}}
+@keyframes edgeGlow{
+  0%,100%{box-shadow:0 0 10px rgba(212,175,55,.75),0 0 2px rgba(243,214,124,.9)}
+  33%{box-shadow:0 0 10px rgba(236,238,241,.6),0 0 2px rgba(236,238,241,.9)}
+  66%{box-shadow:0 0 12px rgba(16,255,140,.75),0 0 2px rgba(16,255,140,.9)}}
+@media (max-width:350px){.brandtxt{font-size:11px;letter-spacing:.1em}.from{font-size:8.5px;letter-spacing:.04em}.tab{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.metal,.topbar::after,.tabbar::before{animation:none}.topbar::before,.tabbar::after{display:none}}
+
+
+/* ===== unified metallic buttons: rotating metal frame · dark glass face · press flash ===== */
+:root{--tab-h:70px}
+.fx{--c1:var(--g-hi);--c2:var(--s-hi);--c3:var(--n);--glow:rgba(212,175,55,.55);--spd:8s;
+  position:relative;isolation:isolate;display:grid;place-items:center;border-radius:50%;
+  box-shadow:0 0 16px -5px var(--glow),0 5px 12px -6px rgba(0,0,0,.95);transition:transform .16s var(--ease),box-shadow .3s}
+.fx-ring{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;pointer-events:none;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.fx-ring::before{content:"";position:absolute;inset:-50%;animation:spin var(--spd) linear infinite;
+  background:conic-gradient(from 0deg,var(--c1),#3a3d43 13%,#1c1e22 21%,var(--c2) 36%,#3a3d43 47%,#1c1e22 55%,var(--c3) 70%,#3a3d43 81%,#1c1e22 90%,var(--c1))}
+.fx::after{content:"";position:absolute;inset:1.75px;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 44%),radial-gradient(circle at 32% 22%,#2c2e34,#0d0e11 58%,#040405);
+  box-shadow:inset 0 1px 0 rgba(236,238,241,.28),inset 0 -6px 10px rgba(0,0,0,.65),inset 0 0 0 1px rgba(0,0,0,.6)}
+.fx::before{content:"";position:absolute;inset:1.75px;z-index:0;border-radius:inherit;pointer-events:none;opacity:0;
+  background:linear-gradient(115deg,transparent 28%,rgba(255,252,240,.6) 47%,rgba(141,255,191,.32) 57%,transparent 72%);background-size:260% 100%;background-position:110% 0}
+.fx>.i{position:relative;z-index:1;filter:drop-shadow(0 0 4px var(--glow))}
+.fx.zap{animation:fxZap .55s var(--ease)}
+.fx.zap .fx-ring{animation:fxRing .55s var(--ease)}
+.fx.zap::before{animation:fxSweep .55s var(--ease)}
+@keyframes fxZap{0%{transform:scale(.9)}35%{transform:scale(.97);box-shadow:0 0 0 2px rgba(255,250,230,.28),0 0 26px 3px var(--glow)}100%{transform:none}}
+@keyframes fxRing{0%,100%{filter:none}30%{filter:brightness(2.1) saturate(1.3)}}
+@keyframes fxSweep{0%{opacity:1;background-position:110% 0}100%{opacity:0;background-position:-40% 0}}
+
+/* top bar buttons — same frame, each with its own character */
+.glow-btn.fx,.glow-btn.fx:hover{background:none;border:0;box-shadow:0 0 16px -5px var(--glow),0 5px 12px -6px rgba(0,0,0,.95)}
+.glow-btn.search{--c1:#fff6d6;--c2:var(--g);--c3:var(--g-hi);--glow:rgba(212,175,55,.62);--spd:7s;color:var(--g-hi)}
+.glow-btn.globe{--c1:var(--n-hi);--c2:var(--s-hi);--c3:var(--n);--glow:rgba(31,224,122,.6);--spd:10s;color:var(--n)}
+.glow-btn.msgs{--c1:var(--g-hi);--c2:var(--s-hi);--c3:#10ff8c;--glow:rgba(31,224,122,.55);--spd:5s;border-radius:15px;color:var(--g-hi)}
+.glow-btn.msgs .i{width:23px;height:23px;stroke-width:1.7}
+.msg-ico .dots circle{fill:var(--n-hi);stroke:none;transform-box:fill-box;transform-origin:center;animation:typing 1.5s ease-in-out infinite}
+.msg-ico .dots circle:nth-child(2){animation-delay:.18s}.msg-ico .dots circle:nth-child(3){animation-delay:.36s}
+@keyframes typing{0%,60%,100%{opacity:.4;transform:none}28%{opacity:1;transform:translateY(-1.6px)}}
+.glow-btn .badge{z-index:2}
+.me-photo.fx{--c1:var(--g-hi);--c2:var(--n);--c3:var(--s-hi);--glow:rgba(212,175,55,.6);--spd:9s;background:none}
+.me-photo.fx::after,.me-photo.fx::before{display:none}
+.me-photo>#mePhoto{position:relative;z-index:1}
+.me-add{z-index:2}
+
+/* "From SD GENESIS": two lines, larger, metallic, centred on the globe */
+.from{display:flex;flex-direction:column;align-items:center;gap:3px;bottom:calc(100% + 6px);font:inherit;letter-spacing:0}
+.from small{font:600 8.5px/1 var(--font-en);letter-spacing:.34em;padding-left:.34em;text-transform:uppercase}
+.from b{font:700 14.5px/1 var(--font-brand);letter-spacing:.05em;padding-left:.05em}
+
+/* bottom bar: framed icons, labels kept */
+.tab{gap:5px}
+.tab-fx{width:38px;height:38px}
+.tab .tab-fx>.i{width:19px;height:19px}
+.tab-fx.k-menu{--c1:var(--s-hi);--c2:var(--g-hi);--c3:var(--s);--glow:rgba(236,238,241,.32);--spd:11s;color:var(--s-hi)}
+.tab-fx.k-rank{--c1:var(--g-hi);--c2:#fff6d6;--c3:var(--g);--glow:rgba(212,175,55,.55);--spd:9s;color:var(--g-hi)}
+.tab-fx.k-bell{--c1:var(--s-hi);--c2:var(--g-hi);--c3:var(--n);--glow:rgba(236,238,241,.38);--spd:10s;color:var(--s-hi)}
+.tab .tab-fx.k-reels{width:44px;height:44px;margin-top:0;--c1:var(--n-hi);--c2:var(--g-hi);--c3:#10ff8c;--glow:rgba(31,224,122,.7);--spd:4.5s;color:var(--n-hi)}
+.tab .tab-fx.k-reels>.i{width:21px;height:21px;fill:currentColor;stroke-width:1.2;margin-inline-start:2px}
+.tab.plus .plus-ico.tab-fx{width:38px;height:38px;border-radius:13px;background:none;color:#0a0906;--c1:#fffaf0;--c2:var(--n);--c3:var(--s-hi);--glow:rgba(212,175,55,.7);--spd:6s;
+  box-shadow:0 0 18px -4px var(--glow),0 5px 12px -6px rgba(0,0,0,.95)}
+.tab.plus .plus-ico.tab-fx::after{background:linear-gradient(180deg,rgba(255,250,230,.45),rgba(255,250,230,0) 46%),linear-gradient(180deg,var(--g-hi),var(--g) 58%,#a07d1c)}
+.tab.plus .plus-ico.tab-fx>.i{width:19px;height:19px;stroke-width:2.7;filter:none}
+.tab-ico.tab-fx .badge{top:-4px;inset-inline-end:-10px;z-index:2}
+.tab[aria-current="page"] .tab-fx{--spd:3s;box-shadow:0 0 20px -3px rgba(212,175,55,.75),0 5px 12px -6px rgba(0,0,0,.95)}
+.tab[aria-current="page"] .tab-fx:not(.k-reels){color:var(--g-hi)}
+.tab:active .i{transform:none}
+@media (max-width:350px){
+  :root{--tab-h:66px}.tab-fx,.tab.plus .plus-ico.tab-fx{width:34px;height:34px}.tab .tab-fx.k-reels{width:40px;height:40px}
+  .glow-btn.msgs{border-radius:13px}.from b{font-size:12.5px}.from small{font-size:7.5px}}
+/* bottom bar: buttons sit lower with an even, clear gap under the bar's glowing edge */
+:root{--tab-h:82px}
+.tabbar .tab{display:grid;grid-template-rows:44px auto;justify-items:center;align-content:start;row-gap:6px;padding-top:13px}
+.tabbar .tab>.tab-fx{align-self:start}
+.tabbar .tab>span:last-child{line-height:1.15}
+@media (max-width:350px){:root{--tab-h:76px}.tabbar .tab{grid-template-rows:40px auto;row-gap:5px;padding-top:11px}}
+/* keep the larger label clear of the logo glow at every width */
+@media (max-width:379px){.from b{font-size:13.5px;letter-spacing:.02em;padding-left:.02em}}
+@media (min-width:380px){.tb-logo{margin-inline:40px}}
+@media (max-width:350px){.tb-row .tb-logo{margin-inline:34px}.from b{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.fx-ring::before,.msg-ico .dots circle{animation:none}.fx.zap,.fx.zap::before,.fx.zap .fx-ring{animation:none}}
+
+
+/* 0/1 digital layer behind the fixed bars */
+.rain{position:fixed;top:0;left:0;right:0;margin-inline:auto;width:100%;max-width:520px;height:100vh;height:100dvh;z-index:39;pointer-events:none}
+
+@keyframes haloCycle{
+  0%,100%{box-shadow:0 0 18px 2px rgba(212,175,55,.6),0 0 34px -4px rgba(212,175,55,.45)}
+  33%{box-shadow:0 0 18px 2px rgba(236,238,241,.5),0 0 34px -4px rgba(236,238,241,.35)}
+  66%{box-shadow:0 0 18px 2px rgba(31,224,122,.55),0 0 34px -4px rgba(31,224,122,.4)}}
+/* @end shared home-bars.css */
+/* Reels: the home bottom bar is fixed at the bottom; the galaxy shows only behind it (never over the video) */
+.rain{top:auto;bottom:0;height:calc(var(--tab-h) + env(safe-area-inset-bottom))}
+/* @shared titles.css */
+/* ================= ALRL royal titles — one identity everywhere ================= */
+.rf{--bw:4px;--rad:16px;--ww:24px;--wh:56px;--wo:12px;--hs:16px;--ho:7px;--ss:28px;--so:12px;
+  --rim:linear-gradient(155deg,#7a5a10,#f3d67c 16%,#fffaf0 24%,#d4af37 38%,#6b4f0e 54%,#f3d67c 70%,#fff6d6 78%,#a07d1c);
+  --acc:rgba(243,214,124,.4);--glow:rgba(212,175,55,.5);--t1:#fffaf0;--t2:#f3d67c;
+  position:relative;display:inline-flex;max-width:100%;padding:var(--ho) var(--wo) var(--so);isolation:isolate;text-align:center;vertical-align:middle;
+  -webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+button.rf:active{transform:scale(.97)}
+/* tiers: metal & luxury */
+.rf.t-legend{--rim:linear-gradient(155deg,#7a5a10,#fff6d6 14%,#d4af37 26%,#8dffbf 38%,#0b6e3c 48%,#f3d67c 62%,#fffaf0 72%,#d4af37 84%,#6b4f0e);--glow:rgba(243,214,124,.62);--acc:rgba(141,255,191,.5)}
+.rf.t-emerald{--rim:linear-gradient(155deg,#3a3d43,#f0f2f5 18%,#8dffbf 32%,#0b6e3c 46%,#c9cdd3 62%,#1fe07a 76%,#3a3d43);--glow:rgba(31,224,122,.5);--acc:rgba(141,255,191,.42);--t2:#8dffbf}
+.rf.t-silver{--rim:linear-gradient(155deg,#3a3d43,#fbfcfd 20%,#9aa0a8 40%,#e6e9ee 60%,#5a5f67 80%,#f0f2f5);--glow:rgba(236,238,241,.36);--acc:rgba(236,238,241,.34);--t2:#e6e9ee}
+/* templates: inner accent per kind */
+.rf.k-scientific{--acc:rgba(141,255,191,.5)} .rf.k-geo{--acc:rgba(31,224,122,.5)} .rf.k-time{--acc:rgba(236,238,241,.45)} .rf.k-institution{--acc:rgba(236,238,241,.38)}
+/* thick metal rim with depth + moving reflection */
+.rf-rim{position:relative;z-index:1;display:block;flex:1;min-width:0;border-radius:var(--rad);padding:var(--bw);background:var(--rim);
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 18px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+.rf-rim::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:var(--bw);pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.9) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:rfShine 6s ease-in-out infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.rf.k-historical .rf-rim{box-shadow:0 14px 30px -16px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.85),0 0 0 3px rgba(243,214,124,.35),0 0 20px -6px var(--glow),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.55)}
+@keyframes rfShine{0%,45%{background-position:120% 0}80%,100%{background-position:-30% 0}}
+.rf-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;border-radius:calc(var(--rad) - var(--bw));padding:10px 10px calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 4px);
+  background:radial-gradient(90% 60% at 50% 0%,color-mix(in srgb,var(--glow) 35%,transparent),transparent 70%),linear-gradient(180deg,#121317,#050506);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.9),inset 0 3px 8px rgba(0,0,0,.85)}
+.rf-in::before{content:"";position:absolute;inset:4px;border-radius:calc(var(--rad) - var(--bw) - 3px);border:1px solid var(--acc);pointer-events:none}
+/* ornaments live on the edges, never over the text */
+.rf-deco{position:absolute;pointer-events:none;line-height:0}
+.rf-deco svg{width:100%;height:100%;overflow:visible}
+.rf-wing{z-index:2;top:50%;width:var(--ww);height:var(--wh);filter:drop-shadow(0 2px 3px rgba(0,0,0,.85)) drop-shadow(0 0 5px var(--glow))}
+.rf-wing.l{left:0;transform:translateY(-50%)} .rf-wing.r{right:0;transform:translateY(-50%) scaleX(-1)}
+.rf-heart{z-index:4;width:var(--hs);height:calc(var(--hs) * .875);filter:drop-shadow(0 2px 2px rgba(0,0,0,.8)) drop-shadow(0 0 6px var(--glow))}
+.rf-heart.top{top:0;left:50%;transform:translateX(-50%)}
+.rf-heart.corner{width:13px;height:11.4px}
+.rf-heart.c1{top:calc(var(--ho) - 4px);left:calc(var(--wo) - 4px)} .rf-heart.c2{top:calc(var(--ho) - 4px);right:calc(var(--wo) - 4px)}
+.rf-heart.c3{bottom:calc(var(--so) - 5px);left:calc(var(--wo) - 4px)} .rf-heart.c4{bottom:calc(var(--so) - 5px);right:calc(var(--wo) - 4px)}
+.rf-shield{z-index:4;bottom:0;left:50%;width:var(--ss);height:calc(var(--ss) * 1.14);transform:translateX(-50%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.85)) drop-shadow(0 0 8px var(--glow))}
+.rf .fl{animation:rfWing 7s ease-in-out infinite;transform-origin:100% 50%;transform-box:fill-box}
+@keyframes rfWing{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+/* text: light metallic gradient that keeps moving between gold, silver and emerald */
+.rf-txt,.rf-label{background:linear-gradient(90deg,var(--t1),var(--t2) 22%,#f0f2f5 44%,#b8ffd9 64%,var(--t2) 84%,var(--t1));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:rfText 11s linear infinite;filter:drop-shadow(0 1px 0 rgba(0,0,0,.9))}
+@keyframes rfText{to{background-position:300% 0}}
+/* ---- chip ---- */
+.rf-chip{--bw:2.5px;--rad:11px;--ww:16px;--wh:32px;--wo:9px;--ho:0px;--so:0px;--ss:0px;text-align:start}
+.rf-chip .rf-in{flex-direction:row;align-items:center;gap:6px;padding:4px 10px 4px 8px;background:linear-gradient(180deg,#16171b,#060607)}
+.rf-chip .rf-in::before{inset:2px}
+.rf-hi{flex:none;width:14px;height:12.3px;line-height:0;filter:drop-shadow(0 0 4px var(--glow))}
+.rf-hi svg{width:100%;height:100%}
+.rf-chip .rf-txt{font-size:11.5px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+/* ---- card ---- */
+.rf-card{--bw:4px;--rad:16px;--ww:24px;--wh:58px;--wo:11px;--hs:18px;--ho:8px;--ss:30px;--so:13px;display:flex;width:100%}
+.rf-card .rf-in{justify-content:center;gap:5px;min-height:118px;padding-top:14px}
+.rf-kind{position:relative;font-size:10px;font-weight:800;letter-spacing:.02em;color:var(--t2);opacity:.85}
+.rf-rank{position:relative;font:700 28px/1 var(--font-brand,'Cinzel',serif);background:linear-gradient(180deg,#fffaf0,var(--t2) 45%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px var(--glow))}
+.rf-card .rf-label{position:relative;font-size:13px;font-weight:800;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-meta{position:relative;font:700 11px/1.2 var(--font-en,'Inter',sans-serif);color:var(--s-lo,#9aa0a8)}
+/* ---- banner: one title per line, full width, large (used everywhere titles are listed) ---- */
+.rf-stack{display:flex;flex-direction:column;gap:18px;width:100%}
+.rf-banner{--bw:6px;--rad:22px;--ww:38px;--wh:88px;--wo:18px;--hs:22px;--ho:10px;--ss:42px;--so:19px;--av:66px;display:flex;width:100%;max-width:none;text-align:start}
+.rf-banner.t-legend{--bw:7px;--ww:44px;--wh:100px;--wo:20px} .rf-banner.t-silver{--bw:5px;--ww:34px;--wh:78px}
+.rf-banner .rf-rim{width:100%}
+.rf-banner .rf-in{align-items:stretch;gap:0;min-height:128px;padding:18px 24px 0;text-align:start;
+  background:radial-gradient(70% 80% at 100% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 0% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+html[dir=ltr] .rf-banner .rf-in{background:radial-gradient(70% 80% at 0% 0%,color-mix(in srgb,var(--glow) 30%,transparent),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(31,224,122,.08),transparent 70%),linear-gradient(180deg,#121317,#050506)}
+.rf-banner .rf-in::before{inset:5px}
+.rf-main{position:relative;flex:1;display:flex;flex-direction:row;align-items:center;gap:14px;min-width:0;padding-bottom:12px}
+/* photo / logo at the far right: metal ring in the title's own metal */
+.rf-av{position:relative;flex:none;width:var(--av);height:var(--av);border-radius:50%;padding:3px;background:var(--rim);
+  box-shadow:0 0 0 2px #050506,0 0 18px -4px var(--glow),inset 0 1px 0 rgba(255,255,255,.7)}
+.rf-ph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);color:var(--t2)}
+.rf-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rf-ph svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rf-ph.is-emblem svg{width:52%;height:52%}
+.rf-ini{font:800 calc(var(--av) * .3)/1 var(--font-en,'Inter',sans-serif);letter-spacing:.02em;background:linear-gradient(180deg,#fffaf0,var(--t2) 55%,#8c6a16);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rf-pos{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);z-index:2;min-width:30px;padding:3px 7px;border-radius:999px;text-align:center;white-space:nowrap;
+  font:800 12px/1 var(--font-en,'Inter',sans-serif);color:#0b0c0e;background:var(--rim);box-shadow:0 0 0 2px #050506,0 2px 8px rgba(0,0,0,.8),0 0 10px -2px var(--glow)}
+.rf-ver{position:absolute;top:-2px;inset-inline-end:-3px;z-index:2;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#8dffbf,#1fe07a 55%,#0b6e3c);box-shadow:0 0 0 2px #050506,0 0 8px rgba(31,224,122,.6)}
+.rf-ver svg{width:12px;height:12px;fill:none;stroke:#04130b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* name, title directly under it */
+.rf-body{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.rf-banner .rf-kind{font-size:11px;opacity:.9}
+.rf-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;max-width:100%}
+.rf-holder{position:relative;font-size:16px;font-weight:800;line-height:1.45;color:#f4f5f7;text-shadow:0 1px 0 rgba(0,0,0,.9);overflow-wrap:anywhere}
+.rf-note{color:#d6d9de;white-space:nowrap}.rf-dot{font-style:normal;margin-inline:6px;color:var(--t2)}
+.rf-banner .rf-label{font-size:16px;font-weight:800;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.rf-banner .rf-holder + .rf-label,.rf-banner .rf-name + .rf-label{font-size:15px}
+/* bottom edge: date · shield · hearts */
+.rf-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:calc(var(--ss) + 26px);margin:0 -24px;padding:0 22px;
+  min-height:calc(var(--ss) * 1.14 - var(--so) - var(--bw) + 6px);border-top:1px solid var(--acc);border-radius:0 0 calc(var(--rad) - var(--bw)) calc(var(--rad) - var(--bw));
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.35))}
+.rf-foot::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,var(--t2),transparent);opacity:.5}
+.rf-date,.rf-likes{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.rf-date svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--t2);stroke-width:1.8;stroke-linecap:round;opacity:.9}
+.rf-foot .rf-meta{font-size:12.5px;color:#d6d9de}
+.rf-foot .rf-hi{width:16px;height:14px}
+.rf-banner .rf-wing{top:46%}
+.rf-banner .rf-heart.c3,.rf-banner .rf-heart.c4{bottom:calc(var(--so) - 6px)}
+/* ---- hero (profile) ---- */
+.rf-hero{--bw:7px;--rad:22px;--ww:40px;--wh:92px;--wo:24px;--hs:28px;--ho:11px;--ss:46px;--so:22px;display:flex;width:100%}
+.rf-hero.t-legend{--ww:46px;--wh:104px} .rf-hero.t-silver{--bw:6px;--ww:36px;--wh:80px}
+.rf-hero .rf-rim{animation:rfGlow 9s ease-in-out infinite}
+@keyframes rfGlow{0%,100%{filter:drop-shadow(0 0 12px rgba(212,175,55,.5))}33%{filter:drop-shadow(0 0 12px rgba(236,238,241,.4))}66%{filter:drop-shadow(0 0 14px rgba(31,224,122,.45))}}
+.rf-hero .rf-heart.top{animation:rfBeat 3.2s ease-in-out infinite}
+@keyframes rfBeat{0%,100%{transform:translateX(-50%) scale(1)}12%{transform:translateX(-50%) scale(1.12)}24%{transform:translateX(-50%) scale(1)}36%{transform:translateX(-50%) scale(1.08)}}
+.rf-hero .rf-in{align-items:stretch;gap:0;padding:14px 16px 0;text-align:start;
+  background:radial-gradient(120% 60% at 50% 135%,#06120d 60%,rgba(31,224,122,.5) 61.4%,rgba(243,214,124,.32) 62.8%,rgba(243,214,124,0) 68%),
+             radial-gradient(80% 60% at 18% 0%,rgba(212,175,55,.14),transparent 70%),linear-gradient(180deg,#0d0e11,#030304 72%)}
+.rf-hero .rf-in::before{inset:6px}
+@media (max-width:350px){.rf-hero{--bw:5px;--ww:32px;--wh:76px;--wo:18px;--hs:24px;--ss:40px;--so:19px}.rf-hero.t-legend{--ww:36px;--wh:86px}.rf-hero .rf-in{padding:12px 12px 0}
+  .rf-card{--ww:20px;--wh:50px;--wo:9px}
+  .rf-banner{--ww:30px;--wh:72px;--wo:14px;--ss:36px;--so:16px;--av:56px}.rf-banner.t-legend{--ww:34px;--wh:80px;--wo:15px}.rf-banner .rf-in{padding-inline:18px;min-height:116px}.rf-main{gap:11px}.rf-foot{margin-inline:-18px;padding-inline:16px;gap:calc(var(--ss) + 18px)}.rf-holder{font-size:15px}.rf-banner .rf-label,.rf-banner .rf-name + .rf-label{font-size:14.5px}}
+@media (prefers-reduced-motion:reduce){.rf-rim,.rf-rim::after,.rf .fl,.rf-txt,.rf-label,.rf-heart.top{animation:none!important}}
+
+/* ===== title hearts button (shared by every screen) ===== */
+.th-btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;font:800 12.5px/1 var(--font-en,'Inter',sans-serif);color:#eceef1;
+  background:linear-gradient(180deg,rgba(28,30,35,.95),rgba(10,11,13,.95));border:1px solid rgba(212,175,55,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .2s,box-shadow .25s,transform .15s;touch-action:manipulation}
+.th-btn svg{width:17px;height:16px;fill:none;stroke:#f3d67c;stroke-width:1.9;transition:fill .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.th-btn[aria-pressed="true"]{border-color:rgba(243,214,124,.75);box-shadow:0 0 16px -5px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.12)}
+.th-btn[aria-pressed="true"] svg{fill:url(#mGold);fill:#f3d67c;transform:scale(1.12)}
+.th-btn[aria-busy]{opacity:.78}
+.th-btn:active{transform:scale(.93)}
+.th-btn.th-err{animation:thShake .4s}
+.th-btn.th-sm{min-height:28px;padding:0 9px;font-size:11.5px;gap:4px}.th-btn.th-sm svg{width:14px;height:13px}
+@keyframes thShake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* title meta: date + hearts — shown with «rank | title» everywhere a title appears */
+.rf-tmeta{display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 10px;max-width:100%}
+.rf-tdate{display:inline-flex;align-items:center;gap:5px;font:700 12px/1 'Inter',system-ui,sans-serif;color:#d9dce1;white-space:nowrap}
+.rf-tdate svg{width:14px;height:14px;fill:none;stroke:#f3d67c;stroke-width:1.8;stroke-linecap:round;flex:none}
+.rf-tcount{font:800 12px/1 'Inter',system-ui,sans-serif;color:#f3d67c}
+/* ===== identity — THE unified title component: name OUTSIDE on the top edge · «rank | title» inside · date + hearts ON the bottom edge ===== */
+.tid{--rs:60px;--fh:28px;--bw:4px;--wo:9px;--rim:linear-gradient(155deg,#7a5a10,#f3d67c 16%,#fffaf0 24%,#d4af37 38%,#6b4f0e 54%,#f3d67c 70%,#fff6d6 78%,#a07d1c);--glow:rgba(212,175,55,.5);
+  position:relative;display:flex;flex-direction:column;width:100%;min-width:0;padding-bottom:calc(var(--fh) / 2)}
+.tid.no-foot,.tid.no-title{padding-bottom:0}
+.tid.t-legend{--rim:linear-gradient(155deg,#7a5a10,#fff6d6 14%,#d4af37 26%,#8dffbf 38%,#0b6e3c 48%,#f3d67c 62%,#fffaf0 72%,#d4af37 84%,#6b4f0e);--glow:rgba(243,214,124,.62)}
+.tid.t-emerald{--rim:linear-gradient(155deg,#3a3d43,#f0f2f5 18%,#8dffbf 32%,#0b6e3c 46%,#c9cdd3 62%,#1fe07a 76%,#3a3d43);--glow:rgba(31,224,122,.5)}
+.tid.t-silver{--rim:linear-gradient(155deg,#3a3d43,#fbfcfd 20%,#9aa0a8 40%,#e6e9ee 60%,#5a5f67 80%,#f0f2f5);--glow:rgba(236,238,241,.36)}
+/* the full name — outside the frame, standing on its top edge, beside the photo */
+.tid-top{display:flex;align-items:flex-end;min-height:calc(var(--rs) / 2 - 2px);padding-inline:calc(var(--wo) + var(--rs) - 4px) calc(var(--wo) + 20px)}
+.tid-name{display:block;max-width:100%;margin:0 0 -1px;padding:5px 12px 3px;border-radius:11px 11px 0 0;border:var(--bw) solid transparent;border-bottom:0;
+  background:linear-gradient(180deg,#2a2c32,#17181c) padding-box,var(--rim) border-box;box-shadow:0 -4px 12px -8px var(--glow);
+  font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.3;color:#f4f5f7;text-align:start;overflow-wrap:anywhere}
+button.tid-name{cursor:pointer}
+/* the frame: wide, low, the title system's 3-D metal rim + ornaments by tier */
+.tid-fr{position:relative;display:flex;width:100%;min-width:0}
+.tid-fr.rf{--ww:18px;--wh:44px;--wo:9px;--hs:12px;--ho:0px;--ss:24px;--so:0px;padding:0 var(--wo)}
+.tid .rf-rim{width:100%}
+.tid .rf-in{height:auto;flex-direction:column;align-items:stretch;gap:6px;text-align:start;min-height:0;padding:10px 16px calc(var(--fh) / 2 + 6px);padding-inline-start:calc(var(--rs) + 4px)}
+.tid.no-foot .rf-in{padding-bottom:10px}
+.tid-fr .rf-shield,.tid-fr .rf-heart.top{display:none}                 /* the bottom edge carries date · hearts, the top edge carries the name */
+html[dir="rtl"] .tid-fr .rf-wing.r,html:not([dir="rtl"]) .tid-fr .rf-wing.l{display:none}   /* the photo owns that side */
+.tid-line{display:flex;align-items:baseline;gap:8px;min-width:0}
+.tid-pos{flex:none;font:800 21px/1 'Inter',system-ui,sans-serif;background:linear-gradient(180deg,#fffaf0,#f3d67c 45%,#a07d1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tid-sep{flex:none;align-self:stretch;width:2px;margin-block:2px;border-radius:2px;background:linear-gradient(180deg,transparent,#f3d67c,#1fe07a,transparent)}
+.tid-txt{flex:1;min-width:0;font-size:15px;font-weight:800;line-height:1.5;overflow-wrap:anywhere;
+  background:linear-gradient(90deg,#d4af37,#f3d67c 30%,#fffaf0 50%,#c9cdd3 70%,#8dffbf);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the photo (or crown medallion): round, at the start side (RIGHT in Arabic), its lower half inside the frame, held by a metal cradle */
+.tid-av{position:absolute;z-index:6;inset-inline-start:calc(var(--wo) - 6px);top:calc(-1 * var(--rs) / 2 + 2px);width:var(--rs);height:var(--rs);border-radius:50%;padding:4px;border:0;font:inherit;color:inherit;
+  background:conic-gradient(from 210deg,#6b4f0e,#f3d67c,#fffaf0,#d4af37,#8c6a16,#c4c8ce,#fbfcfd,#1fe07a,#0b6e3c,#f3d67c,#6b4f0e);
+  box-shadow:0 0 0 1.5px rgba(0,0,0,.85),0 7px 14px -4px rgba(0,0,0,.95),0 0 18px -4px var(--glow),inset 0 2px 1px rgba(255,255,255,.7),inset 0 -3px 4px rgba(0,0,0,.65)}
+button.tid-av{cursor:pointer;transition:transform .15s}button.tid-av:active{transform:scale(.94)}
+.tid.t-emerald .tid-av{background:conic-gradient(from 210deg,#0b6e3c,#8dffbf,#f0f2f5,#1fe07a,#3a3d43,#c9cdd3,#f3d67c,#0b6e3c)}
+.tid.t-silver .tid-av{background:conic-gradient(from 210deg,#3a3d43,#fbfcfd,#9aa0a8,#e6e9ee,#5a5f67,#8dffbf,#f0f2f5,#3a3d43)}
+.tid-av>span{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;border:2px solid #050506;background:radial-gradient(circle at 35% 30%,#2a2c31,#0b0c0e 72%);font:800 16px/1 'Inter',system-ui,sans-serif;color:#f3d67c}
+.tid-av>span::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%)}
+.tid-av img{width:100%;height:100%;object-fit:cover;display:block}
+.tid.is-medal .tid-av>span{background:radial-gradient(circle at 35% 30%,#fff6d6,#f3d67c 40%,#a07d1c 90%);color:#0b0c0e}
+.tid.is-medal .tid-av svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.tid-cup{position:absolute;z-index:5;pointer-events:none;inset-inline-start:calc(var(--wo) - 12px);top:calc(-1 * (var(--rs) + 12px) / 2 + 2px);width:calc(var(--rs) + 12px);height:calc(var(--rs) + 12px)}
+.tid-cup>i{position:absolute;inset:0;border-radius:50%;background:var(--rim);clip-path:inset(50% -2px -2px -2px);
+  -webkit-mask:radial-gradient(circle,transparent calc(50% - var(--bw) - 1px),#000 calc(50% - var(--bw)));mask:radial-gradient(circle,transparent calc(50% - var(--bw) - 1px),#000 calc(50% - var(--bw)))}
+.tid-cup::before,.tid-cup::after{content:"";position:absolute;z-index:2;top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffaf0,#f3d67c 40%,#8c6a16 80%);box-shadow:0 0 0 1px rgba(0,0,0,.7),0 0 8px var(--glow)}
+.tid-cup::before{left:-1px}.tid-cup::after{right:-1px}
+/* ON the bottom edge: the title's date · hearts (+ switcher for several titles) */
+.tid-foot{position:absolute;z-index:6;bottom:calc(-1 * var(--fh) / 2);inset-inline-end:calc(var(--wo) + 14px);max-width:calc(100% - var(--wo) * 2 - 28px);display:inline-flex;align-items:center;gap:8px;min-height:var(--fh);padding:0 6px 0 10px;
+  border-radius:999px;border:2px solid transparent;background:linear-gradient(180deg,#1d1e23,#0a0b0d) padding-box,var(--rim) border-box;box-shadow:0 6px 12px -6px rgba(0,0,0,.95),0 0 12px -5px var(--glow)}
+html[dir="rtl"] .tid-foot{padding:0 10px 0 6px}
+.tid-foot .rf-tmeta{flex-wrap:nowrap;gap:8px}
+.tid-foot .th-btn{min-height:22px}
+.tid-more{flex:none;height:22px;padding:0 8px;border-radius:999px;border:1px solid rgba(243,214,124,.5);background:rgba(243,214,124,.1);color:#f3d67c;font:800 11.5px/1 'Inter',system-ui,sans-serif;cursor:pointer}
+@media (max-width:360px){.tid{--rs:54px}.tid-txt{font-size:14px}.tid-pos{font-size:19px}.tid-name{font-size:12.5px}.tid-foot{inset-inline-end:calc(var(--wo) + 8px);max-width:calc(100% - var(--wo) * 2 - 16px)}.tid-foot .rf-tdate{font-size:11px}}
+/* @end shared titles.css */
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01" stroke-width="3"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-6" stroke-width="3.2"/></symbol>
+  <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+</svg>
+
+<div class="app">
+  <!-- the home's fixed top bar is hidden inside Reels (kept in the code, not shown) -->
+  <header class="appbar" hidden>
+    <div class="ab-start">
+      <button class="icon-btn" type="button" data-action="menu" data-i18n-aria="a_menu"><svg class="i"><use href="#i-menu"/></svg></button>
+      <span class="brand"><i class="live" aria-hidden="true"></i>AL RED LINE</span>
+    </div>
+    <div class="ab-end">
+      <button class="pill-btn" type="button" data-action="lang" data-i18n="lang_btn">EN</button>
+      <button class="icon-btn" type="button" data-action="globe" data-i18n-aria="a_globe"><svg class="i"><use href="#i-globe"/></svg></button>
+      <button class="icon-btn" type="button" data-action="notifications" data-i18n-aria="a_notif"><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadgeTop" hidden></span></button>
+      <button class="avatar-btn" type="button" data-action="profile" data-i18n-aria="a_profile"><span id="meInitials"></span></button>
+    </div>
+  </header>
+
+  <!-- REELS FIXED TOP AREA — part 1: small navigation bar · part 2: the current video's author identity -->
+  <section class="rhead" id="rhead">
+    <div class="rrow1">
+      <button class="rh-back" type="button" data-action="home" data-i18n-aria="a_home"><svg class="i"><use href="#i-back"/></svg><svg class="i i-h"><use href="#i-home"/></svg></button>
+      <div class="ftabs" id="ftabs" role="tablist"></div>
+      <div class="seg" role="group" data-i18n-aria="a_view">
+        <button type="button" id="viewList" aria-pressed="false" data-i18n-aria="a_list"><svg class="i"><use href="#i-list"/></svg></button>
+        <button type="button" id="viewReels" aria-pressed="true" data-i18n-aria="a_reels"><svg class="i"><use href="#i-film"/></svg></button>
+      </div>
+      <button class="rh-search" type="button" id="searchOpen" data-i18n-aria="a_search" aria-controls="rSearch" aria-expanded="false"><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="rh-pub" type="button" data-action="publish" data-i18n-aria="post"><svg class="i"><use href="#i-plus"/></svg></button>
+    </div>
+  </section>
+  <!-- VIDEO SEARCH (name · title · keywords · type · hashtags) — over the video area, the top bar stays -->
+  <section class="rsearch" id="rSearch" hidden role="dialog" aria-modal="false" data-i18n-aria="a_search">
+    <div class="rs-bar">
+      <button class="rs-close" type="button" id="searchClose" data-i18n-aria="a_close"><svg class="i"><use href="#i-back"/></svg></button>
+      <label class="rs-field"><svg class="i"><use href="#i-search"/></svg>
+        <input id="searchInput" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" data-i18n-ph="search_ph">
+        <button class="rs-clear" type="button" id="searchClear" hidden data-i18n-aria="a_clear"><svg class="i"><use href="#i-x"/></svg></button>
+      </label>
+    </div>
+    <div class="rs-cats" id="searchCats" role="tablist"></div>
+    <p class="rs-count" id="searchCount" aria-live="polite"></p>
+    <div class="rs-list" id="searchList"></div>
+  </section>
+
+  <main class="stage" id="stage">
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="grid" id="grid" hidden></div>
+    <div class="empty" id="empty" hidden data-i18n="empty"></div>
+  </main>
+
+  <!-- bottom bar: identical to the HOME screen's bottom bar -->
+  <nav class="tabbar" id="tabbar" aria-label="main" hidden><!-- the old bottom bar is hidden in Reels (kept in the code) -->
+    <button class="tab" type="button" data-action="menu"><span class="fx tab-fx k-menu"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-menu"/></svg></span><span data-i18n="t_menu"></span></button>
+    <button class="tab" type="button" data-tab="rankings"><span class="fx tab-fx k-rank"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-bars"/></svg></span><span data-i18n="t_rankings"></span></button>
+    <button class="tab reels" type="button" data-tab="reels" aria-current="page"><span class="fx tab-fx k-reels"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-play"/></svg></span><span data-i18n="t_reels"></span></button>
+    <button class="tab" type="button" data-action="notifications"><span class="tab-ico fx tab-fx k-bell"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-bell"/></svg><span class="badge" id="notifBadge" hidden></span></span><span data-i18n="t_notif"></span></button>
+    <button class="tab plus" type="button" data-action="publish"><span class="plus-ico fx tab-fx k-plus"><span class="fx-ring" aria-hidden="true"></span><svg class="i"><use href="#i-plus"/></svg></span><span data-i18n="t_publish"></span></button>
+  </nav>
+  <canvas class="rain" id="rain" aria-hidden="true" hidden></canvas>
+</div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script>
+/* @shared titles.js */
+/* ---------- ALRL royal titles: ONE visual identity for every title, achievement and ranking in the app ----------
+   Sizes: hero (profile) · card (grids, rankings) · chip (inline: family, rows, above messages).
+   Template = kind (historical · achievement · scientific · institution · geo · time) → wing style, shield emblem, inner accent.
+   Luxury  = tier (legend > gold > emerald > silver) → metal, feathers, double wings, corner hearts, glow.
+   Hearts replace every decorative star. The shield sits on the bottom edge, wings sit on the side edges. */
+const ALRLTitles = (() => {
+  const KIND = { historical: 'historical', history: 'historical', achievement: 'achievement', scientific: 'scientific', science: 'scientific',
+    institution: 'institution', school: 'institution', institutional: 'institution', geo: 'geo', geographic: 'geo', time: 'time', temporal: 'time' };
+  const TIER = { legend: { n: 6, back: 'mGold', metal: 'mLegend', corners: true }, gold: { n: 5, back: 'mSilver', metal: 'mGold', corners: true },
+                 emerald: { n: 4, back: 'mSilver', metal: 'mEmerald', corners: false }, silver: { n: 3, back: null, metal: 'mSilver', corners: false } };
+  const STYLE = { historical: 'laurel', achievement: 'feather', scientific: 'crystal', institution: 'scroll', geo: 'feather', time: 'crystal' };
+  const EMBLEM = { historical: 'i-crown', achievement: 'i-trophy', scientific: 'i-flask', institution: 'i-book', geo: 'i-globe', time: 'i-hourglass' };
+  const kindOf = (t) => KIND[t && t.kind] || (t && t.ranking ? 'institution' : 'achievement');
+  const tierOf = (t) => TIER[t && t.tier] ? t.tier : 'gold';
+
+  /* the founding title is "أول مؤسس" only — the old wording is removed everywhere, and never shown twice */
+  const ALIAS = [[/العضو\s*المؤسس/g, 'أول مؤسس'], [/founding\s+member/gi, 'First founder']];
+  function cleanText(v){
+    let x = String(v ?? ''); ALIAS.forEach(([re, to]) => { x = x.replace(re, to); });
+    const parts = x.split('·').map(p => p.trim()).filter(Boolean), seen = new Set();
+    return parts.filter(p => { const k = p.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).join(' · ');
+  }
+  const cleanLabel = (l) => l && typeof l === 'object' ? Object.fromEntries(Object.entries(l).map(([k, v]) => [k, cleanText(v)])) : cleanText(l);
+  function normalize(t){ if (!t) return null; return { ...t, label: cleanLabel(t.label), achievement: t.achievement != null ? cleanLabel(t.achievement) : t.achievement }; }
+  function dedupe(list, pick){ const seen = new Set(); return (list || []).map(normalize).filter(t => { const k = String(pick(t.label)).toLowerCase(); if (!k || seen.has(k)) return false; seen.add(k); return true; }); }
+
+  /* where a title leads: its own source ranking (home entity · historic titles · exact position) */
+  function linkOf(t){
+    if (t && t.familyId != null && !t.ranking) return { entityId: String(t.familyId), rankingId: null, position: null, titleId: t.id != null ? String(t.id) : '', url: `#/entity/${encodeURIComponent(t.familyId)}` };   // family title → family page
+    const r = t && t.ranking; if (!r || r.id == null || r.entityId == null || !(+r.position > 0)) return null;
+    return { entityId: String(r.entityId), rankingId: String(r.id), position: +r.position, titleId: t.id != null ? String(t.id) : '',
+      url: `#/entity/${encodeURIComponent(r.entityId)}/historic/${encodeURIComponent(r.id)}?pos=${+r.position}` };
+  }
+
+  /* shared metals (injected once per page) */
+  function defs(){
+    if (document.getElementById('alrlMetals')) return;
+    const g = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+    const d = document.createElement('div'); d.id = 'alrlMetals'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    d.innerHTML = `<svg width="0" height="0"><defs>${
+      g('mGold', [[0, '#8c6a16'], [.22, '#f3d67c'], [.34, '#fffaf0'], [.5, '#d4af37'], [.72, '#7a5a10'], [.88, '#f3d67c'], [1, '#a07d1c']])}${
+      g('mLegend', [[0, '#8c6a16'], [.2, '#fff6d6'], [.36, '#d4af37'], [.52, '#8dffbf'], [.64, '#1fe07a'], [.8, '#f3d67c'], [1, '#8c6a16']])}${
+      g('mEmerald', [[0, '#4a4f57'], [.22, '#f0f2f5'], [.4, '#8dffbf'], [.55, '#0b6e3c'], [.75, '#c9cdd3'], [1, '#1fe07a']])}${
+      g('mSilver', [[0, '#4a4f57'], [.25, '#fbfcfd'], [.45, '#9aa0a8'], [.65, '#e6e9ee'], [.85, '#6b7078'], [1, '#f0f2f5']])}</defs></svg>`;
+    document.body.prepend(d);
+  }
+
+  /* wings — drawn per template, attached at x=60 (the frame side) */
+  function wing(kind, tier){
+    const T = TIER[tier], style = STYLE[kind];
+    const ray = (k, n, s) => { const a = (-62 + (k * 118) / Math.max(1, n - 1)) * Math.PI / 180, r = (54 - Math.abs(k - (n - 1) / 2) * 6) * s, y0 = 50 + (k - (n - 1) / 2) * 7;
+      return { y0, tx: 60 - Math.cos(a) * r, ty: y0 + Math.sin(a) * r * .9 }; };
+    const f = (v) => v.toFixed(1);
+    function layer(n, s, metal, op){
+      let body = '';
+      for (let k = 0; k < n; k++){
+        const { y0, tx, ty } = ray(k, n, s), w = 9.5 * s;
+        if (style === 'crystal') body += `<path d="M60 ${f(y0 - w * .55)}L${f(tx)} ${f(ty)}L60 ${f(y0 + w * .55)}Z"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(255,255,255,.45)" stroke-width=".6"/>`;
+        else if (style === 'scroll') body += `<path d="M60 ${f(y0)}C${f(60 - (60 - tx) * .45)} ${f(y0 - 10)} ${f(tx + 12)} ${f(ty - 8)} ${f(tx + 3)} ${f(ty)}a4.6 4.6 0 1 0 5.5 5" fill="none" stroke="url(#${metal})" stroke-width="${f(3.6 * s)}" stroke-linecap="round"/>`;
+        else if (style === 'laurel'){ const cx = (60 + tx) / 2, cy = (y0 + ty) / 2, ang = Math.atan2(ty - y0, tx - 60) * 180 / Math.PI;
+          body += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(Math.hypot(tx - 60, ty - y0) / 2)}" ry="${f(4.4 * s)}" transform="rotate(${f(ang)} ${f(cx)} ${f(cy)})"/><path d="M60 ${f(y0)}L${f(tx)} ${f(ty)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width=".7"/>`; }
+        else body += `<path d="M60 ${f(y0 - w)}Q${f((60 + tx) / 2)} ${f(ty - w * 1.6)} ${f(tx)} ${f(ty)}Q${f((60 + tx) / 2 + 4)} ${f(ty + w * 1.2)} 60 ${f(y0 + w)}Z"/>`;
+      }
+      return `<g class="fl" fill="url(#${metal})" stroke="rgba(0,0,0,.55)" stroke-width=".7" opacity="${op}">${body}</g>`;
+    }
+    const back = T.back ? layer(T.n + 1, 1.13, kind === 'geo' ? 'mEmerald' : T.back, .78) : '';
+    return `<svg viewBox="0 0 64 100" preserveAspectRatio="xMaxYMid meet">${back}${layer(T.n, 1, T.metal, 1)}` +
+      `<circle cx="58" cy="50" r="7" fill="url(#${T.metal})" stroke="rgba(0,0,0,.65)" stroke-width=".9"/>${heartPath(58, 50.6, .26, '#0a0b0d')}</svg>`;
+  }
+  const heartPath = (cx, cy, s, fill) => `<path transform="translate(${cx} ${cy}) scale(${s}) translate(-16 -14.5)" fill="${fill}" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z"/>`;
+  /* metallic, engraved heart (replaces stars) */
+  const heart = (metal) => `<svg viewBox="0 0 32 28"><path d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.65)" stroke-width="1.1"/>` +
+    `<path transform="translate(16 14) scale(.56) translate(-16 -14.5)" d="M16 27C9 22 2.5 17 2.5 9.8 2.5 5.4 5.9 2 10.2 2c2.5 0 4.6 1.2 5.8 3.1C17.2 3.2 19.3 2 21.8 2 26.1 2 29.5 5.4 29.5 9.8 29.5 17 23 22 16 27z" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/>` +
+    `<path d="M8.6 6.2c-2.2.5-3.6 2.4-3.4 4.7" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+  /* shield fixed on the bottom edge */
+  const shield = (metal, icon) => `<svg viewBox="0 0 44 50"><path d="M22 49C10 44 3 35 3 22V7.5L22 1.5l19 6V22c0 13-7 22-19 27z" fill="url(#${metal})" stroke="rgba(0,0,0,.75)" stroke-width="1.2"/>` +
+    `<path d="M22 43.5C12.8 39.4 8 32 8 22V11l14-4.3L36 11v11c0 10-4.8 17.4-14 21.5z" fill="#0b0c0e" stroke="rgba(255,255,255,.22)" stroke-width=".8"/>` +
+    `<use href="#${icon}" x="12" y="13" width="20" height="20" fill="none" stroke="url(#${metal})" stroke-width="2.3"/><path d="M8 9.4 22 5.2" stroke="rgba(255,255,255,.75)" stroke-width="1.2" stroke-linecap="round"/></svg>`;
+
+  /* turns any element with .rf-rim > .rf-in into a royal frame */
+  function decorate(root, t, size){
+    defs();
+    const kind = kindOf(t), tier = tierOf(t), T = TIER[tier];
+    root.classList.add('rf', 'rf-' + size, 'k-' + kind, 't-' + tier); root.dataset.kind = kind; root.dataset.tier = tier;
+    root.querySelectorAll(':scope > .rf-deco').forEach(n => n.remove());
+    const add = (cls, html) => { const s = document.createElement('span'); s.className = 'rf-deco ' + cls; s.setAttribute('aria-hidden', 'true'); s.innerHTML = html; root.appendChild(s); };
+    add('rf-wing l', wing(kind, tier)); add('rf-wing r', wing(kind, tier));
+    if (size !== 'chip'){
+      add('rf-heart top', heart(T.metal));
+      if (T.corners && (size === 'hero' || size === 'banner')) ['c1', 'c2', 'c3', 'c4'].forEach(c => add('rf-heart corner ' + c, heart(T.metal)));
+      const ic = t && t.icon && !/^(star|spark|stars)$/.test(t.icon) && document.getElementById('i-' + t.icon) ? 'i-' + t.icon : EMBLEM[kind];   // no decorative stars
+      add('rf-shield', shield(T.metal, ic));
+    }
+    return root;
+  }
+  function wire(el, t){
+    const lk = linkOf(t);
+    if (lk){ el.dataset.action = 'ranking-open'; el.dataset.value = JSON.stringify(lk); el.dataset.href = lk.url; }
+    else { el.dataset.action = 'title-open'; el.dataset.value = String(t && t.id != null ? t.id : ''); }
+  }
+  /* inline title (family members, rows, above messages) */
+  function chip(t, pick, opts = {}){
+    t = normalize(t); const b = document.createElement(opts.static ? 'span' : 'button'); if (!opts.static) b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(TIER[tierOf(t)].metal);
+    const tx = document.createElement('span'); tx.className = 'rf-txt'; tx.textContent = pick(t.label); tx.dir = 'auto';
+    inn.append(h, tx); rim.appendChild(inn); b.appendChild(rim); if (!opts.static) wire(b, t); return decorate(b, t, 'chip');
+  }
+  /* card (titles & achievements grid, ranking tiles) */
+  function card(t, pick, labels = {}){
+    t = normalize(t); const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim'; const inn = document.createElement('span'); inn.className = 'rf-in';
+    const kd = document.createElement('span'); kd.className = 'rf-kind'; kd.textContent = labels[kindOf(t)] || ''; if (kd.textContent) inn.appendChild(kd);
+    if (t.ranking && +t.ranking.position > 0){ const r = document.createElement('span'); r.className = 'rf-rank'; r.textContent = String(+t.ranking.position); r.dir = 'ltr'; inn.appendChild(r); }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; inn.appendChild(tx);
+    const meta = t.date || t.year; if (meta){ const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); inn.appendChild(m); }
+    rim.appendChild(inn); b.appendChild(rim); wire(b, t); return decorate(b, t, 'card');
+  }
+  /* BANNER — the one way titles are listed anywhere in the app: full width, large, one per line (never side by side).
+     opts.holder = { name, photo } shows who holds it (family members, notable people) · opts.rank overrides the shown number */
+  /* banner — the ONE royal title card used wherever titles are listed.
+     Layout (RTL): [photo / logo at the far right] [full name] → [title directly under the name]
+     Bottom edge: date · royal shield in the middle · hearts. Nothing is invented: a missing field is simply not shown.
+     opts.holder = { name, photo, initials, note, node } (node = trusted element shown when there is no photo, e.g. an entity-type icon)
+     t.holder is used when the data itself carries the holder. */
+  const NS = 'http://www.w3.org/2000/svg';
+  function initialsOf(n){ return String(n || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join(''); }
+  function safeSrc(u){
+    if (typeof u !== 'string' || !u) return '';
+    if (/^(data:image\/|blob:)/i.test(u)) return u;
+    try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+  }
+  function banner(t, pick, labels = {}, opts = {}){
+    t = normalize(t); const tier = tierOf(t), T = TIER[tier];
+    const b = document.createElement('button'); b.type = 'button';
+    const rim = document.createElement('span'); rim.className = 'rf-rim';
+    const inn = document.createElement('span'); inn.className = 'rf-in';
+    const main = document.createElement('span'); main.className = 'rf-main';
+    const hd = opts.holder || t.holder || null;
+    const hName = hd ? pick(hd.name) : '';
+    // photo / logo — far right (inline-start in Arabic)
+    const av = document.createElement('span'); av.className = 'rf-av';
+    const ph = document.createElement('span'); ph.className = 'rf-ph';
+    const src = hd ? safeSrc(hd.photo || hd.logo) : '';
+    if (src){ const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
+    else if (hd && hd.node instanceof Node){ ph.appendChild(hd.node); }
+    else if (hName || (hd && hd.initials)){ const s = document.createElement('span'); s.className = 'rf-ini'; s.textContent = (hd && hd.initials) || initialsOf(hName); ph.appendChild(s); }
+    else { ph.classList.add('is-emblem'); ph.innerHTML = '<svg aria-hidden="true"><use href="#' + EMBLEM[kindOf(t)] + '"/></svg>'; }
+    av.appendChild(ph);
+    if (hd && hd.verified){ const v = document.createElement('i'); v.className = 'rf-ver'; v.setAttribute('aria-hidden', 'true'); v.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>'; av.appendChild(v); }
+    const pos = opts.rank != null ? opts.rank : (t.ranking && +t.ranking.position > 0 ? +t.ranking.position : (t.rank != null ? t.rank : null));
+    if (pos != null && pos !== ''){ const r = document.createElement('span'); r.className = 'rf-pos'; r.dir = 'ltr'; r.textContent = '#' + String(pos); av.appendChild(r); }
+    main.appendChild(av);
+    // name, then the title directly under it
+    const body = document.createElement('span'); body.className = 'rf-body';
+    const kd = labels[kindOf(t)], note = hd && pick(hd.note);
+    if (kd || note){ const k = document.createElement('span'); k.className = 'rf-kind'; if (kd) k.append(kd);   // top line: title type · relation
+      if (note){ const n = document.createElement('span'); n.className = 'rf-note'; n.dir = 'auto'; n.textContent = note; if (kd){ const d = document.createElement('i'); d.className = 'rf-dot'; d.setAttribute('aria-hidden', 'true'); d.textContent = '·'; k.appendChild(d); } k.appendChild(n); } body.appendChild(k); }
+    if (hName){
+      const nr = document.createElement('span'); nr.className = 'rf-name';
+      const nm = document.createElement('span'); nm.className = 'rf-holder'; nm.dir = 'auto'; nm.textContent = hName; nr.appendChild(nm);
+      body.appendChild(nr);
+    }
+    const tx = document.createElement('span'); tx.className = 'rf-label'; tx.textContent = pick(t.label); tx.dir = 'auto'; body.appendChild(tx);
+    main.appendChild(body); inn.appendChild(main);
+    // bottom edge: date · (shield) · hearts
+    const foot = document.createElement('span'); foot.className = 'rf-foot';
+    const dt = document.createElement('span'); dt.className = 'rf-date';
+    const meta = opts.meta != null ? opts.meta : (t.date || t.year);
+    if (meta){ const cal = document.createElementNS(NS, 'svg'); cal.setAttribute('aria-hidden', 'true'); cal.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>'; const m = document.createElement('bdi'); m.className = 'rf-meta'; m.textContent = String(meta); dt.append(cal, m); }
+    const lk = document.createElement('span'); lk.className = 'rf-likes';
+    const hv = t.hearts != null ? t.hearts : (opts.hearts != null ? opts.hearts : null);
+    if (hv != null && hv !== '' && isFinite(+hv)){ const h = document.createElement('span'); h.className = 'rf-hi'; h.setAttribute('aria-hidden', 'true'); h.innerHTML = heart(T.metal); const n = t.id != null ? hearts.counter(t.id, +hv, t.liked) : Object.assign(document.createElement('bdi'), { className:'rf-meta', textContent: hearts.format(+hv) }); lk.append(h, n); }
+    foot.append(dt, lk); inn.appendChild(foot);
+    rim.appendChild(inn); b.appendChild(rim);
+    b.setAttribute('aria-label', [hName, pick(t.label), pos != null && pos !== '' ? '#' + pos : ''].filter(Boolean).join(' — '));
+    wire(b, t); return decorate(b, t, 'banner');
+  }
+  /* meta — the title's own DATE (obtained / approved) and its HEARTS, shown with «rank | title» everywhere a title appears.
+     t.date | t.year · t.hearts / t.liked (keyed by t.id — the one shared counter). Missing data is simply not shown (never invented).
+     opts: { holderId, holderType, size:'sm', label, readOnly } → returns null when there is nothing to show */
+  function meta(t, opts = {}){
+    if (!t) return null;
+    const w = document.createElement('span'); w.className = 'rf-tmeta';
+    const dv = t.date != null && t.date !== '' ? t.date : t.year;
+    if (dv != null && dv !== ''){ const d = document.createElement('span'); d.className = 'rf-tdate';
+      const cal = document.createElementNS(NS, 'svg'); cal.setAttribute('viewBox', '0 0 24 24'); cal.setAttribute('aria-hidden', 'true'); cal.innerHTML = '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+      const b = document.createElement('bdi'); b.textContent = String(dv); d.append(cal, b); w.appendChild(d); }
+    if (t.id != null){ w.appendChild(opts.readOnly ? hearts.counter(t.id, t.hearts, t.liked) : hearts.button(t.id, { count: t.hearts, liked: t.liked, holderId: opts.holderId, holderType: opts.holderType, size: opts.size, label: opts.label })); }
+    else if (t.hearts != null && t.hearts !== '' && isFinite(+t.hearts)){ const c = document.createElement('bdi'); c.className = 'rf-tcount'; c.textContent = '♥ ' + hearts.format(+t.hearts); w.appendChild(c); }
+    return w.childNodes.length ? w : null;
+  }
+  /* ===== identity — THE unified title component (rankings tables · messages · reels · any screen) =====
+     o = { name, photo, initials, medal:'crown',            → the photo (right, overlapping) or a crown medallion
+           title:{ id, label, tier, kind, date, hearts, liked, ranking:{position} } | titles:[…] (several → switcher),
+           index, holderId, holderType, pick, extra:Node,    → extra content inside the frame (e.g. a message preview)
+           photoNode:Node (shown when there is no photo), onBuild(root) (caller hook),
+           photoAttrs, nameAttrs, frameAttrs, labels:{ hearts, more, rank } }
+     layout: full name OUTSIDE on the top edge · «rank | title» on one line inside · date + hearts ON the bottom edge.
+     Only real data is shown: no rank / date / hearts are invented. */
+  const SAFE_IMG = /^(https:\/\/|data:image\/|blob:)/i;
+  function setAttrs(n, a){ if (n && a) for (const k in a){ if (a[k] == null) continue; if (k.startsWith('data-')) n.dataset[k.slice(5).replace(/-([a-z])/g, (m, c) => c.toUpperCase())] = String(a[k]); else n.setAttribute(k, String(a[k])); } }
+  function identity(o = {}){
+    const pk = o.pick || ((v) => v == null ? '' : typeof v === 'object' ? (v[(document.documentElement.lang || 'ar').slice(0, 2)] || v.ar || v.en || '') : String(v));
+    const list = (Array.isArray(o.titles) ? o.titles : [o.title]).filter(x => x && pk(x.label).trim());
+    const idx = Math.min(Math.max(0, o.index | 0), Math.max(0, list.length - 1)), tt = list[idx] || null;
+    const tier = tt ? tierOf(tt) : (o.tier || 'silver');
+    const root = document.createElement('div'); root.className = 'tid t-' + tier + (tt ? '' : ' no-title') + (o.medal ? ' is-medal' : '');
+    const mk = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+    // name: outside, standing on the frame's top edge
+    const top = mk('div', 'tid-top'), nm = mk(o.nameAttrs ? 'button' : 'span', 'tid-name', pk(o.name)); if (o.nameAttrs) nm.type = 'button'; nm.dir = 'auto'; setAttrs(nm, o.nameAttrs);
+    if (pk(o.name)) top.appendChild(nm);
+    // the frame (the title system's metal rim + ornaments by tier)
+    const fr = mk('div', 'tid-fr'), rim = mk('span', 'rf-rim'), inn = mk('span', 'rf-in'); setAttrs(fr, o.frameAttrs);
+    if (tt){
+      const line = mk('span', 'tid-line'), rp = o.rank != null ? Number(o.rank) : (tt.ranking ? Number(tt.ranking.position) : NaN);
+      if (Number.isInteger(rp) && rp > 0){ const n = mk('span', 'tid-pos', String(rp)); n.dir = 'ltr'; if (o.labels && o.labels.rank) n.setAttribute('aria-label', o.labels.rank.replace('{n}', rp)); line.append(n, mk('span', 'tid-sep')); }
+      const tx = mk('span', 'tid-txt', pk(tt.label)); tx.dir = 'auto'; line.appendChild(tx); inn.appendChild(line);
+    }
+    if (o.extra) inn.appendChild(o.extra);
+    rim.appendChild(inn); fr.appendChild(rim);
+    if (tt){ decorate(fr, tt, 'banner'); fr.classList.remove('rf-banner'); }
+    // photo (or medallion) on the RIGHT, its lower half inside the frame, held by a metal cradle
+    const cup = mk('span', 'tid-cup'); cup.setAttribute('aria-hidden', 'true'); cup.appendChild(mk('i')); fr.appendChild(cup);
+    const av = mk(o.photoAttrs ? 'button' : 'span', 'tid-av'); if (o.photoAttrs) av.type = 'button'; setAttrs(av, o.photoAttrs);
+    const ph = mk('span');
+    if (o.medal){ ph.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/><path d="M5 19h14"/></svg>'; }
+    else if (o.photoNode instanceof Node && !(o.photo && SAFE_IMG.test(String(o.photo)))) ph.appendChild(o.photoNode.cloneNode(true));   // e.g. an entity icon
+    else if (o.photo && SAFE_IMG.test(String(o.photo))){ const im = mk('img'); im.src = o.photo; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; ph.appendChild(im); }
+    else ph.textContent = o.initials || initialsOf(pk(o.name));
+    av.appendChild(ph); fr.appendChild(av);
+    // ON the bottom edge: the title's date · its hearts (+ switcher when the holder has several titles)
+    if (tt){
+      const foot = mk('span', 'tid-foot'), m = meta(tt, { holderId: o.holderId, holderType: o.holderType, size: 'sm', label: o.labels && o.labels.hearts });
+      if (m) foot.appendChild(m);
+      if (list.length > 1){
+        const b = mk('button', 'tid-more'); b.type = 'button'; b.dir = 'ltr'; b.textContent = (idx + 1) + '/' + list.length + ' ›';
+        b.setAttribute('aria-label', ((o.labels && o.labels.more) || 'Next title') + ' (' + (idx + 1) + '/' + list.length + ')');
+        b.addEventListener('pointerdown', e => e.stopPropagation());
+        b.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); const nx = identity({ ...o, index: (idx + 1) % list.length }); root.replaceWith(nx); const f = nx.querySelector('.tid-more'); if (f) f.focus({ preventScroll: true }); });
+        foot.appendChild(b);
+      }
+      if (foot.childNodes.length) fr.appendChild(foot); else root.classList.add('no-foot');
+    }
+    root.append(top, fr);
+    if (typeof o.onBuild === 'function') o.onBuild(root);   // caller hook (also after the title switcher rebuilds the card)
+    return root;
+  }
+
+  /* stack: vertical list of banners (helper for any screen) */
+  function stack(list, pick, labels, optsFn){ const s = document.createElement('div'); s.className = 'rf-stack'; (list || []).forEach((t, i) => s.appendChild(banner(t, pick, labels, optsFn ? optsFn(t, i) : {}))); return s; }
+  /* ==========================================================
+     TITLE HEARTS — one counter per title, wherever the title appears (rankings · chats · comments · profiles · cities…)
+     · keyed by the title's ORIGINAL id (never a per-screen copy)  · the user's own like is a single on/off → no double counting
+     · every visible counter/button of the same title updates together, also in other open screens (BroadcastChannel)
+     · optimistic toggle, rolled back if the app reports a failure or the phone is offline
+     · completely separate from table hearts, post hearts, comment hearts and message reactions
+     App side:  ALRLTitles.hearts.update({ [titleId]: { count, liked } })        ← authoritative values from the server
+                window.ALRL_TITLE_HEARTS_ACTIONS.toggle({ titleId, holderId, holderType, liked }) → may return a Promise (reject = failure)
+                (no handler → DOM event "alrl:title-heart" { titleId, holderId, holderType, liked }; then call hearts.confirm / hearts.fail)
+     ========================================================== */
+  const hearts = (() => {
+    const M = new Map();                                    // id → { count, liked, pending }
+    const SKEY = 'alrl.titleHearts';
+    let bc = null; try { bc = new BroadcastChannel('alrl-title-hearts'); } catch (e) {}
+    const session = (() => { try { return JSON.parse(localStorage.getItem(SKEY) || '{}'); } catch (e) { return {}; } })();
+    const saveSession = (id, r) => { try { session[id] = { count: r.count, liked: r.liked }; localStorage.setItem(SKEY, JSON.stringify(session)); } catch (e) {} };
+    const fmt = (n) => new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-US' : 'ar-EG-u-nu-latn', { notation: 'compact', maximumFractionDigits: 1 }).format(n);
+    const key = (id) => String(id);
+    function get(id){ return M.get(key(id)) || null; }
+    /* seed from screen data — the latest value seen in this session wins over older screen data, the server's update() wins over both */
+    function seed(id, count, liked){
+      if (id == null) return; id = key(id);
+      if (M.has(id)) return M.get(id);
+      const c = Number(count); const r = session[id] ? { ...session[id], pending: false } : { count: isFinite(c) && c >= 0 ? c : 0, liked: !!liked, pending: false };
+      M.set(id, r); return r;
+    }
+    function paint(id){
+      const r = M.get(id); if (!r) return;
+      const sel = '[data-th="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]';
+      document.querySelectorAll(sel).forEach(n => {
+        const c = n.querySelector('.th-n') || (n.classList.contains('th-n') ? n : null); if (c) c.textContent = fmt(r.count);
+        if (n.classList.contains('th-btn')){ n.setAttribute('aria-pressed', String(r.liked)); n.toggleAttribute('aria-busy', !!r.pending); }
+      });
+    }
+    function set(id, patch, from){
+      id = key(id); const r = { ...(M.get(id) || { count: 0, liked: false, pending: false }), ...patch };
+      r.count = Math.max(0, Number(r.count) || 0); M.set(id, r); paint(id); saveSession(id, r);
+      if (from !== 'remote' && bc) try { bc.postMessage({ id, count: r.count, liked: r.liked }); } catch (e) {}
+    }
+    if (bc) bc.onmessage = (e) => { const d = e.data || {}; if (d.id != null) set(d.id, { count: d.count, liked: d.liked, pending: false }, 'remote'); };
+    function update(map){ Object.keys(map || {}).forEach(id => { const v = map[id] || {}; set(id, { count: v.count, liked: !!v.liked, pending: false }); }); }
+    function confirm(id, v){ set(id, { ...(v || {}), pending: false }); }
+    function fail(id){ const r = M.get(key(id)); if (r && r.prev) set(id, { count: r.prev.count, liked: r.prev.liked, pending: false, prev: null }); flash(id); }
+    function flash(id){ document.querySelectorAll('.th-btn[data-th="' + key(id) + '"]').forEach(b => { b.classList.remove('th-err'); void b.offsetWidth; b.classList.add('th-err'); }); }
+    function toggle(id, meta = {}){
+      id = key(id); const r = M.get(id) || seed(id, 0, false);
+      if (r.pending) return;                                                     // one action at a time per title
+      if (navigator.onLine === false){ flash(id); return; }                      // no connection: nothing changes, the button shakes
+      const liked = !r.liked, prev = { count: r.count, liked: r.liked };
+      set(id, { liked, count: r.count + (liked ? 1 : -1), pending: true, prev });
+      const detail = { titleId: id, holderId: meta.holderId ?? null, holderType: meta.holderType ?? null, liked };
+      const h = window.ALRL_TITLE_HEARTS_ACTIONS;
+      if (h && typeof h.toggle === 'function'){
+        let out; try { out = h.toggle(detail); } catch (e) { return fail(id); }
+        if (out && typeof out.then === 'function') out.then(v => confirm(id, v && typeof v === 'object' ? v : null), () => fail(id));
+        else confirm(id, null);
+      } else {
+        document.dispatchEvent(new CustomEvent('alrl:title-heart', { detail }));
+        setTimeout(() => { const x = M.get(id); if (x && x.pending) confirm(id, null); }, 4000);   // app did not answer: keep the user's choice
+      }
+    }
+    /* the heart button — its own tap zone (never opens a profile, never triggers the card underneath) */
+    function button(id, opts = {}){
+      if (id == null) return null;
+      const r = seed(id, opts.count, opts.liked);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'th-btn' + (opts.size ? ' th-' + opts.size : ''); b.dataset.th = key(id);
+      b.setAttribute('aria-label', opts.label || (document.documentElement.lang === 'en' ? 'Title hearts' : 'قلوب اللقب'));
+      b.setAttribute('aria-pressed', String(r.liked));
+      b.innerHTML = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-8.5-5.3-10.3-10.4C.4 6.9 2.7 2.5 7 2.5c2.3 0 3.9 1.2 5 2.8 1.1-1.6 2.7-2.8 5-2.8 4.3 0 6.6 4.4 5.3 8.1C20.5 15.7 12 21 12 21z"/></svg>';
+      const n = document.createElement('bdi'); n.className = 'th-n'; n.textContent = fmt(r.count); b.appendChild(n);
+      const stop = (e) => { e.stopPropagation(); };
+      b.addEventListener('pointerdown', stop); b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); toggle(id, { holderId: opts.holderId, holderType: opts.holderType }); });
+      b.addEventListener('animationend', () => b.classList.remove('th-err'));
+      return b;
+    }
+    /* a read-only live counter (for places where the title itself is a button) */
+    function counter(id, count, liked){ const r = seed(id, count, liked); const s = document.createElement('bdi'); s.className = 'th-n rf-meta'; s.dataset.th = key(id); s.textContent = fmt(r.count); return s; }
+    return { seed, get, update, confirm, fail, toggle, button, counter, format: fmt };
+  })();
+  return { normalize, dedupe, cleanText, linkOf, defs, decorate, chip, card, banner, stack, meta, identity, wire, heart, kindOf, tierOf, initialsOf, hearts, KINDS: Object.keys(STYLE) };
+})();
+/* @end shared titles.js */
+</script>
+<script>
+/* ==========================================================
+   AL RED LINE — Reels viewer controller (UI only)
+   Data:     window.ALRL_REELS_FEED.update({ reels:[...], reelsAppend:[...], tab, loading, end, user })
+   Actions:  window.ALRL_REELS_ACTIONS[action](value)  or DOM event "alrl:reels-action"
+   Player:   window.ALRL_REELS_PLAYER.attach(video, src)  (optional, e.g. for HLS)
+   ========================================================== */
+{
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch {} } };
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LOW = REDUCE || (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
+const CONFIG = Object.assign({
+  /* feed tabs as shown in the app; the app can pass the full list via ALRL_REELS_FEED_CONFIG.tabs */
+  tabs: [
+    { id:'foryou',    ar:'For You · لك', en:'For You' },
+    { id:'following', ar:'المتابَعون',    en:'Following' },
+    { id:'trending',  ar:'الرائجة',      en:'Trending' },
+    { id:'latest',    ar:'الأحدث',       en:'Latest' }
+  ],
+  /* video types for search: reel.category / reel.categories carry the id; k = words that also identify the type in a video's own text and hashtags */
+  categories: [
+    { id:'sports',        ar:'رياضة',  en:'Sports',        k:['رياضه','رياضي','كره','قدم','دوري','هدف','ملعب','مباراه','football','soccer','sport','sports','basketball','goal'] },
+    { id:'gaming',        ar:'ألعاب',  en:'Gaming',        k:['العاب','لعبه','قيمنق','game','games','gaming','gamer','esports','ps5','pubg'] },
+    { id:'education',     ar:'تعليم',  en:'Education',     k:['تعليم','تعليمي','درس','شرح','تعلم','علوم','بحث','جامعه','education','learn','lesson','study','science'] },
+    { id:'entertainment', ar:'ترفيه',  en:'Entertainment', k:['ترفيه','كوميدي','ضحك','مضحك','تحدي','entertainment','comedy','fun','funny','challenge'] },
+    { id:'news',          ar:'أخبار',  en:'News',          k:['اخبار','خبر','عاجل','news','breaking'] },
+    { id:'tech',          ar:'تقنية',  en:'Tech',          k:['تقنيه','تكنولوجيا','برمجه','ذكاء','اصطناعي','tech','technology','ai','code','coding','programming'] },
+    { id:'music',         ar:'موسيقى', en:'Music',         k:['موسيقى','اغنيه','غناء','music','song'] },
+    { id:'travel',        ar:'سفر',    en:'Travel',        k:['سفر','سياحه','رحله','travel','trip','tourism'] }
+  ]
+}, window.ALRL_REELS_FEED_CONFIG || {});
+
+const I18N = {
+  ar: { doc_title:'AL RED LINE — RED LINE REELS', lang_btn:'EN', a_menu:'القائمة', a_globe:'العالم', a_notif:'الإشعارات', a_profile:'ملفي',
+    a_view:'طريقة العرض', a_home:'العودة إلى الشاشة الرئيسية', a_search:'البحث في الفيديوهات', a_close:'إغلاق البحث والعودة للريلز', a_clear:'مسح النص', search_ph:'ابحث عن فيديو، شخص، كلمة أو #وسم…', cat_all:'الكل', s_hint:'اكتب كلمة أو اختر نوعاً لعرض الفيديوهات', s_none:'لا توجد فيديوهات مطابقة', s_count:'{n} نتيجة', s_open:'فتح الفيديو', more_titles:'اللقب التالي', a_follow:'متابعة', a_follow_n:'متابعة {n}', a_follow_err:'تعذّرت المتابعة، حاول مرة أخرى', a_offline:'لا يوجد اتصال بالإنترنت', v_title:'لقب الفيديو', rank_n:'المركز {n}', title_hearts:'قلوب اللقب', a_author:'صاحب الفيديو', a_list:'عرض كقائمة', a_reels:'عرض الريلز', post:'نشر',
+    like:'إعجاب', comment:'تعليق', share:'مشاركة', save:'حفظ', sound_on:'كتم الصوت', sound_off:'تشغيل الصوت', more:'المزيد', play:'تشغيل', pause:'إيقاف',
+    views:'{n} مشاهدة', empty:'لا توجد ريلز في هذا القسم بعد.',
+    t_home:'الرئيسية', t_rankings:'التصنيفات', t_reels:'ريلز', t_messages:'الرسائل', t_profile:'ملفي', t_menu:'القائمة', t_notif:'الإشعارات', t_publish:'نشر' },
+  en: { doc_title:'AL RED LINE — RED LINE REELS', lang_btn:'عربي', a_menu:'Menu', a_globe:'World', a_notif:'Notifications', a_profile:'My profile',
+    a_view:'View mode', a_home:'Back to home', a_search:'Search videos', a_close:'Close search and back to Reels', a_clear:'Clear', search_ph:'Search a video, person, word or #hashtag…', cat_all:'All', s_hint:'Type a word or pick a type to see videos', s_none:'No matching videos', s_count:'{n} results', s_open:'Open video', more_titles:'Next title', a_follow:'Follow', a_follow_n:'Follow {n}', a_follow_err:'Could not follow, try again', a_offline:'No internet connection', v_title:'Video title', rank_n:'Rank {n}', title_hearts:'Title hearts', a_author:'Video author', a_list:'List view', a_reels:'Reels view', post:'Post',
+    like:'Like', comment:'Comment', share:'Share', save:'Save', sound_on:'Mute', sound_off:'Unmute', more:'More', play:'Play', pause:'Pause',
+    views:'{n} views', empty:'No reels in this section yet.',
+    t_home:'Home', t_rankings:'Rankings', t_reels:'Reels', t_messages:'Messages', t_profile:'Profile', t_menu:'Menu', t_notif:'Notifications', t_publish:'Publish' }
+};
+let lang = store.get('alrl.lang') === 'en' ? 'en' : 'ar';
+const t = (k, v) => { let s = (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k; if (v) for (const x in v) s = s.replace('{' + x + '}', v[x]); return s; };
+const nf = (n, compact) => new Intl.NumberFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', compact ? { notation:'compact', maximumFractionDigits:1 } : {}).format(Number(n) || 0);
+const announce = (m) => { const l = $('#live'); l.textContent = ''; requestAnimationFrame(() => { l.textContent = m; }); };
+
+/* ---------- State ---------- */
+const data = { reels:[], tab: CONFIG.tabs[0] && CONFIG.tabs[0].id, loading:false, end:false, view:'reels', muted:true, user:{} };
+
+function act(action, value){
+  const h = window.ALRL_REELS_ACTIONS || {};
+  if (typeof h[action] === 'function'){ try { h[action](value); } catch (e){ console.error('[ALRL reels]', action, e); } return; }
+  document.dispatchEvent(new CustomEvent('alrl:reels-action', { detail:{ action, value } }));
+}
+function safeUrl(u, kind){
+  if (typeof u !== 'string' || !u) return '';
+  if (kind === 'image' && /^data:image\//i.test(u)) return u;
+  if (kind === 'video' && /^data:video\//i.test(u)) return u;
+  if (/^blob:/i.test(u)) return u;
+  try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; }
+}
+const use = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#${id}"/></svg>`;
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function rb(action, id, icon, label, count, pressed){
+  const b = el('button', 'ra'); b.type = 'button'; b.dataset.action = action; b.dataset.value = id; b.setAttribute('aria-label', label);
+  if (pressed != null) b.setAttribute('aria-pressed', String(!!pressed));
+  b.innerHTML = `<span class="ico">${use(icon)}</span>`;
+  if (count !== undefined) b.appendChild(el('span', count === null ? 'l' : 'n', count === null ? label : nf(count, true)));
+  return b;
+}
+
+/* ---------- Approved titles (personal + video) — only real, approved data; nothing shown otherwise ---------- */
+const pickL = (v) => v == null ? '' : typeof v === 'object' ? (v[lang] || v.ar || v.en || '') : String(v);
+function approved(tt){
+  if (!tt) return null;
+  if (typeof tt === 'string') tt = { label: tt };
+  if (!pickL(tt.label).trim()) return null;
+  if (tt.approved === false || (tt.status && tt.status !== 'approved')) return null;
+  return tt;
+}
+const rankOf = (tt) => { const n = tt && tt.ranking ? Number(tt.ranking.position) : NaN; return Number.isInteger(n) && n > 0 ? n : null; };
+/* the video's own title: reel.title (legacy: reel.badge, the achievement text the app already sends) */
+/* the VIDEO's own titles = its achievements in the video rankings (ALRLVideoRankings: criterion × place × period), keyed by the video id.
+   reel.titles = [...] (several achievements, best first) · reel.title (one) · reel.badge (legacy text). Never the author's titles. */
+const videoTitles = (r) => { const list = Array.isArray(r.titles) && r.titles.length ? r.titles : [r.title || (r.badge ? { label: r.badge, tier: 'gold' } : null)]; return list.map(approved).filter(Boolean); };
+const videoTitle = (r) => videoTitles(r)[0] || null;
+const authorTitle = (r) => approved((r.author || {}).title);
+function photoInto(host, a){
+  host.replaceChildren(); const src = safeUrl(a.photo, 'image');
+  if (src){ const im = el('img'); im.src = src; im.alt = ''; im.decoding = 'async'; host.appendChild(im); } else host.textContent = a.initials || (a.name || '').trim().slice(0, 2);
+}
+
+/* ---------- Follow state (the app's real follow system decides; this only reflects it) ---------- */
+const follows = new Map();                                   // authorId → true | 'pending'   (absent = use the data's author.following)
+const authorIdOf = (a) => a && (a.id ?? a.userId) != null ? String(a.id ?? a.userId) : null;
+function isFollowing(a){ const id = authorIdOf(a); if (!id) return true; const v = follows.get(id); return v === true || (v === undefined && !!a.following); }
+const isMe = (a) => !!a && (a.isMe === true || (data.user.id != null && authorIdOf(a) === String(data.user.id)));
+function setFollowing(id, on){
+  id = String(id); if (on) follows.set(id, true); else follows.delete(id);
+  data.reels.forEach(r => { if (authorIdOf(r.author) === id) r.author.following = !!on; });
+  refreshIds(id);
+}
+function follow(btn){
+  const id = btn.dataset.follow, reelId = btn.dataset.reel || ''; if (!id || follows.get(id) === 'pending') return;
+  if (navigator.onLine === false){ shake(btn); return toast(t('a_offline')); }
+  follows.set(id, 'pending'); refreshIds(id);
+  const done = (ok) => { clearTimeout(timer); if (follows.get(id) !== 'pending') return;
+    if (ok){ setFollowing(id, true); }                                   // success → the (+) disappears, for every video of this author
+    else { follows.delete(id); refreshIds(id); const b = $(`.reel[data-id="${CSS.escape(reelId)}"] .aid-follow`) || $('.aid-follow'); if (b) shake(b); toast(t('a_follow_err')); } };
+  const timer = setTimeout(() => done(false), 12000);                  // no answer from the app → back to (+)
+  const h = (window.ALRL_REELS_ACTIONS || {}).follow, value = { authorId: id, reelId };
+  if (typeof h === 'function'){ let res; try { res = h(value); } catch (e){ return done(false); }
+    Promise.resolve(res).then(r => done(r !== false), () => done(false)); }
+  else document.dispatchEvent(new CustomEvent('alrl:reels-action', { detail:{ action:'follow', value } }));   // app answers with ALRL_REELS_FEED.setFollowing(id, true|false)
+  followWait.set(id, done);
+}
+const followWait = new Map();
+function shake(n){ n.classList.remove('th-err'); void n.offsetWidth; n.classList.add('th-err'); }
+function toast(msg){ $$('.r-toast').forEach(x => x.remove()); const n = el('div', 'r-toast', msg); n.setAttribute('role', 'status'); document.body.appendChild(n); setTimeout(() => n.remove(), 2000); }
+
+/* ---------- Publisher identity region (inside each reel, above its video) ----------
+   photo always at the far RIGHT (start side) · full name beside it · approved title(s) in the app's unified title card · follow (+) under the photo */
+const authorTitles = (r) => { const a = r.author || {}; const list = Array.isArray(a.titles) && a.titles.length ? a.titles : [a.title]; return list.map(approved).filter(Boolean); };
+const reelById = (id) => data.reels.find(r => String(r.id) === String(id)) || searchPool.get(String(id));
+function followBtn(a, reelId){
+  const aid = authorIdOf(a); if (!aid || isMe(a) || isFollowing(a)) return null;            // (+) only when the user does NOT follow this author yet
+  const f = el('button', 'aid-follow'); f.type = 'button'; f.dataset.follow = aid; f.dataset.reel = reelId; f.innerHTML = use('i-plus');
+  f.setAttribute('aria-label', t('a_follow_n', { n: a.name || '' }));
+  if (follows.get(aid) === 'pending'){ f.disabled = true; f.setAttribute('aria-busy', 'true'); }
+  return f;
+}
+function idRegion(r){
+  const id = String(r.id ?? ''), a = r.author || {}, list = authorTitles(r), reg = el('div', 'r-id');
+  const go = { 'data-action': 'reel-author', 'data-value': id };
+  if (list.length){
+    reg.classList.add('has-title');
+    reg.appendChild(ALRLTitles.identity({ name: a.name || a.handle || '', photo: safeUrl(a.photo, 'image'), initials: a.initials, titles: list, pick: pickL,
+      holderId: authorIdOf(a), holderType: 'person', photoAttrs: { ...go, 'aria-label': t('a_author') + ': ' + (a.name || '') }, nameAttrs: go,
+      labels: { hearts: t('title_hearts'), more: t('more_titles'), rank: t('rank_n', { n: '{n}' }) },
+      onBuild: (root) => { const f = followBtn(a, id); if (f){ f.classList.add('on-tid'); root.querySelector('.tid-fr').appendChild(f); } } }));
+  } else {                                                                                   // no title → photo + name, no empty frame
+    const w = el('div', 'aid plain'), ph = el('div', 'aid-ph');
+    const av = el('button', 'aid-av'); av.type = 'button'; av.dataset.action = 'reel-author'; av.dataset.value = id; av.setAttribute('aria-label', t('a_author') + ': ' + (a.name || ''));
+    const avi = el('span'); photoInto(avi, a); av.appendChild(avi); ph.appendChild(av);
+    const f = followBtn(a, id); if (f) ph.appendChild(f);
+    const nm = el('button', 'aid-name', a.name || a.handle || ''); nm.type = 'button'; nm.dir = 'auto'; nm.dataset.action = 'reel-author'; nm.dataset.value = id;
+    w.append(ph, nm); reg.appendChild(w);
+  }
+  return reg;
+}
+/* the VIDEO's own title region (below its video) — same unified card, crown medallion instead of a photo */
+function vtRegion(r, vt){
+  const reg = el('div', 'r-vt'), list = videoTitles(r);
+  reg.appendChild(ALRLTitles.identity({ name: t('v_title'), medal: 'crown', titles: list.length ? list : [vt], pick: pickL, holderId: String(r.id ?? ''), holderType: 'video',
+    labels: { hearts: t('title_hearts'), more: t('more_titles'), rank: t('rank_n', { n: '{n}' }) } }));   // several achievements → the «1/N ›» switcher
+  return reg;
+}
+function refreshIds(aid){                                                                  // follow state changed → rebuild that author's identity regions
+  $$('.reel').forEach(c => { const r = reelById(c.dataset.id); if (!r || (aid && authorIdOf(r.author) !== aid)) return; const old = $('.r-id', c); if (old) old.replaceWith(idRegion(r)); });
+}
+
+/* ---------- VIDEO SEARCH — on the real reel data (+ the app's server results when it answers 'reels-search') ----------
+   matches: video name / caption / description · hashtags · keywords · type (category) · author name · titles · sound */
+let searchOpen = false, searchCat = 'all', searchRemote = { key: '', list: [] };
+const searchPool = new Map();                                                     // reels that came only from the server's search results
+const norm = (v) => String(v ?? '').toLowerCase().normalize('NFKD')
+  .replace(/[ً-ٰٟـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+  .replace(/[#_@]/g, ' ').replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+const allText = (v) => v == null ? '' : Array.isArray(v) ? v.map(allText).join(' ') : typeof v === 'object' ? Object.values(v).map(allText).join(' ') : String(v);
+const tagsOf = (r) => Array.isArray(r.hashtags) ? r.hashtags : String(r.hashtags || '').split(/\s+/).filter(Boolean);
+const catList = () => (Array.isArray(data.categories) && data.categories.length ? data.categories : CONFIG.categories) || [];
+function catsOf(r, hay){                                                          // the video's types: its own category field, else the type words in its own text
+  const out = new Set(), own = [].concat(r.category ?? [], r.categories ?? []).map(norm).filter(Boolean);
+  for (const c of catList()){
+    const names = [c.id, c.ar, c.en].map(norm);
+    if (own.some(o => names.includes(o))) { out.add(c.id); continue; }
+    if (!own.length && (c.k || []).some(k => (' ' + hay + ' ').includes(' ' + norm(k)))) out.add(c.id);
+  }
+  return out;
+}
+function hayOf(r){
+  const a = r.author || {};
+  return norm([r.name, r.caption, r.headline, videoTitles(r).map(x => allText(x.label)).join(' '), r.description, tagsOf(r).join(' '), allText(r.keywords),
+    allText(r.category), allText(r.categories), a.name, a.handle, authorTitles(r).map(x => allText(x.label)).join(' '), r.sound].filter(Boolean).join(' '));
+}
+function runSearch(){
+  const q = norm($('#searchInput').value), tokens = q ? q.split(' ') : [];
+  const pool = data.reels.concat(searchRemote.list.filter(r => !data.reels.some(x => String(x.id) === String(r.id))));
+  const out = [];
+  pool.forEach((r, i) => {
+    const hay = hayOf(r);
+    if (searchCat !== 'all' && !catsOf(r, hay).has(searchCat)) return;
+    if (tokens.length && !tokens.every(tk => hay.includes(tk))) return;
+    const head = norm([r.name, r.caption, r.description, tagsOf(r).join(' ')].join(' '));
+    out.push({ r, score: tokens.reduce((n, tk) => n + (head.includes(tk) ? 2 : 1), 0), i });
+  });
+  out.sort((x, y) => y.score - x.score || x.i - y.i);
+  renderResults(out.map(x => x.r), !!tokens.length || searchCat !== 'all');
+}
+function renderResults(list, active){
+  const host = $('#searchList'); host.replaceChildren();
+  $('#searchCount').textContent = active ? (list.length ? t('s_count', { n: nf(list.length) }) : '') : '';
+  if (!active){ host.appendChild(el('p', 'rs-empty', t('s_hint'))); return; }
+  if (!list.length){ host.appendChild(el('p', 'rs-empty', t('s_none'))); return; }
+  const cats = catList();
+  list.forEach(r => {
+    const id = String(r.id ?? ''), a = r.author || {}, vt = videoTitle(r);
+    const b = el('button', 'rs-item'); b.type = 'button'; b.dataset.open = id; b.setAttribute('aria-label', t('s_open') + ': ' + (r.name || r.caption || r.description || ''));
+    const th = el('span', 'rs-thumb'), pst = safeUrl(r.poster, 'image');
+    if (pst){ const im = el('img'); im.src = pst; im.alt = ''; im.loading = 'lazy'; th.appendChild(im); }
+    th.insertAdjacentHTML('beforeend', use('i-play', 'i i-fill')); b.appendChild(th);
+    const body = el('span', 'rs-body');
+    const ttl = el('span', 'rs-title', r.name || r.caption || r.description || '…'); ttl.dir = 'auto'; body.appendChild(ttl);
+    const who = el('span', 'rs-who', a.name || a.handle || ''); who.dir = 'auto'; body.appendChild(who);
+    const chips = el('span', 'rs-chips');
+    catsOf(r, hayOf(r)).forEach(cid => { const c = cats.find(x => x.id === cid); if (c) chips.appendChild(el('span', 'rs-chip', pickL(c))); });
+    if (vt){ const v = el('span', 'rs-chip gold'); const rk = rankOf(vt); v.textContent = (rk ? rk + ' | ' : '') + pickL(vt.label); v.dir = 'auto'; chips.appendChild(v); }
+    tagsOf(r).slice(0, 3).forEach(tg => chips.appendChild(Object.assign(el('span', 'rs-tag', tg), { dir: 'auto' })));
+    body.appendChild(chips); b.appendChild(body); host.appendChild(b);
+  });
+}
+function renderCats(){
+  const host = $('#searchCats'); host.replaceChildren();
+  [{ id:'all', ar:t('cat_all'), en:t('cat_all') }].concat(catList()).forEach(c => {
+    const b = el('button', 'rs-cat', pickL(c)); b.type = 'button'; b.dataset.cat = c.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(searchCat === c.id)); host.appendChild(b);
+  });
+}
+let searchTimer = 0;
+function onSearchInput(){
+  $('#searchClear').hidden = !$('#searchInput').value;
+  runSearch();
+  clearTimeout(searchTimer);                                                        // ask the app's server search too (debounced)
+  searchTimer = setTimeout(() => { const q = $('#searchInput').value.trim(); if (q || searchCat !== 'all') act('reels-search', { q, category: searchCat }); }, 320);
+}
+function openSearch(){
+  if (searchOpen) return; searchOpen = true;
+  if (current) pause(current);
+  renderCats(); $('#rSearch').hidden = false; $('#searchOpen').setAttribute('aria-expanded', 'true');
+  runSearch(); requestAnimationFrame(() => $('#searchInput').focus());
+}
+function closeSearch(resume = true){
+  if (!searchOpen) return; searchOpen = false;
+  $('#rSearch').hidden = true; $('#searchOpen').setAttribute('aria-expanded', 'false'); $('#searchInput').blur();
+  if (resume && current && data.view === 'reels') play(current);
+}
+function openReel(id){                                                              // from a search result → that video in the reels feed
+  let r = data.reels.find(x => String(x.id) === String(id));
+  if (!r){ r = searchPool.get(String(id)); if (!r) return; const at = current ? data.reels.findIndex(x => String(x.id) === current.dataset.id) + 1 : data.reels.length; data.reels.splice(at, 0, r); renderFeed(); }
+  closeSearch(false); setView('reels');
+  const c = $(`.reel[data-id="${CSS.escape(String(id))}"]`);
+  if (c){ if (current && current !== c) pause(current); c.scrollIntoView({ behavior: 'auto', block: 'start' }); current = c; play(c); }
+}
+
+/* ---------- The video always fills the width of its region (right → left), never stretched ----------
+   taller than the region → cover (fills the width, trims only top/bottom, centered) · wider → contain (fills the width, space only above/below) */
+function fitVideo(v){
+  const box = v.parentElement; if (!box || !v.videoWidth || !box.clientWidth) return;
+  const vr = v.videoHeight / v.videoWidth, br = box.clientHeight / box.clientWidth;
+  v.style.objectFit = vr >= br ? 'cover' : 'contain';
+}
+const fitRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => { const v = e.target.querySelector('video'); if (v) fitVideo(v); })) : null;
+
+/* ---------- Reel card ---------- */
+function reelEl(r){
+  const id = String(r.id ?? ''), a = r.author || {};
+  const card = el('article', 'reel is-paused'); card.dataset.id = id;
+  const vt = videoTitle(r); if (vt){ card.classList.add('titled'); card.dataset.tier = ALRLTitles.tierOf(vt); }   // interaction rims: white (normal) · gold (approved video title)
+  // regions, top → bottom: publisher identity (+ title) · the video · the video's title. Titles are part of the layout, never over the video.
+  card.appendChild(idRegion(r));
+  const vid = el('div', 'r-vid'); card.appendChild(vid);
+  const v = el('video');
+  v.addEventListener('loadedmetadata', () => fitVideo(v)); if (fitRO) fitRO.observe(vid); v.playsInline = true; v.muted = data.muted; v.loop = true; v.preload = 'none';
+  v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  const poster = safeUrl(r.poster, 'image'); if (poster) v.poster = poster;
+  v.dataset.src = safeUrl(r.src, 'video');
+  vid.appendChild(v);
+  vid.appendChild(el('div', 'reel-shade'));
+  const tap = el('button', 'tap'); tap.type = 'button'; tap.dataset.toggle = 'play'; tap.setAttribute('aria-label', t('play'));
+  vid.appendChild(tap);
+  const pi = el('span', 'paused-ico'); pi.innerHTML = use('i-play', 'i i-fill'); vid.appendChild(pi);
+
+  // action rail — same buttons and order as the app
+  const rail = el('div', 'rail');   // the author moved to the reels top bar (same action: reel-author)
+  rail.appendChild(rb('reel-like', id, 'i-heart', t('like'), r.likes || 0, r.liked));
+  rail.appendChild(rb('reel-comment', id, 'i-comment', t('comment'), r.comments || 0));
+  rail.appendChild(rb('reel-share', id, 'i-share', t('share'), r.shares || 0));
+  rail.appendChild(rb('reel-save', id, 'i-bookmark', t('save'), null, r.saved));
+  const snd = el('button', 'ra ra-sound'); snd.type = 'button'; snd.dataset.toggle = 'sound';
+  snd.setAttribute('aria-pressed', String(!data.muted)); snd.setAttribute('aria-label', t(data.muted ? 'sound_off' : 'sound_on'));
+  snd.innerHTML = `<span class="ico">${use(data.muted ? 'i-mute' : 'i-vol')}</span>`; rail.appendChild(snd);
+  const more = rb('reel-more', id, 'i-more', t('more')); rail.appendChild(more);
+  vid.appendChild(rail);
+
+  // info block
+  const info = el('div', 'info');
+  if (a.handle && a.handle !== a.name){ const h = el('button', 'handle', '@' + a.handle); h.type = 'button'; h.dataset.action = 'reel-author'; h.dataset.value = id; h.dir = 'auto'; info.appendChild(h); }   // the full name is in the top bar
+  const d = el('button', 'desc clamp', r.description || '…'); d.type = 'button'; d.dataset.toggle = 'desc'; d.dir = 'auto';
+  info.appendChild(d);
+  const tags = Array.isArray(r.hashtags) ? r.hashtags.join(' ') : (r.hashtags || '');
+  if (tags) info.appendChild(el('p', 'tags', tags));
+  const row = el('div', 'meta-row');
+  if (r.sound){ const s = el('button', 'sound'); s.type = 'button'; s.dataset.action = 'reel-sound'; s.dataset.value = id; s.innerHTML = use('i-music'); s.appendChild(el('span', '', r.sound)); row.appendChild(s); }
+  const vw = el('span', 'views'); const [x, y] = t('views', { n:'\u0000' }).split('\u0000'); const num = el('bdi', '', nf(r.views)); vw.append(x, num, y); row.appendChild(vw);
+  info.appendChild(row);
+  vid.appendChild(info);
+  const pr = el('div', 'progress'); pr.appendChild(el('i')); vid.appendChild(pr);
+  if (vt) card.appendChild(vtRegion(r, vt));
+  return card;
+}
+function gridEl(r){
+  const id = String(r.id ?? ''), a = r.author || {};
+  const c = el('button', 'gcard'); c.type = 'button'; c.dataset.open = id;
+  const p = safeUrl(r.poster, 'image'); if (p){ const img = el('img'); img.src = p; img.alt = ''; img.loading = 'lazy'; c.appendChild(img); }
+  c.appendChild(el('b', '', '@' + (a.handle || a.name || '')));
+  const s = el('small'); s.innerHTML = use('i-eye'); s.appendChild(el('span', '', nf(r.views, true))); c.appendChild(s);
+  c.setAttribute('aria-label', (a.name || '') + ' · ' + t('views', { n: nf(r.views) }));
+  return c;
+}
+
+/* ---------- Rendering ---------- */
+const shown = new Set();
+function renderTabs(){
+  const host = $('#ftabs'); host.replaceChildren();
+  CONFIG.tabs.forEach(tb => {
+    const b = el('button', 'ftab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.ftab = tb.id;
+    b.setAttribute('aria-selected', String(tb.id === data.tab));
+    b.textContent = tb[lang] || tb.ar || tb.id; b.dir = 'auto'; host.appendChild(b);
+  });
+}
+function renderFeed(){
+  const feed = $('#feed'), grid = $('#grid');
+  const keep = new Map($$('.reel', feed).map(n => [n.dataset.id, n]));
+  const frag = document.createDocumentFragment();
+  data.reels.forEach(r => { const id = String(r.id); frag.appendChild(keep.get(id) || reelEl(r)); });
+  feed.replaceChildren(frag);
+  if (data.loading && data.reels.length){ const m = el('div', 'loading-more'); m.innerHTML = '<i></i>'; feed.appendChild(m); }
+  grid.replaceChildren(...data.reels.map(gridEl));
+  $('#empty').hidden = !!data.reels.length || data.loading;
+  $$('.reel', feed).forEach(n => { if (!shown.has(n)){ shown.add(n); ioPlay.observe(n); ioLoad.observe(n); } });
+  setView(data.view);
+}
+function setView(v){
+  data.view = v;
+  $('#feed').hidden = v !== 'reels'; $('#grid').hidden = v !== 'list';
+  $('#viewList').setAttribute('aria-pressed', String(v === 'list')); $('#viewReels').setAttribute('aria-pressed', String(v === 'reels'));
+  if (v !== 'reels') $$('.reel video').forEach(x => x.pause());
+}
+
+/* ---------- Playback (only the visible reel plays; sources attach near the viewport) ---------- */
+function attach(video){
+  if (video.dataset.attached || !video.dataset.src) return;
+  video.dataset.attached = '1';
+  const p = window.ALRL_REELS_PLAYER;
+  if (p && typeof p.attach === 'function') p.attach(video, video.dataset.src);
+  else { video.src = video.dataset.src; video.preload = 'metadata'; }
+}
+function detach(video){
+  if (!video.dataset.attached) return;
+  const p = window.ALRL_REELS_PLAYER;
+  video.pause();
+  if (p && typeof p.detach === 'function') p.detach(video);
+  else { video.removeAttribute('src'); video.load(); }
+  delete video.dataset.attached;
+}
+let current = null;
+function play(card){
+  const v = $('video', card); if (!v) return;
+  attach(v); v.muted = data.muted;
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => card.classList.add('is-paused'));
+  card.classList.remove('is-paused'); card.classList.add('is-playing');
+}
+function pause(card){
+  const v = $('video', card); if (v) v.pause();
+  card.classList.add('is-paused'); card.classList.remove('is-playing');
+}
+const ioPlay = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const card = e.target;
+    if (e.intersectionRatio >= .6 && data.view === 'reels' && !document.hidden){
+      if (current && current !== card) pause(current);
+      current = card; if (!searchOpen) play(card);
+      act('reel-view', card.dataset.id);
+      const idx = data.reels.findIndex(r => String(r.id) === card.dataset.id);
+      if (idx >= data.reels.length - 2 && !data.loading && !data.end){ data.loading = true; act('reels-more', data.reels[data.reels.length - 1].id); renderFeed(); }
+    } else if (card === current && e.intersectionRatio < .6){ pause(card); }
+  });
+}, { root: null, threshold: [0, .6] });
+const ioLoad = new IntersectionObserver(entries => {
+  entries.forEach(e => { const v = $('video', e.target); if (!v) return; e.isIntersecting ? attach(v) : detach(v); });
+}, { rootMargin: '120% 0px' });
+document.addEventListener('visibilitychange', () => { if (document.hidden && current) pause(current); else if (current && data.view === 'reels') play(current); });
+
+// progress bar of the playing reel
+function tick(){
+  if (current){ const v = $('video', current), bar = $('.progress i', current);
+    if (v && bar && v.duration) bar.style.transform = `scaleX(${Math.min(1, v.currentTime / v.duration)})`; }
+  requestAnimationFrame(tick);
+}
+
+/* ---------- Interactions ---------- */
+function toggleFlag(btn, key, countKey){
+  const r = data.reels.find(x => String(x.id) === btn.dataset.value); if (!r) return;
+  r[key] = !r[key]; if (countKey) r[countKey] = Math.max(0, (Number(r[countKey]) || 0) + (r[key] ? 1 : -1));
+  btn.setAttribute('aria-pressed', String(r[key]));
+  if (countKey) $('.n', btn).textContent = nf(r[countKey], true);
+  btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop');
+}
+function setMuted(m){
+  data.muted = m;
+  $$('.reel video').forEach(v => { v.muted = m; });
+  $$('[data-toggle="sound"]').forEach(b => { b.setAttribute('aria-pressed', String(!m)); b.setAttribute('aria-label', t(m ? 'sound_off' : 'sound_on')); $('.ico', b).innerHTML = use(m ? 'i-mute' : 'i-vol'); });
+}
+function bindSearch(){
+  $('#searchInput').addEventListener('input', onSearchInput);
+  $('#searchInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(searchTimer); const q = e.target.value.trim(); runSearch(); if (q || searchCat !== 'all') act('reels-search', { q, category: searchCat }); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && searchOpen) closeSearch(); });
+}
+function bind(){
+  document.addEventListener('click', e => {
+    const tg = e.target.closest('[data-toggle]');
+    if (tg){
+      const card = tg.closest('.reel');
+      if (tg.dataset.toggle === 'play'){ card.classList.contains('is-paused') ? (current = card, play(card)) : pause(card); announce(t(card.classList.contains('is-paused') ? 'pause' : 'play')); }
+      else if (tg.dataset.toggle === 'sound'){ setMuted(!data.muted); }
+      else if (tg.dataset.toggle === 'desc'){ tg.classList.toggle('clamp'); }
+      return;
+    }
+    if (e.target.closest('#searchOpen')){ openSearch(); return; }
+    if (e.target.closest('#searchClose')){ closeSearch(); return; }
+    if (e.target.closest('#searchClear')){ $('#searchInput').value = ''; onSearchInput(); $('#searchInput').focus(); return; }
+    const sc = e.target.closest('.rs-cat'); if (sc){ searchCat = sc.dataset.cat; $$('.rs-cat').forEach(b => b.setAttribute('aria-selected', String(b === sc))); onSearchInput(); return; }
+    const so = e.target.closest('.rs-item'); if (so){ openReel(so.dataset.open); return; }
+    const fw = e.target.closest('.aid-follow');
+    if (fw){ follow(fw); return; }
+    const ft = e.target.closest('[data-ftab]');
+    if (ft){ data.tab = ft.dataset.ftab; $$('[data-ftab]').forEach(b => b.setAttribute('aria-selected', String(b === ft))); act('reels-tab', data.tab); return; }
+    const op = e.target.closest('[data-open]');
+    if (op){ setView('reels'); const card = $(`.reel[data-id="${CSS.escape(op.dataset.open)}"]`); card && card.scrollIntoView({ behavior:'auto' }); act('reels-view-mode', 'reels'); return; }
+    const tab = e.target.closest('[data-tab]');
+    if (tab){ $$('[data-tab]').forEach(x => x.removeAttribute('aria-current')); tab.setAttribute('aria-current', 'page'); act('tab-' + tab.dataset.tab); return; }
+    if (e.target.closest('#viewList')){ setView('list'); act('reels-view-mode', 'list'); return; }
+    if (e.target.closest('#viewReels')){ setView('reels'); act('reels-view-mode', 'reels'); return; }
+    const a = e.target.closest('[data-action]'); if (!a) return;
+    const action = a.dataset.action;
+    if (action === 'lang'){ lang = lang === 'ar' ? 'en' : 'ar'; store.set('alrl.lang', lang); applyLang(); act('lang', lang); return; }
+    if (action === 'reel-like') toggleFlag(a, 'liked', 'likes');
+    if (action === 'reel-save') toggleFlag(a, 'saved');
+    act(action, a.dataset.value);
+  });
+  // keyboard: up/down moves between reels, space toggles play, m toggles sound
+  document.addEventListener('keydown', e => {
+    if (data.view !== 'reels' || /input|textarea/i.test(e.target.tagName)) return;
+    const feed = $('#feed');
+    if (e.key === 'ArrowDown' || e.key === 'PageDown'){ e.preventDefault(); feed.scrollBy({ top: feed.clientHeight, behavior: REDUCE ? 'auto' : 'smooth' }); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp'){ e.preventDefault(); feed.scrollBy({ top: -feed.clientHeight, behavior: REDUCE ? 'auto' : 'smooth' }); }
+    if ((e.key === ' ' || e.key === 'k') && current && !e.target.closest('button')){ e.preventDefault(); $('.tap', current).click(); }
+    if (e.key === 'm'){ setMuted(!data.muted); }
+  });
+}
+
+/* ---------- i18n ---------- */
+function applyLang(){
+  const root = document.documentElement; root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = t('doc_title');
+  $$('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  $$('[data-i18n-aria]').forEach(n => { n.setAttribute('aria-label', t(n.dataset.i18nAria)); });
+  $$('[data-i18n-ph]').forEach(n => { n.placeholder = t(n.dataset.i18nPh); });
+  renderTabs(); if (searchOpen){ renderCats(); runSearch(); }
+  // rebuild cards so labels/numbers follow the language (playback position is kept by the browser per element only, so remember it)
+  const pos = current ? { id: current.dataset.id, t: ($('video', current) || {}).currentTime || 0 } : null;
+  $$('.reel').forEach(n => { detach($('video', n)); ioPlay.unobserve(n); ioLoad.unobserve(n); shown.delete(n); n.remove(); });
+  current = null; renderFeed();
+  if (pos){ const c = $(`.reel[data-id="${CSS.escape(pos.id)}"]`); if (c){ c.scrollIntoView({ behavior:'auto' }); const v = $('video', c); attach(v); v.currentTime = pos.t; } }
+}
+
+/* ---------- Public API ---------- */
+window.ALRL_REELS_FEED = Object.freeze({
+  update(p = {}){
+    if (p.user){ Object.assign(data.user, p.user);
+      $('#meInitials').textContent = data.user.initials || '';
+      const n = Number(data.user.notifications) || 0, b = $('#notifBadge'); b.hidden = n <= 0; b.textContent = n > 99 ? '99+' : String(n); }
+    if (Array.isArray(p.tabs) && p.tabs.length){ CONFIG.tabs = p.tabs; renderTabs(); }
+    if (p.tab){ data.tab = p.tab; renderTabs(); }
+    if (Array.isArray(p.reels)){ $$('.reel').forEach(n => { detach($('video', n)); ioPlay.unobserve(n); ioLoad.unobserve(n); shown.delete(n); }); $('#feed').replaceChildren(); current = null; data.reels = p.reels.slice(); $('#feed').scrollTop = 0; }
+    if (Array.isArray(p.reelsAppend)){ const have = new Set(data.reels.map(r => String(r.id))); data.reels = data.reels.concat(p.reelsAppend.filter(r => !have.has(String(r.id)))); }
+    if (Array.isArray(p.categories)) data.categories = p.categories;
+    if (p.search && Array.isArray(p.search.results)){                          // the app's server results for 'reels-search'
+      searchRemote = { key: String(p.search.q || ''), list: p.search.results.filter(r => r && r.id != null) };
+      searchRemote.list.forEach(r => { if (!data.reels.some(x => String(x.id) === String(r.id))) searchPool.set(String(r.id), r); });
+      if (searchOpen) runSearch();
+    }
+    if ('loading' in p) data.loading = !!p.loading;
+    if ('end' in p) data.end = !!p.end;
+    renderFeed();
+  },
+  setView,
+  /* follow system: the app confirms (or refuses) a follow — the (+) hides only after success */
+  setFollowing(authorId, on = true){ const w = followWait.get(String(authorId)); followWait.delete(String(authorId));
+    if (w && follows.get(String(authorId)) === 'pending') return w(!!on);
+    setFollowing(authorId, !!on); }
+});
+
+/* @shared home-bars.js */
+/* ===== Home screen digital space + logo swap + press flash — copied from home.html (same code). Needs: $, REDUCE, LOW. ===== */
+/* ---------- Press flash: light runs across the pressed button (visual only) ---------- */
+function PressFlash(){
+  if (REDUCE) return;
+  document.addEventListener('pointerdown', e => {
+    const host = e.target.closest('button'); if (!host) return;
+    const fx = host.classList.contains('fx') ? host : host.querySelector('.fx'); if (!fx) return;
+    fx.classList.remove('zap'); void fx.offsetWidth; fx.classList.add('zap');
+  }, { passive: true });
+  document.addEventListener('animationend', e => { if (e.animationName === 'fxZap') e.target.classList.remove('zap'); });
+}
+
+/* ---------- Digital space: Milky-Way galaxy + cosmic dust/fog + glowing emerald 0/1 streams ----------
+   One opaque canvas at a low frame rate. Full screen while the bars are joined; otherwise only the strips behind the bars
+   are painted. No geometric shapes — stars, dust, fog and digits only. */
+const SPACE = { bands: null };
+function DigitalSpace(canvas){
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const Q = LOW ? .55 : 1;
+  // far → near: faint & small → bright & large (3D depth)
+  const LAYERS = [ { fs: 9,  gap: 16, sp: 30,  a: .3, p: .78 }, { fs: 12, gap: 24, sp: 56, a: .6, p: .66 }, { fs: 16, gap: 38, sp: 98, a: .95, p: .52 } ];
+  const TINT = { silver: '226,230,238', gold: '243,214,124', green: '16,255,140', white: '255,250,240' };
+  let w = 0, h = 0, dpr = 1, bg = null, dust = null, fogs = [], GL = [], streams = [], stars = [], raf = 0, last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const layer = (cw, ch) => { const c = document.createElement('canvas'); c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr); const g = c.getContext('2d'); g.scale(dpr, dpr); return [c, g]; };
+  function blob(g, x, y, r, rgb, a, sy = 1){
+    g.save(); g.translate(x, y); g.scale(1, sy);
+    const rg = g.createRadialGradient(0, 0, 0, 0, 0, r);
+    rg.addColorStop(0, `rgba(${rgb},${a})`); rg.addColorStop(.45, `rgba(${rgb},${a * .45})`); rg.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = rg; g.fillRect(-r, -r, 2 * r, 2 * r); g.restore();
+  }
+  function star(g, x, y, r, rgb, a){ g.globalAlpha = a; g.fillStyle = `rgb(${rgb})`; if (r < 1) g.fillRect(x, y, r, r); else { g.beginPath(); g.arc(x, y, r * .6, 0, 6.2832); g.fill(); } }
+  function sprite(fs, ch, color, glow){
+    const pad = glow ? 12 : 2, box = fs + pad * 2, [c, g] = layer(box, box);
+    g.font = `700 ${fs}px ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace`; g.textAlign = 'center'; g.textBaseline = 'middle';
+    if (glow){ g.shadowColor = 'rgba(16,255,140,.95)'; g.shadowBlur = glow; g.fillStyle = color; g.fillText(ch, box / 2, box / 2); }
+    g.fillStyle = color; g.fillText(ch, box / 2, box / 2);
+    return { c, box };
+  }
+  function buildBg(){
+    let g; [bg, g] = layer(w, h);
+    const base = g.createLinearGradient(0, 0, 0, h); base.addColorStop(0, '#010103'); base.addColorStop(.5, '#020304'); base.addColorStop(1, '#010102');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const L = Math.hypot(w, h), bw = Math.max(100, Math.min(w, h) * .26);
+    g.globalCompositeOperation = 'lighter';
+    // cosmic fog far from the galaxy
+    for (let i = 0; i < 4; i++) blob(g, rnd(0, w), rnd(0, h), rnd(.3, .5) * L, [TINT.green, TINT.gold, TINT.silver, TINT.green][i], rnd(.01, .018));
+    // far stars everywhere
+    for (let i = 0, n = Math.round(w * h / 620 * Q); i < n; i++){
+      const c = Math.random(); star(g, rnd(0, w), rnd(0, h), Math.random() < .93 ? rnd(.35, .8) : rnd(.9, 1.5), c < .8 ? TINT.silver : (c < .9 ? TINT.gold : TINT.green), rnd(.12, .55));
+    }
+    g.globalAlpha = 1;
+    // the galactic band
+    g.save(); g.translate(w * .5, h * .5); g.rotate(-1.08);
+    for (const [k, rgb, a] of [[1.5, TINT.silver, .05], [.85, TINT.silver, .11], [.42, TINT.white, .13], [1.1, TINT.green, .02]]){
+      const gr = g.createLinearGradient(0, -bw * k, 0, bw * k);
+      gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(.5, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      g.fillStyle = gr; g.fillRect(-L, -bw * k, 2 * L, 2 * bw * k);
+    }
+    // nebula clouds along the band
+    const tints = [TINT.silver, TINT.silver, TINT.gold, TINT.green, TINT.white, TINT.gold, TINT.green];
+    for (let i = 0, n = LOW ? 16 : 30; i < n; i++) blob(g, rnd(-L * .5, L * .5), gauss() * bw * .32, rnd(40, 170), tints[i % tints.length], rnd(.045, .1), rnd(.35, .7));
+    // bright galactic core
+    const cx = rnd(-L * .12, L * .12);
+    blob(g, cx, 0, bw * 1.25, TINT.gold, .1, .5); blob(g, cx, 0, bw * .7, TINT.white, .14, .42); blob(g, cx, 0, bw * .3, TINT.white, .16, .5);
+    // dense star field + glittering clusters inside the band
+    for (let i = 0, n = Math.round(3000 * Q); i < n; i++){
+      const c = Math.random(); star(g, rnd(-L * .5, L * .5), gauss() * bw * .34, Math.random() < .9 ? rnd(.3, .85) : rnd(.9, 1.7), c < .82 ? TINT.white : (c < .93 ? TINT.gold : TINT.green), rnd(.2, .95));
+    }
+    for (let k = 0, n = LOW ? 7 : 13; k < n; k++){
+      const x0 = rnd(-L * .45, L * .45), y0 = gauss() * bw * .28, s = rnd(6, 18);
+      blob(g, x0, y0, s * 2.4, TINT.white, .06);
+      for (let i = 0; i < 46; i++) star(g, x0 + gauss() * s, y0 + gauss() * s, rnd(.3, 1.1), Math.random() < .85 ? TINT.white : TINT.gold, rnd(.4, 1));
+    }
+    g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
+    // dark dust lanes cutting through the band (depth)
+    for (let i = 0, n = LOW ? 14 : 26; i < n; i++) blob(g, rnd(-L * .5, L * .5), gauss() * bw * .1, rnd(30, 95), '0,0,0', rnd(.35, .6), rnd(.22, .45));
+    g.restore();
+    // a few bright stars with soft spikes
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 8; i++){
+      const x = rnd(0, w), y = rnd(0, h), r = rnd(.9, 1.6), c = [TINT.white, TINT.gold, TINT.green, TINT.white][i % 4];
+      blob(g, x, y, r * 6, c, .22); g.globalAlpha = .45; g.fillStyle = `rgb(${c})`;
+      g.fillRect(x - r * 6, y - .35, r * 12, .7); g.fillRect(x - .35, y - r * 6, .7, r * 12); g.globalAlpha = 1;
+    }
+    g.globalCompositeOperation = 'source-over';
+    // vignette for depth
+    const v = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, L * .62);
+    v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = v; g.fillRect(0, 0, w, h);
+  }
+  function buildDust(){   // tileable layer of star-dust and faint wisps; drifts slowly over the galaxy
+    let g; [dust, g] = layer(w, h);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = 0, n = LOW ? 10 : 20; i < n; i++) blob(g, rnd(0, w), rnd(0, h), rnd(25, 80), [TINT.silver, TINT.gold, TINT.green][i % 3], rnd(.008, .018), rnd(.35, .7));
+    for (let i = 0, n = Math.round(700 * Q); i < n; i++) star(g, rnd(0, w), rnd(0, h), rnd(.4, 1), Math.random() < .75 ? TINT.white : TINT.gold, rnd(.08, .4));
+    // two soft fog sprites that breathe slowly
+    fogs = [[TINT.green, rnd(.15, .45), rnd(.2, .45)], [TINT.gold, rnd(.55, .85), rnd(.55, .85)]].map(([rgb, fx, fy], i) => {
+      const R = Math.max(w, h) * .45, [c, gg] = layer(R * 2, R * 2); gg.globalCompositeOperation = 'lighter'; blob(gg, R, R, R, rgb, .04, .6);
+      return { c, R, fx, fy, ph: i * 2.1 };
+    });
+  }
+  function newStream(li, x, init){
+    const L = LAYERS[li], len = Math.round(rnd(8, 22));
+    return { li, x, y: init ? rnd(-h * .2, h * 1.1) : rnd(-h * .35, -10), len, sp: L.sp * rnd(.8, 1.25),
+      cells: Array.from({ length: len }, () => ({ ch: Math.random() < .5 ? 0 : 1, g: li > 0 && Math.random() < .14 })) };
+  }
+  function setup(){
+    w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return;
+    dpr = Math.min(window.devicePixelRatio || 1, LOW ? 1 : 1.5);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildBg(); buildDust();
+    GL = LAYERS.map(L => ({ b: [sprite(L.fs, '0', '#00e676', 0), sprite(L.fs, '1', '#00e676', 0)],
+                            g: [sprite(L.fs, '0', '#7dffbe', 7), sprite(L.fs, '1', '#7dffbe', 7)],
+                            h: [sprite(L.fs, '0', '#effff6', 13), sprite(L.fs, '1', '#effff6', 13)] }));
+    streams = [];
+    LAYERS.forEach((L, li) => { for (let x = L.gap / 2; x < w; x += L.gap) if (Math.random() < L.p * (LOW ? .8 : 1)) streams.push(newStream(li, x + rnd(-2, 2), true)); });
+    stars = Array.from({ length: Math.round(50 * Q) }, () => ({ x: rnd(0, w), y: rnd(0, h), z: rnd(.2, 1), p: rnd(0, 6.3), c: Math.random() < .6 ? TINT.white : (Math.random() < .5 ? TINT.gold : '141,255,191') }));
+    draw(performance.now(), 0);
+  }
+  const inBand = (y0, y1) => { const b = SPACE.bands; return !b || y0 < b[0] || y1 > b[1]; };
+  function draw(now, dt){
+    const b = SPACE.bands, t = now / 1000;
+    ctx.save();
+    if (b){ ctx.beginPath(); ctx.rect(0, 0, w, b[0]); ctx.rect(0, b[1], w, h - b[1]); ctx.clip(); }
+    ctx.drawImage(bg, 0, 0, w, h);
+    ctx.globalCompositeOperation = 'lighter';
+    // breathing cosmic fog
+    for (const f of fogs){
+      ctx.globalAlpha = .55 + .45 * Math.sin(t * .25 + f.ph);
+      ctx.drawImage(f.c, f.fx * w - f.R + Math.sin(t * .05 + f.ph) * 20, f.fy * h - f.R + Math.cos(t * .04 + f.ph) * 14, f.R * 2, f.R * 2);
+    }
+    // drifting star-dust (wraps vertically)
+    const oy = (t * 5) % h, ox = Math.sin(t * .07) * 10;
+    ctx.globalAlpha = .9; ctx.drawImage(dust, ox, oy - h, w, h); ctx.drawImage(dust, ox, oy, w, h);
+    // near twinkling stars with slow parallax
+    for (const s of stars){
+      s.y += s.z * 3 * dt; if (s.y > h + 2){ s.y = -2; s.x = rnd(0, w); }
+      if (!inBand(s.y - 4, s.y + 4)) continue;
+      const a = .3 + .6 * (.5 + .5 * Math.sin(now * .0013 * (.5 + s.z) + s.p)), r = .6 + s.z * 1.4;
+      ctx.globalAlpha = a; ctx.fillStyle = `rgb(${s.c})`; ctx.beginPath(); ctx.arc(s.x, s.y, r, 0, 6.2832); ctx.fill();
+      if (s.z > .8){ ctx.globalAlpha = a * .45; ctx.fillRect(s.x - r * 3, s.y - .3, r * 6, .6); ctx.fillRect(s.x - .3, s.y - r * 3, .6, r * 6); }
+    }
+    // emerald 0/1 streams — additive so they glow into the galaxy light
+    for (const s of streams){
+      const L = LAYERS[s.li], G = GL[s.li], cs = L.fs * 1.18;
+      s.y += s.sp * dt;
+      if (s.y - s.len * cs > h){ Object.assign(s, newStream(s.li, s.x, false)); continue; }
+      if (Math.random() < .03){ const c = s.cells[Math.random() * s.len | 0]; c.ch ^= 1; }
+      for (let i = 0; i < s.len; i++){
+        const y = s.y - i * cs; if (y < -cs || y > h + cs) continue;
+        if (b && y > b[0] + cs && y < b[1] - cs) continue;
+        const cell = s.cells[i], sp = i === 0 ? G.h[cell.ch] : (cell.g ? G.g[cell.ch] : G.b[cell.ch]);
+        ctx.globalAlpha = i === 0 ? Math.min(1, L.a + .15) : L.a * Math.pow(1 - i / s.len, 1.25);
+        ctx.drawImage(sp.c, s.x - sp.box / 2, y - sp.box / 2, sp.box, sp.box);
+      }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.restore();
+  }
+  function loop(now){
+    raf = requestAnimationFrame(loop);
+    const step = SPACE.bands ? (LOW ? 66 : 45) : (LOW ? 50 : 33);   // fewer frames while only the bar strips are visible
+    if (now - last < step) return;
+    const dt = last ? Math.min(.12, (now - last) / 1000) : step / 1000; last = now; draw(now, dt);
+  }
+  const start = () => { if (!raf && !document.hidden && !REDUCE){ last = 0; raf = requestAnimationFrame(loop); } };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+  new ResizeObserver(setup).observe(canvas);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  setup(); start();
+}
+
+/* ---------- Centre logo: 6 light passes in sequence, then the logos swap ---------- */
+function LogoSwap(){
+  const A = $('#logoA'), B = $('#logoB'), band = $('#logoSweep');
+  if (!A || !B || !band) return;
+  let showingA = true;
+  // travel directions: top→bottom, bottom→top, left→right, right→left, top-right→bottom-left, bottom-left→top-right
+  const DIRS = [90, 270, 0, 180, 135, -45];
+  const wait = (ms) => new Promise(r => setTimeout(r, ms));
+  const whenVisible = () => !document.hidden ? Promise.resolve() : new Promise(r => {
+    const f = () => { if (!document.hidden){ document.removeEventListener('visibilitychange', f); r(); } };
+    document.addEventListener('visibilitychange', f);
+  });
+  const sweep = (a) => band.animate([
+    { transform:`rotate(${a}deg) translateX(-180%)`, opacity:0 },
+    { opacity:1, offset:.25 }, { opacity:1, offset:.75 },
+    { transform:`rotate(${a}deg) translateX(180%)`, opacity:0 }
+  ], { duration: 460, easing:'cubic-bezier(.45,0,.55,1)' }).finished.catch(() => {});
+  const swap = () => { showingA = !showingA; A.classList.toggle('is-off', !showingA); B.classList.toggle('is-off', showingA); };
+  (async () => {
+    await wait(1600);
+    for (;;){
+      await wait(REDUCE ? 6000 : 3000);
+      await whenVisible();
+      if (!REDUCE) for (const a of DIRS) await sweep(a);
+      swap();
+    }
+  })();
+}
+/* @end shared home-bars.js */
+
+bind(); bindSearch();
+PressFlash();   /* the bottom bar (and its galaxy) is hidden in Reels → DigitalSpace is not started */
+new ResizeObserver(() => document.documentElement.style.setProperty('--rh', $('#rhead').offsetHeight + 'px')).observe($('#rhead'));
+applyLang();
+if (window.ALRL_REELS_FEED_DATA) window.ALRL_REELS_FEED.update(window.ALRL_REELS_FEED_DATA);
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

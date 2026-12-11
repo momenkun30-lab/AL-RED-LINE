@@ -1,0 +1,1578 @@
+{
+  "entities": {
+    "EntityLedgerEntry": {
+      "title": "EntityLedgerEntry",
+      "description": "A verified or projected entity record indexed by geographic node ID, coordinates, spatiotemporal event date, score, and classification memberships.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "classificationIds": { "type": "array", "items": { "type": "string" } },
+        "geoNodeId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "score": { "type": "number" },
+        "eventYear": { "type": "integer" },
+        "eventMonth": { "type": "integer" },
+        "eventDay": { "type": "integer" },
+        "projected": { "type": "boolean" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "initials": { "type": "string" },
+        "countryOrOriginAr": { "type": "string" },
+        "countryOrOriginEn": { "type": "string" },
+        "highlightAr": { "type": "string" },
+        "highlightEn": { "type": "string" },
+        "summaryAr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "proofCode": { "type": "string" },
+        "proofAuthorityAr": { "type": "string" },
+        "proofAuthorityEn": { "type": "string" },
+        "verifiedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "categoryId",
+        "entityType",
+        "classificationIds",
+        "geoNodeId",
+        "latitude",
+        "longitude",
+        "score",
+        "eventYear",
+        "eventMonth",
+        "eventDay",
+        "projected",
+        "nameAr",
+        "nameEn",
+        "initials",
+        "countryOrOriginAr",
+        "countryOrOriginEn",
+        "highlightAr",
+        "highlightEn",
+        "summaryAr",
+        "summaryEn",
+        "proofCode",
+        "proofAuthorityAr",
+        "proofAuthorityEn",
+        "verifiedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassificationDefinition": {
+      "title": "ClassificationDefinition",
+      "description": "Extensible spatiotemporal classification definition stored in Firestore so new rankings can be registered dynamically without rebuilding the engine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "metricLabelAr": { "type": "string" },
+        "metricLabelEn": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "categoryId",
+        "entityType",
+        "titleAr",
+        "titleEn",
+        "metricLabelAr",
+        "metricLabelEn",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRequest": {
+      "title": "VerificationRequest",
+      "description": "User-submitted achievement verification claim linked to a spatial and temporal scope.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "applicantNameAr": { "type": "string" },
+        "applicantNameEn": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "categoryNameAr": { "type": "string" },
+        "categoryNameEn": { "type": "string" },
+        "spatialScopeAr": { "type": "string" },
+        "spatialScopeEn": { "type": "string" },
+        "temporalScopeAr": { "type": "string" },
+        "temporalScopeEn": { "type": "string" },
+        "documentReference": { "type": "string" },
+        "submittedDate": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "applicantNameAr",
+        "applicantNameEn",
+        "titleAr",
+        "titleEn",
+        "categoryNameAr",
+        "categoryNameEn",
+        "spatialScopeAr",
+        "spatialScopeEn",
+        "temporalScopeAr",
+        "temporalScopeEn",
+        "documentReference",
+        "submittedDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserLedgerSettings": {
+      "title": "UserLedgerSettings",
+      "description": "Per-user preferences including UI language, followed entity IDs, and seed flags.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "language": { "type": "string" },
+        "followedEntityIds": { "type": "array", "items": { "type": "string" } },
+        "seeded": { "type": "boolean" },
+        "phase5Seeded": { "type": "boolean" },
+        "phase6Seeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "language",
+        "followedEntityIds",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserAccountProfile": {
+      "title": "UserAccountProfile",
+      "description": "Authenticated user account profile with 8-role RBAC assignment, email verification state, editable metadata, avatar path, and owned entity IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "authProvider": { "type": "string", "enum": ["GOOGLE", "EMAIL_LOCAL"] },
+        "role": {
+          "type": "string",
+          "enum": [
+            "REGULAR_USER",
+            "PROFILE_OWNER",
+            "COMPANY_REPRESENTATIVE",
+            "INSTITUTION_REPRESENTATIVE",
+            "ENTITY_MANAGER",
+            "ACHIEVEMENT_AUDITOR",
+            "MODERATOR",
+            "SYSTEM_ADMIN"
+          ]
+        },
+        "bio": { "type": "string" },
+        "organization": { "type": "string" },
+        "locationLabel": { "type": "string" },
+        "avatarLocalPath": { "type": "string" },
+        "ownedEntityIds": { "type": "array", "items": { "type": "string" } },
+        "linkedPersonalEntityId": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "emailVerified",
+        "authProvider",
+        "role",
+        "bio",
+        "organization",
+        "locationLabel",
+        "avatarLocalPath",
+        "ownedEntityIds",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EntityOwnershipClaim": {
+      "title": "EntityOwnershipClaim",
+      "description": "Formal request to create an entity profile, prove company ownership, verify a school/institution, or verify personal identity and link achievements.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "claimType": {
+          "type": "string",
+          "enum": [
+            "CREATE_ENTITY_PROFILE",
+            "CLAIM_COMPANY_OWNERSHIP",
+            "VERIFY_SCHOOL_PROFILE",
+            "VERIFY_PERSONAL_IDENTITY"
+          ]
+        },
+        "targetEntityId": { "type": "string" },
+        "targetEntityNameAr": { "type": "string" },
+        "targetEntityNameEn": { "type": "string" },
+        "entityTypeId": { "type": "string" },
+        "requesterName": { "type": "string" },
+        "requesterRole": { "type": "string" },
+        "evidenceReference": { "type": "string" },
+        "justificationAr": { "type": "string" },
+        "justificationEn": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "reviewerNoteAr": { "type": "string" },
+        "reviewerNoteEn": { "type": "string" },
+        "submittedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "claimType",
+        "targetEntityNameAr",
+        "targetEntityNameEn",
+        "entityTypeId",
+        "requesterName",
+        "requesterRole",
+        "evidenceReference",
+        "justificationAr",
+        "justificationEn",
+        "status",
+        "reviewerNoteAr",
+        "reviewerNoteEn",
+        "submittedDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RecognizedAchievementEntry": {
+      "title": "RecognizedAchievementEntry",
+      "description": "Standalone achievement record with all 10 required fields and strict 5-tier verification gate.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "entityId": { "type": "string" },
+        "entityNameAr": { "type": "string" },
+        "entityNameEn": { "type": "string" },
+        "achievedDate": { "type": "string" },
+        "locationAr": { "type": "string" },
+        "locationEn": { "type": "string" },
+        "spatialBucket": { "type": "string", "enum": ["CITY", "COUNTRY", "CONTINENT", "WORLD"] },
+        "domainId": { "type": "string" },
+        "domainLabelAr": { "type": "string" },
+        "domainLabelEn": { "type": "string" },
+        "temporalPeriodAr": { "type": "string" },
+        "temporalPeriodEn": { "type": "string" },
+        "temporalBucket": { "type": "string", "enum": ["YEAR", "DECADE", "CENTURY", "FULL_HISTORY"] },
+        "evidenceDocuments": { "type": "array", "items": { "type": "string" } },
+        "verificationSources": { "type": "array", "items": { "type": "string" } },
+        "verificationTier": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "UNDER_REVIEW", "PARTIALLY_VERIFIED", "VERIFIED", "INDEPENDENTLY_CERTIFIED"]
+        },
+        "auditNoteAr": { "type": "string" },
+        "auditNoteEn": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "titleAr",
+        "titleEn",
+        "descriptionAr",
+        "descriptionEn",
+        "entityId",
+        "entityNameAr",
+        "entityNameEn",
+        "achievedDate",
+        "locationAr",
+        "locationEn",
+        "spatialBucket",
+        "domainId",
+        "domainLabelAr",
+        "domainLabelEn",
+        "temporalPeriodAr",
+        "temporalPeriodEn",
+        "temporalBucket",
+        "evidenceDocuments",
+        "verificationSources",
+        "verificationTier",
+        "auditNoteAr",
+        "auditNoteEn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HistoricalRecordEntry": {
+      "title": "HistoricalRecordEntry",
+      "description": "Historical world or regional record with 5-state lifecycle (standing, broken, expired, no longer achievable, best in era) and 5-tier verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "metricValueAr": { "type": "string" },
+        "metricValueEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "entityId": { "type": "string" },
+        "entityNameAr": { "type": "string" },
+        "entityNameEn": { "type": "string" },
+        "achievedDate": { "type": "string" },
+        "locationAr": { "type": "string" },
+        "locationEn": { "type": "string" },
+        "spatialBucket": { "type": "string", "enum": ["CITY", "COUNTRY", "CONTINENT", "WORLD"] },
+        "domainId": { "type": "string" },
+        "domainLabelAr": { "type": "string" },
+        "domainLabelEn": { "type": "string" },
+        "temporalPeriodAr": { "type": "string" },
+        "temporalPeriodEn": { "type": "string" },
+        "temporalBucket": { "type": "string", "enum": ["YEAR", "DECADE", "CENTURY", "FULL_HISTORY"] },
+        "evidenceDocuments": { "type": "array", "items": { "type": "string" } },
+        "verificationSources": { "type": "array", "items": { "type": "string" } },
+        "verificationTier": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "UNDER_REVIEW", "PARTIALLY_VERIFIED", "VERIFIED", "INDEPENDENTLY_CERTIFIED"]
+        },
+        "recordStatus": {
+          "type": "string",
+          "enum": ["STILL_STANDING", "BROKEN", "EXPIRED", "NO_LONGER_ACHIEVABLE", "BEST_IN_ERA"]
+        },
+        "brokenByRecordId": { "type": "string" },
+        "statusNoteAr": { "type": "string" },
+        "statusNoteEn": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "titleAr",
+        "titleEn",
+        "metricValueAr",
+        "metricValueEn",
+        "descriptionAr",
+        "descriptionEn",
+        "entityId",
+        "entityNameAr",
+        "entityNameEn",
+        "achievedDate",
+        "locationAr",
+        "locationEn",
+        "spatialBucket",
+        "domainId",
+        "domainLabelAr",
+        "domainLabelEn",
+        "temporalPeriodAr",
+        "temporalPeriodEn",
+        "temporalBucket",
+        "evidenceDocuments",
+        "verificationSources",
+        "verificationTier",
+        "recordStatus",
+        "statusNoteAr",
+        "statusNoteEn",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerifiedTitleEntry": {
+      "title": "VerifiedTitleEntry",
+      "description": "Evidence-backed recognition title strictly linked to classification, spatial scope, temporal period, and verified documents.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "entityId": { "type": "string" },
+        "entityNameAr": { "type": "string" },
+        "entityNameEn": { "type": "string" },
+        "classificationId": { "type": "string" },
+        "classificationLabelAr": { "type": "string" },
+        "classificationLabelEn": { "type": "string" },
+        "spatialScopeAr": { "type": "string" },
+        "spatialScopeEn": { "type": "string" },
+        "spatialBucket": { "type": "string", "enum": ["CITY", "COUNTRY", "CONTINENT", "WORLD"] },
+        "temporalPeriodAr": { "type": "string" },
+        "temporalPeriodEn": { "type": "string" },
+        "temporalBucket": { "type": "string", "enum": ["YEAR", "DECADE", "CENTURY", "FULL_HISTORY"] },
+        "evidenceDocuments": { "type": "array", "items": { "type": "string" } },
+        "verificationSources": { "type": "array", "items": { "type": "string" } },
+        "linkedAchievementId": { "type": "string" },
+        "verificationTier": {
+          "type": "string",
+          "enum": ["VERIFIED", "INDEPENDENTLY_CERTIFIED"]
+        },
+        "awardedDate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "titleAr",
+        "titleEn",
+        "entityId",
+        "entityNameAr",
+        "entityNameEn",
+        "classificationId",
+        "classificationLabelAr",
+        "classificationLabelEn",
+        "spatialScopeAr",
+        "spatialScopeEn",
+        "spatialBucket",
+        "temporalPeriodAr",
+        "temporalPeriodEn",
+        "temporalBucket",
+        "evidenceDocuments",
+        "verificationSources",
+        "verificationTier",
+        "awardedDate",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserDirectoryEntry": {
+      "title": "UserDirectoryEntry",
+      "description": "Root-level user registry document enabling Super-Admin user counts, 8-role management, last-active telemetry, and real-time account suspension enforcement.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "role": {
+          "type": "string",
+          "enum": [
+            "REGULAR_USER",
+            "PROFILE_OWNER",
+            "COMPANY_REPRESENTATIVE",
+            "INSTITUTION_REPRESENTATIVE",
+            "ENTITY_MANAGER",
+            "ACHIEVEMENT_AUDITOR",
+            "MODERATOR",
+            "SYSTEM_ADMIN"
+          ]
+        },
+        "authProvider": { "type": "string", "enum": ["GOOGLE", "EMAIL_LOCAL"] },
+        "emailVerified": { "type": "boolean" },
+        "suspended": { "type": "boolean" },
+        "suspendedReason": { "type": "string" },
+        "ownedEntityCount": { "type": "integer" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "role",
+        "authProvider",
+        "emailVerified",
+        "suspended",
+        "suspendedReason",
+        "ownedEntityCount",
+        "lastActiveAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GlobalSystemConfig": {
+      "title": "GlobalSystemConfig",
+      "description": "Real-time remote-control document (/system_config/global) managing Maintenance Mode, feature kill-switches, disabled categories, and top announcement banner.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessageAr": { "type": "string" },
+        "maintenanceMessageEn": { "type": "string" },
+        "allowNewEntitySubmissions": { "type": "boolean" },
+        "allowAchievementSubmissions": { "type": "boolean" },
+        "allowGlobalSearch": { "type": "boolean" },
+        "disabledCategoryIds": { "type": "array", "items": { "type": "string" } },
+        "bannerMessageAr": { "type": "string" },
+        "bannerMessageEn": { "type": "string" },
+        "bannerActive": { "type": "boolean" },
+        "updatedByEmail": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "maintenanceMode",
+        "maintenanceMessageAr",
+        "maintenanceMessageEn",
+        "allowNewEntitySubmissions",
+        "allowAchievementSubmissions",
+        "allowGlobalSearch",
+        "disabledCategoryIds",
+        "bannerMessageAr",
+        "bannerMessageEn",
+        "bannerActive",
+        "updatedByEmail",
+        "updatedAt"
+      ]
+    },
+    "SystemAnnouncement": {
+      "title": "SystemAnnouncement",
+      "description": "Global broadcast notification published by the Super Admin and delivered live to all active AL RED LINE clients.",
+      "type": "object",
+      "properties": {
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodyAr": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "CRITICAL"] },
+        "active": { "type": "boolean" },
+        "authorEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleAr",
+        "titleEn",
+        "bodyAr",
+        "bodyEn",
+        "severity",
+        "active",
+        "authorEmail",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicSocialProfile": {
+      "title": "PublicSocialProfile",
+      "description": "Publicly readable social profile with messaging privacy preferences, block list, bookmarks, and verified badge governed by server-side RBAC.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "realName": { "type": "string" },
+        "showRealName": { "type": "boolean" },
+        "bio": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "coverBase64": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "verifiedLabel": { "type": "string" },
+        "privateAccount": { "type": "boolean" },
+        "online": { "type": "boolean" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "linkedEntityId": { "type": "string" },
+        "topAchievementSummary": { "type": "string" },
+        "topRankingSummary": { "type": "string" },
+        "showTitlesInPosts": { "type": "boolean" },
+        "showTitlesInStories": { "type": "boolean" },
+        "pinnedTitleIds": { "type": "array", "items": { "type": "string" } },
+        "closeFollowerIds": { "type": "array", "items": { "type": "string" } },
+        "interestCategories": { "type": "array", "items": { "type": "string" } },
+        "privacyWhoCanMessage": { "type": "string", "enum": ["EVERYONE", "FOLLOWERS", "NOBODY"] },
+        "privacyOnlineStatus": { "type": "string", "enum": ["EVERYONE", "FOLLOWERS", "NOBODY"] },
+        "privacyLastSeen": { "type": "string", "enum": ["EVERYONE", "FOLLOWERS", "NOBODY"] },
+        "privacyGroupAdd": { "type": "string", "enum": ["EVERYONE", "FOLLOWERS", "NOBODY"] },
+        "allowMessageRequests": { "type": "boolean" },
+        "blockedUserIds": { "type": "array", "items": { "type": "string" } },
+        "savedPostIds": { "type": "array", "items": { "type": "string" } },
+        "savedVideoIds": { "type": "array", "items": { "type": "string" } },
+        "followedEntityIds": { "type": "array", "items": { "type": "string" } },
+        "notificationMutedTypes": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "displayName", "username", "bio", "avatarBase64", "verified", "verifiedLabel",
+        "privateAccount", "online", "lastSeenAt", "linkedEntityId", "topAchievementSummary", "topRankingSummary",
+        "privacyWhoCanMessage", "privacyOnlineStatus", "privacyLastSeen", "privacyGroupAdd",
+        "allowMessageRequests", "blockedUserIds", "savedPostIds", "savedVideoIds",
+        "followedEntityIds", "notificationMutedTypes", "createdAt", "updatedAt"
+      ]
+    },
+    "SocialConversation": {
+      "title": "SocialConversation",
+      "description": "Direct encrypted or group chat conversation with participant isolation, pinned messages, typing presence, pin/archive/mute states, and message requests.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "type": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "title": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "adminIds": { "type": "array", "items": { "type": "string" } },
+        "creatorId": { "type": "string" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageType": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "VOICE", "FILE", "STICKER", "LOCATION", "SYSTEM"] },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadByUser": { "type": "object" },
+        "pinnedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "archivedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "mutedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "typingUserIds": { "type": "array", "items": { "type": "string" } },
+        "messageRequestPendingFor": { "type": "array", "items": { "type": "string" } },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessagePreview": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId", "type", "title", "avatarBase64", "participantIds", "adminIds", "creatorId",
+        "lastMessagePreview", "lastMessageSenderId", "lastMessageType", "lastMessageAt", "unreadByUser",
+        "pinnedByUserIds", "archivedByUserIds", "mutedByUserIds", "typingUserIds",
+        "messageRequestPendingFor", "encrypted", "createdAt", "updatedAt"
+      ]
+    },
+    "SocialMessage": {
+      "title": "SocialMessage",
+      "description": "Individual direct or group message supporting AES-256-GCM ciphertext, compressed images, voice notes, video/file attachments, stickers, opt-in GPS locations, replies, forwarding, 15m edits, and delivery/read receipts.",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "participantIds": { "type": "array", "items": { "type": "string" } },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": { "type": "string", "enum": ["TEXT", "IMAGE", "VIDEO", "VOICE", "FILE", "STICKER", "LOCATION", "SYSTEM"] },
+        "bodyCiphertext": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "mediaBase64": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "localFallbackPath": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileMimeType": { "type": "string" },
+        "mediaDurationSec": { "type": "integer" },
+        "stickerId": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "locationLabel": { "type": "string" },
+        "replyToMessageId": { "type": "string" },
+        "replyToPreview": { "type": "string" },
+        "forwardedFromName": { "type": "string" },
+        "deliveryStatus": { "type": "string", "enum": ["SENDING", "SENT", "DELIVERED", "READ", "FAILED"] },
+        "deliveredToUserIds": { "type": "array", "items": { "type": "string" } },
+        "readByUserIds": { "type": "array", "items": { "type": "string" } },
+        "edited": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "conversationId", "participantIds", "senderId", "senderName", "type", "bodyCiphertext",
+        "encrypted", "mediaBase64", "mediaUrl", "fileName", "fileMimeType", "mediaDurationSec",
+        "replyToMessageId", "replyToPreview", "forwardedFromName", "deliveryStatus",
+        "readByUserIds", "edited", "deleted", "createdAt", "updatedAt"
+      ]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Community post supporting Text, Photo, Video, and Mixed posts with multi-photo galleries, emoji reactions, likes, comments, shares, and AL RED LINE entity links.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "postType": { "type": "string", "enum": ["TEXT", "PHOTO", "VIDEO", "MIXED"] },
+        "textBody": { "type": "string" },
+        "imageBase64List": { "type": "array", "items": { "type": "string" } },
+        "videoUrl": { "type": "string" },
+        "localFallbackPath": { "type": "string" },
+        "videoTitle": { "type": "string" },
+        "videoCoverBase64": { "type": "string" },
+        "videoDurationSec": { "type": "integer" },
+        "category": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "linkedEntityId": { "type": "string" },
+        "likedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "reactionsByUser": { "type": "object" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "authorAvatarBase64", "authorVerified", "postType", "textBody",
+        "imageBase64List", "videoUrl", "videoTitle", "videoCoverBase64", "videoDurationSec",
+        "category", "hashtags", "linkedEntityId", "likedByUserIds", "reactionsByUser",
+        "commentsCount", "sharesCount", "viewsCount", "visibility", "createdAt", "updatedAt"
+      ]
+    },
+    "SocialComment": {
+      "title": "SocialComment",
+      "description": "Comment or nested reply on a community post or RED LINE VIDEO.",
+      "type": "object",
+      "properties": {
+        "parentId": { "type": "string" },
+        "replyToCommentId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "text": { "type": "string" },
+        "likedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "parentId", "replyToCommentId", "authorId", "authorName", "authorVerified",
+        "text", "likedByUserIds", "createdAt", "updatedAt"
+      ]
+    },
+    "RedLineVideoItem": {
+      "title": "RedLineVideoItem",
+      "description": "Standalone RED LINE VIDEO entry with Media3 progressive stream URL, cover thumbnail, privacy, category, hashtags, and engagement metrics.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorAvatarBase64": { "type": "string" },
+        "creatorVerified": { "type": "boolean" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "hashtags": { "type": "array", "items": { "type": "string" } },
+        "privacy": { "type": "string", "enum": ["PUBLIC", "FOLLOWERS", "PRIVATE"] },
+        "videoStreamUrl": { "type": "string" },
+        "localFallbackPath": { "type": "string" },
+        "coverBase64": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "trimStartMs": { "type": "integer" },
+        "trimEndMs": { "type": "integer" },
+        "audioTrackTitle": { "type": "string" },
+        "isVertical": { "type": "boolean" },
+        "qualityLabels": { "type": "array", "items": { "type": "string" } },
+        "likedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "viewsCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "watchTimeTotalSec": { "type": "integer" },
+        "watchSessionsCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "creatorId", "creatorName", "creatorAvatarBase64", "creatorVerified", "title", "description",
+        "category", "hashtags", "privacy", "videoStreamUrl", "coverBase64", "durationSec",
+        "qualityLabels", "likedByUserIds", "viewsCount", "commentsCount", "sharesCount",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SocialStory": {
+      "title": "SocialStory",
+      "description": "24-hour ephemeral RED LINE Story with photo/video/gradient canvas, stickers, safe links, 5 privacy modes, reactions, viewers, and owner-private archive.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatarBase64": { "type": "string" },
+        "authorVerified": { "type": "boolean" },
+        "authorTopTitle": { "type": "string" },
+        "showTitleBadge": { "type": "boolean" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO", "TEXT_GRADIENT"] },
+        "mediaBase64": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "localFallbackPath": { "type": "string" },
+        "captionText": { "type": "string" },
+        "backgroundStyleId": { "type": "string" },
+        "stickers": { "type": "array", "items": { "type": "string" } },
+        "linkUrl": { "type": "string" },
+        "linkLabel": { "type": "string" },
+        "privacyMode": {
+          "type": "string",
+          "enum": ["EVERYONE", "FOLLOWERS", "APPROVED_CLOSE_FOLLOWERS", "SPECIFIC_PEOPLE", "HIDE_FROM_SPECIFIC"]
+        },
+        "allowedUserIds": { "type": "array", "items": { "type": "string" } },
+        "hiddenUserIds": { "type": "array", "items": { "type": "string" } },
+        "viewedByUserIds": { "type": "array", "items": { "type": "string" } },
+        "reactionsByUser": { "type": "object" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId", "authorName", "authorAvatarBase64", "authorVerified",
+        "mediaType", "mediaBase64", "videoUrl", "captionText", "backgroundStyleId",
+        "stickers", "linkUrl", "linkLabel", "privacyMode", "allowedUserIds",
+        "hiddenUserIds", "viewedByUserIds", "reactionsByUser", "expiresAtMillis",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SocialFollowEdge": {
+      "title": "SocialFollowEdge",
+      "description": "Follow edge connecting a user to another user (active or pending private request) or to an AL RED LINE entity.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followerName": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["USER", "ENTITY"] },
+        "targetName": { "type": "string" },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "followerId", "followerName", "targetId", "targetType", "targetName", "status",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SocialNotificationItem": {
+      "title": "SocialNotificationItem",
+      "description": "Real-time notification covering all AL RED LINE social, messaging, video, stories, achievement, and live ranking title events.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "NEW_FOLLOWER", "POST_LIKE", "POST_COMMENT", "COMMENT_REPLY", "POST_SHARE",
+            "NEW_MESSAGE", "MESSAGE_REQUEST", "POST_MENTION", "COMMENT_MENTION",
+            "NEW_VIDEO", "ACHIEVEMENT_RANKING_UPDATE", "PROFILE_ENTITY_UPDATE",
+            "TITLE_GRANTED", "RANKING_CHANGED", "STORY_REPLY", "STORY_REACTION"
+          ]
+        },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "bodyAr": { "type": "string" },
+        "bodyEn": { "type": "string" },
+        "targetRoute": { "type": "string" },
+        "targetId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recipientId", "actorId", "actorName", "type", "titleAr", "titleEn",
+        "bodyAr", "bodyEn", "targetRoute", "targetId", "read", "createdAt", "updatedAt"
+      ]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Abuse, spam, impersonation, or unsafe content report submitted by users and readable/reviewable strictly by the standalone Super-Admin panel.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "VIDEO", "STORY", "COMMENT", "MESSAGE", "USER"] },
+        "targetId": { "type": "string" },
+        "targetOwnerId": { "type": "string" },
+        "reasonCode": {
+          "type": "string",
+          "enum": ["SPAM", "HARASSMENT", "IMPERSONATION", "PHISHING_LINK", "INAPPROPRIATE", "MISINFORMATION", "OTHER"]
+        },
+        "details": { "type": "string" },
+        "evidenceSnapshot": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWING", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "reporterId", "reporterName", "targetType", "targetId", "targetOwnerId",
+        "reasonCode", "details", "evidenceSnapshot", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "IdentityProfileDoc": {
+      "title": "IdentityProfileDoc",
+      "description": "AL RED LINE IDENTITY CARD root document with unique non-repeating identityNumber and 5-layer verification flags.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "identityNumber": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "bio": { "type": "string" },
+        "identityCreatedAt": { "type": "string", "format": "date-time" },
+        "accountVerified": { "type": "boolean" },
+        "personIdentityVerified": { "type": "boolean" },
+        "verifiedAchievementsCount": { "type": "integer" },
+        "titlesCount": { "type": "integer" },
+        "activeDomainsCount": { "type": "integer" },
+        "overallStatusCode": { "type": "string" },
+        "overallStatusLabelAr": { "type": "string" },
+        "overallStatusLabelEn": { "type": "string" },
+        "primaryTitleTextAr": { "type": "string" },
+        "primaryTitleTextEn": { "type": "string" },
+        "primaryTitleDomainId": { "type": "string" },
+        "showPrimaryTitleGlobally": { "type": "boolean" },
+        "qrVerificationHash": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "identityNumber", "displayName", "username", "avatarBase64", "bio",
+        "identityCreatedAt", "accountVerified", "personIdentityVerified",
+        "verifiedAchievementsCount", "titlesCount", "activeDomainsCount",
+        "overallStatusCode", "overallStatusLabelAr", "overallStatusLabelEn",
+        "primaryTitleTextAr", "primaryTitleTextEn", "primaryTitleDomainId",
+        "showPrimaryTitleGlobally", "qrVerificationHash", "createdAt", "updatedAt"
+      ]
+    },
+    "IdentityDomainDoc": {
+      "title": "IdentityDomainDoc",
+      "description": "Extensible independent identity domain definition (17+ built-in and custom domains).",
+      "type": "object",
+      "properties": {
+        "domainId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "accentHex": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "domainId", "nameAr", "nameEn", "descriptionAr", "descriptionEn",
+        "iconKey", "accentHex", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "DomainCategoryDoc": {
+      "title": "DomainCategoryDoc",
+      "description": "Sub-category or specialty linked to an independent identity domain.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "linkedClassificationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "categoryId", "domainId", "nameAr", "nameEn", "linkedClassificationId", "createdAt", "updatedAt"
+      ]
+    },
+    "DomainLevelDoc": {
+      "title": "DomainLevelDoc",
+      "description": "Independent non-sequential per-domain excellence tier for a user (never shared across domains).",
+      "type": "object",
+      "properties": {
+        "levelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "levelCode": { "type": "string" },
+        "verifiedCount": { "type": "integer" },
+        "bestRank": { "type": "integer" },
+        "bestSpatialScope": { "type": "string" },
+        "evidenceSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "levelId", "userId", "domainId", "levelCode", "verifiedCount",
+        "bestRank", "bestSpatialScope", "evidenceSummary", "createdAt", "updatedAt"
+      ]
+    },
+    "AchievementRecordDoc": {
+      "title": "AchievementRecordDoc",
+      "description": "User-submitted achievement claim pending official review and independent verification.",
+      "type": "object",
+      "properties": {
+        "recordId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "rankingId": { "type": "string" },
+        "claimedRank": { "type": "integer" },
+        "spatialScope": { "type": "string" },
+        "spatialLabel": { "type": "string" },
+        "temporalScope": { "type": "string" },
+        "temporalLabel": { "type": "string" },
+        "evidenceUrls": { "type": "array", "items": { "type": "string" } },
+        "independentSources": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "reviewerNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "recordId", "userId", "domainId", "categoryId", "titleAr", "titleEn",
+        "rankingId", "claimedRank", "spatialScope", "spatialLabel",
+        "temporalScope", "temporalLabel", "evidenceUrls", "independentSources",
+        "status", "reviewerNote", "createdAt", "updatedAt"
+      ]
+    },
+    "VerifiedAchievementDoc": {
+      "title": "VerifiedAchievementDoc",
+      "description": "Officially verified and endorsed achievement record bound to user, domain, ranking, and evidence.",
+      "type": "object",
+      "properties": {
+        "achievementId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "rankingId": { "type": "string" },
+        "rankPosition": { "type": "integer" },
+        "spatialScope": { "type": "string" },
+        "spatialLabel": { "type": "string" },
+        "temporalScope": { "type": "string" },
+        "temporalLabel": { "type": "string" },
+        "achievedDateIso": { "type": "string" },
+        "evidenceDocs": { "type": "array", "items": { "type": "string" } },
+        "independentSources": { "type": "array", "items": { "type": "string" } },
+        "approvingAuthority": { "type": "string" },
+        "reliabilityScore": { "type": "integer" },
+        "revoked": { "type": "boolean" },
+        "revocationReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "achievementId", "userId", "domainId", "categoryId", "titleAr", "titleEn",
+        "rankingId", "rankPosition", "spatialScope", "spatialLabel",
+        "temporalScope", "temporalLabel", "achievedDateIso", "evidenceDocs",
+        "independentSources", "approvingAuthority", "reliabilityScore",
+        "revoked", "revocationReason", "createdAt", "updatedAt"
+      ]
+    },
+    "AchievementTitleDoc": {
+      "title": "AchievementTitleDoc",
+      "description": "Official ranking-backed title preserving historical lineage (Current, Historical, Annual, Seasonal, Continental, Global, Lifetime).",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "achievementId": { "type": "string" },
+        "rankingId": { "type": "string" },
+        "rankPosition": { "type": "integer" },
+        "labelAr": { "type": "string" },
+        "labelEn": { "type": "string" },
+        "periodType": { "type": "string" },
+        "spatialScope": { "type": "string" },
+        "spatialLabel": { "type": "string" },
+        "temporalLabel": { "type": "string" },
+        "earnedDateIso": { "type": "string" },
+        "approvingAuthority": { "type": "string" },
+        "evidenceDocs": { "type": "array", "items": { "type": "string" } },
+        "isCurrent": { "type": "boolean" },
+        "revoked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleId", "userId", "domainId", "achievementId", "rankingId", "rankPosition",
+        "labelAr", "labelEn", "periodType", "spatialScope", "spatialLabel",
+        "temporalLabel", "earnedDateIso", "approvingAuthority", "evidenceDocs",
+        "isCurrent", "revoked", "createdAt", "updatedAt"
+      ]
+    },
+    "RankingAwardDoc": {
+      "title": "RankingAwardDoc",
+      "description": "Official ranking award linking a live AL RED LINE ranking snapshot directly to a user identity.",
+      "type": "object",
+      "properties": {
+        "awardId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "rankingId": { "type": "string" },
+        "rankingTitle": { "type": "string" },
+        "rankPosition": { "type": "integer" },
+        "spatialScope": { "type": "string" },
+        "temporalLabel": { "type": "string" },
+        "generatedTitleId": { "type": "string" },
+        "awardedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "awardId", "userId", "domainId", "rankingId", "rankingTitle", "rankPosition",
+        "spatialScope", "temporalLabel", "generatedTitleId", "awardedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "IdentityHistoryDoc": {
+      "title": "IdentityHistoryDoc",
+      "description": "Append-only immutable audit timeline of identity creations, title grants, ranking updates, appeals, and revocations.",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "eventType": { "type": "string" },
+        "summaryAr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "relatedRecordId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "eventId", "userId", "domainId", "eventType", "summaryAr", "summaryEn",
+        "relatedRecordId", "actorId", "createdAt"
+      ]
+    },
+    "IdentityVerificationDoc": {
+      "title": "IdentityVerificationDoc",
+      "description": "5-layer verification request, appeal, or revocation review case.",
+      "type": "object",
+      "properties": {
+        "verificationId": { "type": "string" },
+        "userId": { "type": "string" },
+        "layerType": { "type": "string" },
+        "caseKind": { "type": "string" },
+        "targetRecordId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "statement": { "type": "string" },
+        "evidenceDocs": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string" },
+        "decisionNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "verificationId", "userId", "layerType", "caseKind", "targetRecordId", "domainId",
+        "statement", "evidenceDocs", "status", "decisionNote", "createdAt", "updatedAt"
+      ]
+    },
+    "IdentityBadgeDoc": {
+      "title": "IdentityBadgeDoc",
+      "description": "Visual domain badge earned strictly from verified domain excellence.",
+      "type": "object",
+      "properties": {
+        "badgeId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "badgeCode": { "type": "string" },
+        "labelAr": { "type": "string" },
+        "labelEn": { "type": "string" },
+        "accentHex": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "badgeId", "userId", "domainId", "badgeCode", "labelAr", "labelEn",
+        "accentHex", "createdAt", "updatedAt"
+      ]
+    },
+    "IdentityDomainStatDoc": {
+      "title": "IdentityDomainStatDoc",
+      "description": "Per-domain aggregate statistics powering MY DOMAINS and Same-Domain Comparison.",
+      "type": "object",
+      "properties": {
+        "statId": { "type": "string" },
+        "userId": { "type": "string" },
+        "domainId": { "type": "string" },
+        "verifiedAchievementsCount": { "type": "integer" },
+        "currentTitlesCount": { "type": "integer" },
+        "historicalTitlesCount": { "type": "integer" },
+        "bestRank": { "type": "integer" },
+        "activeYearsCount": { "type": "integer" },
+        "averageReliability": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "statId", "userId", "domainId", "verifiedAchievementsCount",
+        "currentTitlesCount", "historicalTitlesCount", "bestRank",
+        "activeYearsCount", "averageReliability", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminRoleAssignmentDoc": {
+      "title": "AdminRoleAssignmentDoc",
+      "description": "Server-side 7-role RBAC assignment powering the separate AL RED LINE Admin Control Panel.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": {
+          "type": "string",
+          "enum": [
+            "SUPER_ADMIN",
+            "SYSTEM_ADMIN",
+            "RANKING_ADMIN",
+            "VERIFICATION_ADMIN",
+            "CONTENT_MODERATOR",
+            "USER_SUPPORT",
+            "ANALYST"
+          ]
+        },
+        "active": { "type": "boolean" },
+        "assignedBy": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "email", "displayName", "role", "active", "assignedBy", "notes", "createdAt", "updatedAt"
+      ]
+    },
+    "PublishedRankingDoc": {
+      "title": "PublishedRankingDoc",
+      "description": "Central official ranking created by Admin Panel, processed by Spatial/Temporal Ranking Engine, approved, and consumed live by the User Application when PUBLISHED.",
+      "type": "object",
+      "properties": {
+        "rankingId": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descriptionAr": { "type": "string" },
+        "descriptionEn": { "type": "string" },
+        "domainId": { "type": "string" },
+        "entityType": { "type": "string" },
+        "spatialScope": { "type": "string", "enum": ["CITY", "COUNTRY", "CONTINENT", "WORLD"] },
+        "spatialRegion": { "type": "string" },
+        "temporalScope": { "type": "string", "enum": ["YEAR", "DECADE", "CENTURY", "FULL_HISTORY"] },
+        "temporalPeriod": { "type": "string" },
+        "capacityLimit": { "type": "integer" },
+        "status": { "type": "string", "enum": ["DRAFT", "PENDING_REVIEW", "PUBLISHED", "ARCHIVED"] },
+        "entries": { "type": "array", "items": { "type": "object" } },
+        "createdBy": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rankingId", "titleAr", "titleEn", "descriptionAr", "descriptionEn",
+        "domainId", "entityType", "spatialScope", "spatialRegion",
+        "temporalScope", "temporalPeriod", "capacityLimit", "status",
+        "entries", "createdBy", "approvedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "GlobalEntityDoc": {
+      "title": "GlobalEntityDoc",
+      "description": "Central verified entity profile managed by the Admin Panel (persons, companies, schools, universities, hospitals, sports teams, products, cars, games, animals) and displayed read-only in the User Application.",
+      "type": "object",
+      "properties": {
+        "entityId": { "type": "string" },
+        "entityType": {
+          "type": "string",
+          "enum": [
+            "PERSON", "COMPANY", "INSTITUTION", "SCHOOL", "UNIVERSITY",
+            "HOSPITAL", "SPORTS_TEAM", "CAR", "PHONE", "PRODUCT", "GAME_PLAYER", "ANIMAL", "VIDEO"
+          ]
+        },
+        "domainId": { "type": "string" },
+        "nameAr": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "countryOrOriginAr": { "type": "string" },
+        "countryOrOriginEn": { "type": "string" },
+        "summaryAr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "avatarBase64": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "linkedUserId": { "type": "string" },
+        "proofAuthority": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "entityId", "entityType", "domainId", "nameAr", "nameEn",
+        "countryOrOriginAr", "countryOrOriginEn", "summaryAr", "summaryEn",
+        "avatarBase64", "verified", "active", "linkedUserId", "proofAuthority",
+        "createdBy", "createdAt", "updatedAt"
+      ]
+    },
+    "AdminAuditLogDoc": {
+      "title": "AdminAuditLogDoc",
+      "description": "Strictly append-only immutable security audit trail of all Admin Panel governance actions.",
+      "type": "object",
+      "properties": {
+        "logId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorEmail": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "actionType": { "type": "string" },
+        "targetCollection": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summaryAr": { "type": "string" },
+        "summaryEn": { "type": "string" },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "CRITICAL"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "logId", "actorId", "actorEmail", "actorRole", "actionType",
+        "targetCollection", "targetId", "summaryAr", "summaryEn", "severity", "createdAt"
+      ]
+    },
+    "SystemHealthServiceDoc": {
+      "title": "SystemHealthServiceDoc",
+      "description": "Live health telemetry for decoupled AL RED LINE Backend Core engines.",
+      "type": "object",
+      "properties": {
+        "serviceId": { "type": "string" },
+        "serviceNameAr": { "type": "string" },
+        "serviceNameEn": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPERATIONAL", "DEGRADED", "MAINTENANCE"] },
+        "latencyMs": { "type": "integer" },
+        "uptimePercent": { "type": "number" },
+        "activeJobsCount": { "type": "integer" },
+        "notes": { "type": "string" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "serviceId", "serviceNameAr", "serviceNameEn", "status",
+        "latencyMs", "uptimePercent", "activeJobsCount", "notes", "updatedBy", "updatedAt"
+      ]
+    },
+    "DatabaseBackupDoc": {
+      "title": "DatabaseBackupDoc",
+      "description": "Immutable backup snapshot metadata restricted to SUPER_ADMIN and SYSTEM_ADMIN.",
+      "type": "object",
+      "properties": {
+        "backupId": { "type": "string" },
+        "label": { "type": "string" },
+        "collectionsIncluded": { "type": "array", "items": { "type": "string" } },
+        "recordCountEstimate": { "type": "integer" },
+        "status": { "type": "string", "enum": ["COMPLETED", "IN_PROGRESS", "FAILED"] },
+        "triggeredBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "backupId", "label", "collectionsIncluded", "recordCountEstimate",
+        "status", "triggeredBy", "createdAt"
+      ]
+    },
+    "UserFamilyTree": {
+      "title": "UserFamilyTree",
+      "description": "Per-user structured Family Tree graph, close friends (max 5), pet profile, and place shortcuts synchronized locally and to Firestore.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "familyId": { "type": "string" },
+        "familyNameAr": { "type": "string" },
+        "familyNameEn": { "type": "string" },
+        "payloadJson": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId", "familyId", "familyNameAr", "familyNameEn", "payloadJson",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "TitleHeart": {
+      "title": "TitleHeart",
+      "description": "Unified single-counter heart on an original verified title ID shared across Rankings, Messages, Chat, Home, Reels, Profile, and Entities. Document ID is strictly '{titleId}__{userId}'.",
+      "type": "object",
+      "properties": {
+        "titleId": { "type": "string" },
+        "userId": { "type": "string" },
+        "holderId": { "type": "string" },
+        "holderType": { "type": "string", "description": "One of '', 'person', 'entity', 'family', or 'video'." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "titleId", "userId", "holderId", "holderType", "createdAt"
+      ]
+    },
+    "RankingTableHeart": {
+      "title": "RankingTableHeart",
+      "description": "Independent heart on a ranking table ID, completely separate from title hearts, post hearts, and message reactions. Document ID is strictly '{rankingId}__{userId}'.",
+      "type": "object",
+      "properties": {
+        "rankingId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rankingId", "userId", "createdAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserDirectoryEntry" },
+      "description": "Root user directory document for live user count, 8-role governance, and remote account suspension."
+    },
+    "/system_config/{configId}": {
+      "schema": { "$ref": "#/entities/GlobalSystemConfig" },
+      "description": "Global real-time remote-control document (configId = 'global') for Maintenance Mode, feature kill-switches, disabled categories, and live banner."
+    },
+    "/system_announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/SystemAnnouncement" },
+      "description": "Global broadcast announcements pushed from the standalone Admin Control Panel to all AL RED LINE users."
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicSocialProfile" },
+      "description": "Public social profiles, privacy controls, blocked users, and saved bookmarks."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/SocialConversation" },
+      "description": "Encrypted direct and group conversations."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SocialMessage" },
+      "description": "Real-time messages inside direct and group conversations."
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Community feed posts (Text, Photo, Video, Mixed)."
+    },
+    "/social_posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments and nested replies on community posts."
+    },
+    "/social_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/RedLineVideoItem" },
+      "description": "Standalone RED LINE VIDEO uploads and curated streaming catalog."
+    },
+    "/social_videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/SocialComment" },
+      "description": "Comments and nested replies on RED LINE VIDEO clips."
+    },
+    "/social_stories/{storyId}": {
+      "schema": { "$ref": "#/entities/SocialStory" },
+      "description": "24-hour ephemeral RED LINE Stories and owner-private story archive."
+    },
+    "/social_follows/{followId}": {
+      "schema": { "$ref": "#/entities/SocialFollowEdge" },
+      "description": "Social follow graph linking users to users (active or pending) and AL RED LINE entities."
+    },
+    "/user_notifications/{userId}/items/{notificationId}": {
+      "schema": { "$ref": "#/entities/SocialNotificationItem" },
+      "description": "Owner-private real-time notification center covering all 12 activity types."
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Abuse and safety reports writable by signed-in users and readable strictly by Super Admin."
+    },
+    "/users/{userId}/entities/{entityId}": {
+      "schema": { "$ref": "#/entities/EntityLedgerEntry" },
+      "description": "User's spatiotemporal entity records for ranking computation."
+    },
+    "/users/{userId}/classifications/{classificationId}": {
+      "schema": { "$ref": "#/entities/ClassificationDefinition" },
+      "description": "User's extensible classification definitions."
+    },
+    "/users/{userId}/verification_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/VerificationRequest" },
+      "description": "User's achievement verification claims."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserLedgerSettings" },
+      "description": "User's ledger settings and followed entity IDs."
+    },
+    "/users/{userId}/account_profile/{profileId}": {
+      "schema": { "$ref": "#/entities/UserAccountProfile" },
+      "description": "User's account identity profile, 8-role RBAC assignment, email verification state, and owned entity IDs."
+    },
+    "/users/{userId}/entity_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/EntityOwnershipClaim" },
+      "description": "User-submitted entity creation, company ownership, school verification, and personal identity link requests."
+    },
+    "/users/{userId}/verified_achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/RecognizedAchievementEntry" },
+      "description": "Standalone achievements with 10 required fields and strict 5-tier verification gate."
+    },
+    "/users/{userId}/historical_records/{recordId}": {
+      "schema": { "$ref": "#/entities/HistoricalRecordEntry" },
+      "description": "Historical world and regional records across all 5 lifecycle statuses."
+    },
+    "/users/{userId}/verified_titles/{titleId}": {
+      "schema": { "$ref": "#/entities/VerifiedTitleEntry" },
+      "description": "Evidence-backed titles bound to classification, space, time, and verified proofs."
+    },
+    "/identity_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/IdentityProfileDoc" },
+      "description": "AL RED LINE IDENTITY CARD root records with unique non-repeating IDs."
+    },
+    "/identity_domains/{domainId}": {
+      "schema": { "$ref": "#/entities/IdentityDomainDoc" },
+      "description": "Extensible independent domains catalog (17+ built-in + custom)."
+    },
+    "/domain_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/DomainCategoryDoc" },
+      "description": "Domain sub-categories linked to AL RED LINE rankings."
+    },
+    "/domain_levels/{levelId}": {
+      "schema": { "$ref": "#/entities/DomainLevelDoc" },
+      "description": "Independent non-sequential per-domain excellence tiers."
+    },
+    "/achievement_records/{recordId}": {
+      "schema": { "$ref": "#/entities/AchievementRecordDoc" },
+      "description": "User-submitted achievement claims awaiting independent review."
+    },
+    "/achievement_titles/{titleId}": {
+      "schema": { "$ref": "#/entities/AchievementTitleDoc" },
+      "description": "Official ranking-backed titles preserving historical lineage."
+    },
+    "/ranking_awards/{awardId}": {
+      "schema": { "$ref": "#/entities/RankingAwardDoc" },
+      "description": "Live ranking awards linked from AL RED LINE rankings to user identities."
+    },
+    "/verified_achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/VerifiedAchievementDoc" },
+      "description": "Officially verified achievements with proof documents and authority."
+    },
+    "/identity_history/{eventId}": {
+      "schema": { "$ref": "#/entities/IdentityHistoryDoc" },
+      "description": "Append-only immutable audit log of grants, ranking updates, appeals, and revocations."
+    },
+    "/identity_verifications/{verificationId}": {
+      "schema": { "$ref": "#/entities/IdentityVerificationDoc" },
+      "description": "5-layer verification requests, appeals, and revocation reviews."
+    },
+    "/identity_badges/{badgeId}": {
+      "schema": { "$ref": "#/entities/IdentityBadgeDoc" },
+      "description": "Per-domain visual badges backed by verified achievements."
+    },
+    "/identity_domain_statistics/{statId}": {
+      "schema": { "$ref": "#/entities/IdentityDomainStatDoc" },
+      "description": "Per-domain aggregate metrics for MY DOMAINS and Same-Domain Comparison."
+    },
+    "/admin_roles/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRoleAssignmentDoc" },
+      "description": "Server-side 7-role RBAC directory governing the separate Admin Control Panel."
+    },
+    "/published_rankings/{rankingId}": {
+      "schema": { "$ref": "#/entities/PublishedRankingDoc" },
+      "description": "Central official rankings published by the Admin Panel and streamed live to the User App."
+    },
+    "/global_entities/{entityId}": {
+      "schema": { "$ref": "#/entities/GlobalEntityDoc" },
+      "description": "Central verified entity catalog managed by the Admin Panel."
+    },
+    "/admin_audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLogDoc" },
+      "description": "Strictly append-only immutable audit log of all Admin Panel actions."
+    },
+    "/system_health/{serviceId}": {
+      "schema": { "$ref": "#/entities/SystemHealthServiceDoc" },
+      "description": "Live health and uptime telemetry for decoupled AL RED LINE Backend Core engines."
+    },
+    "/database_backups/{backupId}": {
+      "schema": { "$ref": "#/entities/DatabaseBackupDoc" },
+      "description": "Immutable database snapshot manifests managed by SUPER_ADMIN and SYSTEM_ADMIN."
+    },
+    "/user_family_trees/{userId}": {
+      "schema": { "$ref": "#/entities/UserFamilyTree" },
+      "description": "Owner-managed family tree graph, close friends (max 5), pet, and place shortcuts readable by signed-in profile visitors via direct get."
+    },
+    "/title_hearts/{heartId}": {
+      "schema": { "$ref": "#/entities/TitleHeart" },
+      "description": "Unified per-user heart toggle keyed by '{titleId}__{userId}' for a verified title shared across every screen."
+    },
+    "/ranking_table_hearts/{heartId}": {
+      "schema": { "$ref": "#/entities/RankingTableHeart" },
+      "description": "Independent per-user heart toggle keyed by '{rankingId}__{userId}' for ranking tables."
+    }
+  }
+}

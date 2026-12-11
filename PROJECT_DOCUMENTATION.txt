@@ -1,0 +1,154 @@
+================================================================================
+AL RED LINE (SD GENESIS) - COMPLETE PROJECT DOCUMENTATION
+================================================================================
+
+1. PROJECT IDENTITY & OVERVIEW
+--------------------------------------------------------------------------------
+- Application Name       : AL RED LINE ("from SD GENESIS")
+- Android Application ID : com.aistudio.alredline.qxvzkm
+- Namespace              : com.example
+- Version                : 1.0 (versionCode = 1)
+- Purpose                : Global spatiotemporal ranking, historical verification,
+                           entity identity ledger, encrypted real-time messaging,
+                           stories, community feed, and RED LINE VIDEO platform.
+
+2. TECHNOLOGY STACK & FRAMEWORKS
+--------------------------------------------------------------------------------
+- Platform               : Native Android (Single-module Gradle project `:app`)
+- Primary Language       : Kotlin 2.4.21 (Java 11 bytecode target)
+- UI Architecture        : Jetpack Compose (Compose BOM 2024.09.00) + Material 3
+                           + Hybrid HTML/CSS/JS WebView Controllers for:
+                           * app/src/main/assets/home.html
+                           * app/src/main/assets/rankings.html
+                           * app/src/main/assets/messages.html
+                           * app/src/main/assets/reels.html
+                           * app/src/main/assets/account_screens.html
+- Navigation             : Jetpack Navigation Compose (2.8.9)
+- State Management       : MVVM with AndroidViewModel + Kotlin Coroutines / StateFlow
+- Media & Imaging        : AndroidX Media3 ExoPlayer (1.5.1), Coil Compose (2.7.0)
+- Authentication         : Firebase Auth + Jetpack Credential Manager (1.5.0)
+                           + Google Identity Services (`googleid` 1.1.1)
+- Cloud Backend          : Firebase Firestore (named database) + Firebase Storage
+- Build System           : Gradle 9.3.1 (Kotlin DSL) + Android Gradle Plugin 9.1.1
+                           + Version Catalog (`gradle/libs.versions.toml`)
+- Local Testing          : JUnit 4, Robolectric (4.16.1), Compose UI Test,
+                           Kotlinx Coroutines Test, and Node.js Firestore Rules
+                           unit tests (`@firebase/rules-unit-testing`)
+
+3. SDK & BUILD VERSIONS
+--------------------------------------------------------------------------------
+- compileSdk             : 36 (minorApiLevel = 1)
+- targetSdk              : 36
+- minSdk                 : 24
+- JVM Target             : Java 11 (`JavaVersion.VERSION_11`)
+- Required JDK           : JDK 17+ (to run AGP 9.1.1 / Gradle 9.3.1)
+
+4. PROJECT DIRECTORY ORGANIZATION (236 FILES TOTAL)
+--------------------------------------------------------------------------------
+- Root configuration:
+  * build.gradle.kts, settings.gradle.kts, gradle.properties, gradlew
+  * gradle/libs.versions.toml, gradle/wrapper/gradle-wrapper.{jar,properties}
+  * metadata.json, .gitignore, .env.example
+- Database & security configuration:
+  * firebase.json (named database + Firestore Emulator on 127.0.0.1:8085)
+  * firebase-blueprint.json (complete schema blueprint for all collections)
+  * firestore.rules (Zero-Trust RBAC + messaging/identity/entity rules)
+  * firestore.test.js (17 Node.js Firestore Emulator security & E2E tests)
+- Android Application Module (`app/`):
+  * app/build.gradle.kts, app/proguard-rules.pro, app/.gitignore
+  * app/google-services.json, app/src/main/AndroidManifest.xml
+  * app/src/main/java/com/example/MainActivity.kt
+  * core/        -> CentralCoreOrchestrator.kt (central architecture wiring)
+  * model/       -> Domain, Social, Identity, Family Tree & Central models (5 files)
+  * data/        -> Local preferences (`data/local/`), seed catalogs (`data/*.kt`),
+                    and Firebase repositories (`data/firebase/`, 10 files)
+  * engine/      -> Spatiotemporal ranking, Global Search, E2EE AES-GCM crypto,
+                    Offline Message Outbox Store, Anti-Manipulation, Media Storage,
+                    QA, Family Tree, User Governance engines (23 files)
+  * viewmodel/   -> MainViewModel.kt, SocialViewModel.kt, IdentityViewModel.kt
+  * ui/          -> AlRedLineApp.kt (root NavHost & adaptive shell),
+                    ui/theme/ (Color, Theme, Type), ui/components/ (16 files),
+                    ui/screens/ (43 screen & payload bridge files)
+  * assets/      -> 5 production WebView HTML bundles (home, rankings, messages,
+                    reels, account_screens)
+  * res/         -> Bundled fonts (`cairo.ttf`, `cinzel.ttf`, `inter.ttf`,
+                    `pt_sans.ttf`, `spline_sans_mono.ttf`, `titillium_web.ttf`),
+                    app logos, adaptive mipmap launcher icons, XML rules & strings
+- Automated Tests (`app/src/test/` & `app/src/androidTest/`):
+  * 27 JVM / Robolectric unit & Compose UI test suites
+  * 1 Android instrumented test template
+- Documentation & Design Archives:
+  * docs/RELEASE_AND_DEPLOYMENT_GUIDE.md, docs/ADMIN_PANEL_ANDROID_PROMPT.md
+  * legacy_logos_backup/ (preserved prior logo assets per project owner request)
+  * public/assets/aistudio/ (original design reference HTML/image assets)
+
+5. DEPENDENCY INSTALLATION & BUILD COMMANDS
+--------------------------------------------------------------------------------
+Gradle automatically downloads and resolves all libraries defined in
+`gradle/libs.versions.toml` and `app/build.gradle.kts` on first sync/build.
+
+  1) Debug Keystore Setup (Excluded from Archive for Security):
+     `app/build.gradle.kts` references `${rootDir}/debug.keystore` for debug
+     builds. Before building locally in a fresh environment, generate a standard
+     local debug keystore at project root (or let Android Studio generate one):
+       keytool -genkeypair -v -keystore debug.keystore \
+         -storepass android -alias androiddebugkey -keypass android \
+         -keyalg RSA -keysize 2048 -validity 10000 \
+         -dname "CN=Android Debug,O=Android,C=US"
+
+  2) Verify / Build Debug APK:
+       gradle :app:assembleDebug
+       (or ./gradlew :app:assembleDebug)
+
+  3) Run Full JVM + Robolectric Unit & UI Test Suite:
+       gradle :app:testDebugUnitTest --console=plain
+
+  4) Build Release APK / Play Store Bundle (AAB):
+       gradle :app:assembleRelease
+       gradle :app:bundleRelease
+
+6. EXTERNAL SERVICES & DATABASE CONFIGURATION
+--------------------------------------------------------------------------------
+- Firebase Project ID    : gen-lang-client-0448585767
+- Firestore Database ID  : Configured in `app/src/main/res/values/firebase_applet_config.xml`
+                           (`R.string.firestore_database_id` =
+                            `ai-studio-android-893b5639-f9c7-4498-810c-94a4a9d56727`)
+                           and in `firebase.json`. Always connect using the named
+                           database ID rather than `(default)`.
+- Firebase Auth & Sign-In: Uses Credential Manager (`GetSignInWithGoogleOption`)
+                           and Firebase Authentication. Ensure the SHA-1 / SHA-256
+                           of your local keystore is registered in Firebase Console
+                           when testing Google Sign-In on a new machine/device.
+- Firebase Storage       : Used for chat media/voice/file uploads when online.
+- Firestore Rules & Emulator Tests:
+  * Rules file           : `firestore.rules`
+  * Emulator host/port   : `127.0.0.1:8085` (configured in `firebase.json`)
+  * Run rules tests:
+      firebase emulators:start --only firestore --project gen-lang-client-0448585767
+      FIRESTORE_EMULATOR_HOST="127.0.0.1:8085" node --test firestore.test.js
+  * Deploy rules:
+      firebase deploy --only firestore:rules
+
+7. ENVIRONMENT VARIABLES & SECRETS (ZERO SECRETS PACKAGED)
+--------------------------------------------------------------------------------
+No real API keys, passwords, private keystores, or tokens are bundled in this
+archive. Configure environment variables safely as follows:
+
+- `.env` (gitignored; template provided in `.env.example`, read by Secrets Gradle
+  Plugin `com.google.android.libraries.mapsplatform.secrets-gradle-plugin`):
+  * `GEMINI_API_KEY` (optional, currently commented out in `.env.example`; only
+    needed if enabling direct Gemini API usage via BuildConfig).
+  * `FIREBASE_APPCHECK_DEBUG_TOKEN` (optional debug token; ignored in default
+    secrets list unless explicitly configured for App Check debug testing).
+
+- Release Signing Environment Variables (used by `app/build.gradle.kts` `release`
+  signingConfig when creating signed release builds):
+  * `KEYSTORE_PATH`  : Absolute path to your release upload `.jks` keystore
+                       (defaults to `${rootDir}/my-upload-key.jks`).
+  * `STORE_PASSWORD` : Release keystore password.
+  * `KEY_PASSWORD`   : Release key password (keyAlias is `upload`).
+
+- Local `debug.keystore` (and `debug.keystore.base64` from the original container)
+  as well as the temporary `.qa_backup_messaging/` snapshot folder were excluded
+  from `AL_RED_LINE_COMPLETE_PROJECT.zip` and logged in `PROJECT_FILES_MANIFEST.txt`.
+================================================================================

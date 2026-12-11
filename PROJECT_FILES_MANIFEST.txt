@@ -1,0 +1,266 @@
+================================================================================
+AL RED LINE - PROJECT FILES MANIFEST & SHA-256 VERIFICATION LEDGER
+================================================================================
+Archive Name       : AL_RED_LINE_COMPLETE_PROJECT.zip
+Extracted Files    : 236
+Total Size (Bytes) : 13948490
+Verification       : VERIFIED (ZIP read-back size & SHA-256 matched 100%)
+
+FORMAT: INDEX | FILENAME | RELATIVE_PATH | TYPE | SIZE_BYTES | STATUS | SHA256
+--------------------------------------------------------------------------------
+001 | .env.example | .env.example | PROJECT_CONFIG | 388 | EXTRACTED_IN_ZIP | ad3ed5a69c9b1e2c5d92ed5e01b9bd2bfdecf1545924144d11d94aaf2ea9c2b3
+002 | .gitignore | .gitignore | PROJECT_CONFIG | 265 | EXTRACTED_IN_ZIP | 21a377d35d8ac39ff1876fac65e671afa32685c9eec2bd0a2b0486eaa378b78b
+003 | .gitignore | app/.gitignore | PROJECT_CONFIG | 7 | EXTRACTED_IN_ZIP | 5b46eb48d96e8571e8c93e4ef4f6ffbe6807b6d7350664a36a064e1167a32718
+004 | build.gradle.kts | app/build.gradle.kts | BUILD_CONFIG | 5578 | EXTRACTED_IN_ZIP | 7a4b1db25f91b499bd4ca1019b5fbf519e853760741a391154eb34439c713553
+005 | google-services.json | app/google-services.json | FIREBASE_DB_AND_RULES | 2477 | EXTRACTED_IN_ZIP | 3adebdc411519d6812887bc47bead7d8914fbe4f7d854a63e19c1e380e3f9ce0
+006 | proguard-rules.pro | app/proguard-rules.pro | BUILD_CONFIG | 751 | EXTRACTED_IN_ZIP | 1cf8c57e8f79c250b0af9c1a5a4edad71a5c348a79ab70243b6bae086c150ad2
+007 | ExampleInstrumentedTest.kt | app/src/androidTest/java/com/example/ExampleInstrumentedTest.kt | TEST_CODE | 643 | EXTRACTED_IN_ZIP | c6ef958cafb00dbec798a71f5be604e9cf56189676312bea40f63dd07ca0d674
+008 | AndroidManifest.xml | app/src/main/AndroidManifest.xml | ANDROID_MANIFEST | 2080 | EXTRACTED_IN_ZIP | ba8537f56795f6805b14e02e93ca316600a56f327d4736269607e3f79ad29ad1
+009 | account_screens.html | app/src/main/assets/account_screens.html | WEBVIEW_UI_ASSET | 77724 | EXTRACTED_IN_ZIP | f40c34fc6533194c7711a485a1ff3ff5fce917d5ca6a56ec4e18756d1509b96c
+010 | home.html | app/src/main/assets/home.html | WEBVIEW_UI_ASSET | 404176 | EXTRACTED_IN_ZIP | d85eaaa9b011dd827eb65102b94eefd7ceb8469fafd8ba5d274e8bb18337a895
+011 | messages.html | app/src/main/assets/messages.html | WEBVIEW_UI_ASSET | 97190 | EXTRACTED_IN_ZIP | d55f1ea1130a084a016cbbe22e590c64a7f541ba293c2b4540a98f95e84b0b94
+012 | rankings.html | app/src/main/assets/rankings.html | WEBVIEW_UI_ASSET | 420923 | EXTRACTED_IN_ZIP | 82c62a8a950a92b63c80c0990bcd6d62449466a0807d43bdae3db774ce9b568c
+013 | reels.html | app/src/main/assets/reels.html | WEBVIEW_UI_ASSET | 158026 | EXTRACTED_IN_ZIP | 601465e0a908ed9802d5e5117d4ca8f8a75c73202c0b5d187cc512605ddd8fc0
+014 | MainActivity.kt | app/src/main/java/com/example/MainActivity.kt | KOTLIN_SOURCE | 667 | EXTRACTED_IN_ZIP | 8d8781248dcee63e0acebe943110f0cd4173b7cabc47bc9fde77537ed7046bac
+015 | CentralCoreOrchestrator.kt | app/src/main/java/com/example/core/CentralCoreOrchestrator.kt | KOTLIN_SOURCE | 13400 | EXTRACTED_IN_ZIP | ae72089329e28c967ef226a141ed01dade4cb68310262633853aad27de44e8a8
+016 | DemoLedgerData.kt | app/src/main/java/com/example/data/DemoLedgerData.kt | KOTLIN_SOURCE | 84840 | EXTRACTED_IN_ZIP | 31fe6c5d05567b6215de7b2f78fc27dacae8b9c2aaea2de9f0dafa1424cc301f
+017 | Phase3SeedTelemetry.kt | app/src/main/java/com/example/data/Phase3SeedTelemetry.kt | KOTLIN_SOURCE | 9195 | EXTRACTED_IN_ZIP | 6045ec9c2617226174598ed65512fe5eadc5d7b357c659ba09043d5f3027a000
+018 | Phase4EntityGraphSeed.kt | app/src/main/java/com/example/data/Phase4EntityGraphSeed.kt | KOTLIN_SOURCE | 53916 | EXTRACTED_IN_ZIP | 2eb620aaf300f711e3e132a36f17666546072d15e524beb7a81688576724f8cf
+019 | Phase5RecognitionSeed.kt | app/src/main/java/com/example/data/Phase5RecognitionSeed.kt | KOTLIN_SOURCE | 28868 | EXTRACTED_IN_ZIP | ecd7f8e47b2d049847d5d4678415dfc1feae54b0b7191a6da3e5a24174dd7cfe
+020 | AuthManager.kt | app/src/main/java/com/example/data/firebase/AuthManager.kt | KOTLIN_SOURCE | 13596 | EXTRACTED_IN_ZIP | 31bc40b392851ace58dab9957b468834f5a468bc9347ac946ab4ccd49bbe7c8c
+021 | FirestoreCentralPlatformRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreCentralPlatformRepository.kt | KOTLIN_SOURCE | 9603 | EXTRACTED_IN_ZIP | 148c5b52819278af670a129fd1efd899d901d783dfe352b641d3c1bab8b5a111
+022 | FirestoreErrorHandler.kt | app/src/main/java/com/example/data/firebase/FirestoreErrorHandler.kt | KOTLIN_SOURCE | 2365 | EXTRACTED_IN_ZIP | e452e68a6e7e12e4225f2b7d55b4bfc5a3989f3cad80caa0effae02b9df176d8
+023 | FirestoreHeartsRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreHeartsRepository.kt | KOTLIN_SOURCE | 18731 | EXTRACTED_IN_ZIP | da1504552e51549e6e06620047285a7118e49905585fabd696fb18739cbaddc2
+024 | FirestoreIdentityRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreIdentityRepository.kt | KOTLIN_SOURCE | 29105 | EXTRACTED_IN_ZIP | 0aafa2bc769be78138d1bddabea5be30465300be9c70811f34393447030b2a9b
+025 | FirestoreLedgerRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreLedgerRepository.kt | KOTLIN_SOURCE | 33676 | EXTRACTED_IN_ZIP | 0277f119f2eee6e4f041375b38037be9e28995924818f2e485f2fea47524166c
+026 | FirestoreModels.kt | app/src/main/java/com/example/data/firebase/FirestoreModels.kt | KOTLIN_SOURCE | 40012 | EXTRACTED_IN_ZIP | a6d632db32702642ba2fe124ba5f3b8519c06db28cb3b766c975c91f455a1558
+027 | FirestoreProfileFamilyRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreProfileFamilyRepository.kt | KOTLIN_SOURCE | 6867 | EXTRACTED_IN_ZIP | efe614cac70e4d5e4550b966b6903c3e2ab0bdc81e7b39c578ed9b81ef108d89
+028 | FirestoreSocialModels.kt | app/src/main/java/com/example/data/firebase/FirestoreSocialModels.kt | KOTLIN_SOURCE | 18426 | EXTRACTED_IN_ZIP | 81ae75bf8b499b834c143a79ee1c4acee450b5f1aa07e647d41ec4c7e122b3a9
+029 | FirestoreSocialRepository.kt | app/src/main/java/com/example/data/firebase/FirestoreSocialRepository.kt | KOTLIN_SOURCE | 64689 | EXTRACTED_IN_ZIP | e75b251e171488c42eb0d989f57ae4066cd901fd2d9189fb2c11135db3787fd6
+030 | AlRedLineLanguagePrefs.kt | app/src/main/java/com/example/data/local/AlRedLineLanguagePrefs.kt | KOTLIN_SOURCE | 1246 | EXTRACTED_IN_ZIP | 16ad87c4bc98aa07d5977ca3ec9749987f28003e7c58d84800318529b0c8b4d3
+031 | AchievementsRecognitionEngine.kt | app/src/main/java/com/example/engine/AchievementsRecognitionEngine.kt | KOTLIN_SOURCE | 22290 | EXTRACTED_IN_ZIP | ca58aabcd32eb5a76f81b817b88cafd9cc4b70756b9af01b2f3d6acd214c280d
+032 | AntiManipulationGuard.kt | app/src/main/java/com/example/engine/AntiManipulationGuard.kt | KOTLIN_SOURCE | 11391 | EXTRACTED_IN_ZIP | 1a4c45f1929393c676e569a0b902071761f8ac64c66009d410fc4acdd218482c
+033 | CriteriaEvaluationEngine.kt | app/src/main/java/com/example/engine/CriteriaEvaluationEngine.kt | KOTLIN_SOURCE | 12667 | EXTRACTED_IN_ZIP | 9efe395bd738710d89940119f302bb435295ac556e2a444a7d5687476764a54c
+034 | DocumentSafetyValidator.kt | app/src/main/java/com/example/engine/DocumentSafetyValidator.kt | KOTLIN_SOURCE | 7955 | EXTRACTED_IN_ZIP | 4e824e9c2d32628a9f83b41919f913d8d0f00fca073befb0816e1bb04a592adc
+035 | EntityAchievementLedger.kt | app/src/main/java/com/example/engine/EntityAchievementLedger.kt | KOTLIN_SOURCE | 3416 | EXTRACTED_IN_ZIP | d7eba184b868502f6db5b33027e55c37770f623fcd4af8be54efb4c3cfabbf62
+036 | EntityIdentityRegistry.kt | app/src/main/java/com/example/engine/EntityIdentityRegistry.kt | KOTLIN_SOURCE | 12697 | EXTRACTED_IN_ZIP | fad40b2c5708d5224681ad5104e747f80fdc016fd4771efab892554ad006c8ab
+037 | EntityRelationshipGraph.kt | app/src/main/java/com/example/engine/EntityRelationshipGraph.kt | KOTLIN_SOURCE | 6434 | EXTRACTED_IN_ZIP | 7c3d41da9dd6755c30d3632d83f6ed80fe3e665028f6d9334d2649694708c617
+038 | EntityTypeRegistry.kt | app/src/main/java/com/example/engine/EntityTypeRegistry.kt | KOTLIN_SOURCE | 7982 | EXTRACTED_IN_ZIP | 700ea73bb5fbd0404b2ff9a8595d4d51569aa6b9877c6d9a360723be36292ea5
+039 | FamilyTreeEngine.kt | app/src/main/java/com/example/engine/FamilyTreeEngine.kt | KOTLIN_SOURCE | 28519 | EXTRACTED_IN_ZIP | c06e2f8d93dc2a791da37015be817b018b1cbde27881ccbcb1223b758ec5a751
+040 | GlobalRankingsEngine.kt | app/src/main/java/com/example/engine/GlobalRankingsEngine.kt | KOTLIN_SOURCE | 10206 | EXTRACTED_IN_ZIP | 5e5ea271b3018ff44735325cda8c4ed306f56789f74d48d970c8e489a0b7742c
+041 | GlobalSearchEngine.kt | app/src/main/java/com/example/engine/GlobalSearchEngine.kt | KOTLIN_SOURCE | 48185 | EXTRACTED_IN_ZIP | 71372bd0adcd4b93de7f508823be29698a92ee14b3fe8002c1e887c4a34ba177
+042 | IdentityEcosystemEngine.kt | app/src/main/java/com/example/engine/IdentityEcosystemEngine.kt | KOTLIN_SOURCE | 70445 | EXTRACTED_IN_ZIP | 64f184b8dcf351ce906fbd37adb7e07889cf6db7fe3b839ed7a804b4150556e4
+043 | MessageOutboxStore.kt | app/src/main/java/com/example/engine/MessageOutboxStore.kt | KOTLIN_SOURCE | 10093 | EXTRACTED_IN_ZIP | e6443b7fe292360f830623885330317147afce148197826d83feec928d707ac8
+044 | PermanentMediaStorageEngine.kt | app/src/main/java/com/example/engine/PermanentMediaStorageEngine.kt | KOTLIN_SOURCE | 15482 | EXTRACTED_IN_ZIP | 09895cef76034a46374ab4451eb62c26d971aa1a02545a9eaba3f521d5e94528
+045 | RankingHistoryLedger.kt | app/src/main/java/com/example/engine/RankingHistoryLedger.kt | KOTLIN_SOURCE | 5167 | EXTRACTED_IN_ZIP | b2c7ade57b69af13c55e6ba564b9252333cb70bca438539e2e41b1a98b5938f0
+046 | ReleaseQualityAssuranceEngine.kt | app/src/main/java/com/example/engine/ReleaseQualityAssuranceEngine.kt | KOTLIN_SOURCE | 47751 | EXTRACTED_IN_ZIP | 1e341191646d20b9c32c6f7d4a4a6f1d71ba2f3b86b1f8eed6d3006e7077762b
+047 | SocialEcosystemEngines.kt | app/src/main/java/com/example/engine/SocialEcosystemEngines.kt | KOTLIN_SOURCE | 15918 | EXTRACTED_IN_ZIP | 7cbb3737b05283a245b6d5aa23575763c46e6e0225c392421df3bbf19dcdbe27
+048 | SocialSecurityAndMediaEngine.kt | app/src/main/java/com/example/engine/SocialSecurityAndMediaEngine.kt | KOTLIN_SOURCE | 19566 | EXTRACTED_IN_ZIP | 059ad9376e5b55595175a92449054edfc04e205338d0f7f2333ac6fc94636d21
+049 | SpatialEngine.kt | app/src/main/java/com/example/engine/SpatialEngine.kt | KOTLIN_SOURCE | 26101 | EXTRACTED_IN_ZIP | b45f5dbbb62ae6f4c515ff14bb5c69683ad8abfa695d585af5429266d874ce55
+050 | SpatiotemporalClassificationEngine.kt | app/src/main/java/com/example/engine/SpatiotemporalClassificationEngine.kt | KOTLIN_SOURCE | 14966 | EXTRACTED_IN_ZIP | bc32f6a7806ac52255c71581ad56bbc4e47f3c473661199c201571ecb9846d4d
+051 | TemporalEngine.kt | app/src/main/java/com/example/engine/TemporalEngine.kt | KOTLIN_SOURCE | 9881 | EXTRACTED_IN_ZIP | bac14dac05db3a74751f8f0dafd02b1eeb52173b92aed1025b698a2acd799b6c
+052 | UserAccountGovernanceEngine.kt | app/src/main/java/com/example/engine/UserAccountGovernanceEngine.kt | KOTLIN_SOURCE | 36224 | EXTRACTED_IN_ZIP | 2dfbe0887343099b139aad3430295e8dcdebde8179022736c4c9f4b9a45d5bc8
+053 | VideoRankingsEngine.kt | app/src/main/java/com/example/engine/VideoRankingsEngine.kt | KOTLIN_SOURCE | 17517 | EXTRACTED_IN_ZIP | faae96261243753bc9f26187624df7793cdbc38e20646d7c663f8db0fea28dfc
+054 | CentralPlatformModels.kt | app/src/main/java/com/example/model/CentralPlatformModels.kt | KOTLIN_SOURCE | 8502 | EXTRACTED_IN_ZIP | afd3fe900254afaf4381d49c54bea462b413e54d97170de8a7172f95060c52d8
+055 | IdentityModels.kt | app/src/main/java/com/example/model/IdentityModels.kt | KOTLIN_SOURCE | 20121 | EXTRACTED_IN_ZIP | 7f86c94594949633f3df12159de9ba8378778b560c11336c54259cedc7bb58f4
+056 | Models.kt | app/src/main/java/com/example/model/Models.kt | KOTLIN_SOURCE | 13078 | EXTRACTED_IN_ZIP | 5dc1d32c5b2e3ba563f8e108dab8c78bd2cdc7245e554e623d1481824558537a
+057 | ProfileFamilyModels.kt | app/src/main/java/com/example/model/ProfileFamilyModels.kt | KOTLIN_SOURCE | 16388 | EXTRACTED_IN_ZIP | 580fcd7213e29aa24a9cdaa4e91d8f598f525d0fbaad431573013ce5a775e5e4
+058 | SocialModels.kt | app/src/main/java/com/example/model/SocialModels.kt | KOTLIN_SOURCE | 18193 | EXTRACTED_IN_ZIP | cb9c082a617c8780744ab86ca30bc76a20581c627e184c00fca5444d582c7c48
+059 | AlRedLineApp.kt | app/src/main/java/com/example/ui/AlRedLineApp.kt | KOTLIN_SOURCE | 120038 | EXTRACTED_IN_ZIP | c23c2c399397cd068ff89074c5b8dde6049ceda01bba1753353255f81f421aab
+060 | AccountGovernanceDialogs.kt | app/src/main/java/com/example/ui/components/AccountGovernanceDialogs.kt | KOTLIN_SOURCE | 30143 | EXTRACTED_IN_ZIP | 39e81c0cf1277cc5bc65256b7c4a21b1856049969e7af5b22370e27df0518c1e
+061 | AdminAccountsRbacPanel.kt | app/src/main/java/com/example/ui/components/AdminAccountsRbacPanel.kt | KOTLIN_SOURCE | 15350 | EXTRACTED_IN_ZIP | c36f813c30cefd948c38bb314541d363abb6673f85561ae31dc2a9d3f0068227
+062 | AdminRecognitionAuditPanel.kt | app/src/main/java/com/example/ui/components/AdminRecognitionAuditPanel.kt | KOTLIN_SOURCE | 12371 | EXTRACTED_IN_ZIP | 73b0887f6cc4c04a45573c98417c803ebb46a9746a7ea1bdbe3f6bd020e7ff9e
+063 | AdminReleaseQaPanel.kt | app/src/main/java/com/example/ui/components/AdminReleaseQaPanel.kt | KOTLIN_SOURCE | 21956 | EXTRACTED_IN_ZIP | 8f57601bb1c0dd4e1ff78b1eed3277e731a38cfb0132951e441fa6efeedcbfe3
+064 | AlRedLineChrome.kt | app/src/main/java/com/example/ui/components/AlRedLineChrome.kt | KOTLIN_SOURCE | 61234 | EXTRACTED_IN_ZIP | 71025ea068c165f7e57679bf8a73615f5813103af8b818b05426885249cc6214
+065 | AvatarPhotoHelper.kt | app/src/main/java/com/example/ui/components/AvatarPhotoHelper.kt | KOTLIN_SOURCE | 5132 | EXTRACTED_IN_ZIP | 4362bdadaef861e8ee68c89b6b6045218739b148ee7bc93c3f6e78e8f98c0e54
+066 | EntityIdentityDialogs.kt | app/src/main/java/com/example/ui/components/EntityIdentityDialogs.kt | KOTLIN_SOURCE | 18428 | EXTRACTED_IN_ZIP | 40dc7ba023141032f222f91cba36ddcd7050d40ed02231cc121fe9a0adef09b8
+067 | EntityProfileTemplates.kt | app/src/main/java/com/example/ui/components/EntityProfileTemplates.kt | KOTLIN_SOURCE | 31112 | EXTRACTED_IN_ZIP | f18fcac255440d82574e2aef996af869cc7065c97fcf39e1b52a6ea819e58fce
+068 | GlobalSearchFilterSheet.kt | app/src/main/java/com/example/ui/components/GlobalSearchFilterSheet.kt | KOTLIN_SOURCE | 13034 | EXTRACTED_IN_ZIP | 48d1c2d80f8dd338cb121275edf1627fb883d0f7b6da48494fb7e431e732e785
+069 | IconMapper.kt | app/src/main/java/com/example/ui/components/IconMapper.kt | KOTLIN_SOURCE | 945 | EXTRACTED_IN_ZIP | 929f37e3920af5e79e84b66b82a760421130e77bdc5914e30d7b9d1abe93d26a
+070 | IdentityCardAndBadges.kt | app/src/main/java/com/example/ui/components/IdentityCardAndBadges.kt | KOTLIN_SOURCE | 51035 | EXTRACTED_IN_ZIP | 906b961c63d568e313fb9c4dee998847657e9ca95d70334a0e54f6bfbd0f5958
+071 | OrbitalCanvas.kt | app/src/main/java/com/example/ui/components/OrbitalCanvas.kt | KOTLIN_SOURCE | 20044 | EXTRACTED_IN_ZIP | d32a9e3035f7971e9ee2569bb88224531b53ce0b5cc4eac59089a34a102474e4
+072 | RankingEnginePanels.kt | app/src/main/java/com/example/ui/components/RankingEnginePanels.kt | KOTLIN_SOURCE | 14915 | EXTRACTED_IN_ZIP | d7b9fefab0772b85aa5b3c7ebe36c013c79e709e59827522988df59bade64a17
+073 | RankingTitleBadges.kt | app/src/main/java/com/example/ui/components/RankingTitleBadges.kt | KOTLIN_SOURCE | 23761 | EXTRACTED_IN_ZIP | 6b7c078d1b709aac34fd40f3981f107d29a9f6babc026d18db184d580e732e55
+074 | RecognitionDialogs.kt | app/src/main/java/com/example/ui/components/RecognitionDialogs.kt | KOTLIN_SOURCE | 23999 | EXTRACTED_IN_ZIP | 744e73c12b25c469670e953d67d9d5adc90b338cd6aa3d3cd9dc133f584ed198
+075 | RemoteControlOverlays.kt | app/src/main/java/com/example/ui/components/RemoteControlOverlays.kt | KOTLIN_SOURCE | 15177 | EXTRACTED_IN_ZIP | deb4376f9c687714111320b715cd2eca8429e136fa54eec118555db79d67f7e0
+076 | AccountProfileSheets.kt | app/src/main/java/com/example/ui/screens/AccountProfileSheets.kt | KOTLIN_SOURCE | 36094 | EXTRACTED_IN_ZIP | 1dcd2b46a98d5c32d04352f9c4dfd34d51001199d2c7fc680338a55d60b29bb4
+077 | AccountScreen.kt | app/src/main/java/com/example/ui/screens/AccountScreen.kt | KOTLIN_SOURCE | 36496 | EXTRACTED_IN_ZIP | 5c45250b64befb34d1e75a0093cb517bfca52cddbf4e450e46e66750631e9a99
+078 | AccountScreensPayloadBuilder.kt | app/src/main/java/com/example/ui/screens/AccountScreensPayloadBuilder.kt | KOTLIN_SOURCE | 14008 | EXTRACTED_IN_ZIP | 933663ab695f9c167489064d4c007a6ade851b5416fb8f51072fcf68af81a29e
+079 | AccountScreensScreen.kt | app/src/main/java/com/example/ui/screens/AccountScreensScreen.kt | KOTLIN_SOURCE | 26509 | EXTRACTED_IN_ZIP | 4b59007177fbe14cc06359d52124f62bf9f9faed722534e55694a0f7367e1c5b
+080 | AchievementsScreen.kt | app/src/main/java/com/example/ui/screens/AchievementsScreen.kt | KOTLIN_SOURCE | 41620 | EXTRACTED_IN_ZIP | 40e7441a232e5a8c03e697375cbdf98fa219e87e7f2f50c3bf2c4de553f8025f
+081 | AdminDashboardScreen.kt | app/src/main/java/com/example/ui/screens/AdminDashboardScreen.kt | KOTLIN_SOURCE | 44608 | EXTRACTED_IN_ZIP | f31143cb256225bf6d6623feea89ee1b9537459e14c9d08356defbf5d91b3b9b
+082 | AuthFormComponents.kt | app/src/main/java/com/example/ui/screens/AuthFormComponents.kt | KOTLIN_SOURCE | 53221 | EXTRACTED_IN_ZIP | 4b03fdd1fe57ccbfbea5b8dd0871d24bf8a47800dd1a0eaa09f6427bbc392212
+083 | AuthOrbitAndCyberCanvas.kt | app/src/main/java/com/example/ui/screens/AuthOrbitAndCyberCanvas.kt | KOTLIN_SOURCE | 59374 | EXTRACTED_IN_ZIP | a2f2b0f7e283418a30a9a1ae70c91c375f43c55fa7025ba3d5e4b6f9453e5607
+084 | AuthScreen.kt | app/src/main/java/com/example/ui/screens/AuthScreen.kt | KOTLIN_SOURCE | 78795 | EXTRACTED_IN_ZIP | d5e976fbb1a68eaa530167222a8e8f46df6a5770bde85b255f9d75805ce08e9f
+085 | AuthThemeAndCopy.kt | app/src/main/java/com/example/ui/screens/AuthThemeAndCopy.kt | KOTLIN_SOURCE | 24690 | EXTRACTED_IN_ZIP | 311ee3580fe7ad635aee525890bee073d08b6095368c9e2269bfca623ba28317
+086 | ChatDetailScreen.kt | app/src/main/java/com/example/ui/screens/ChatDetailScreen.kt | KOTLIN_SOURCE | 89299 | EXTRACTED_IN_ZIP | 7495f1ac4057175c416759e866f129b778235cd03e6a00c8e410f4c174e1e184
+087 | ChatThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/ChatThemeAndIcons.kt | KOTLIN_SOURCE | 90997 | EXTRACTED_IN_ZIP | 270e112c088a103a3df55d8001d599e5c98bd0714283a64b94baabd313fbfb12
+088 | CommunityScreen.kt | app/src/main/java/com/example/ui/screens/CommunityScreen.kt | KOTLIN_SOURCE | 51060 | EXTRACTED_IN_ZIP | 3f3239d4a64b943d38fee53c2f693512c1b0843989815116fc3bb5542f60a0d0
+089 | EntityProfileScreen.kt | app/src/main/java/com/example/ui/screens/EntityProfileScreen.kt | KOTLIN_SOURCE | 25111 | EXTRACTED_IN_ZIP | 144b006f3ae4b92af4d17024e04d89014f42b1e394eaee86be975a7d9d437038
+090 | GlobalSearchScreen.kt | app/src/main/java/com/example/ui/screens/GlobalSearchScreen.kt | KOTLIN_SOURCE | 53473 | EXTRACTED_IN_ZIP | 3d583dfcb01126989ab9992d33e4f5e6df02f5106ed7bc1d3f29948ad038762f
+091 | HomeBridgePayloadBuilder.kt | app/src/main/java/com/example/ui/screens/HomeBridgePayloadBuilder.kt | KOTLIN_SOURCE | 14205 | EXTRACTED_IN_ZIP | 1469412587e09cd1a38fd22563a5606c7c70c5a0a45404d4b4dbb2fe3f1a704d
+092 | HomeMagneticBars.kt | app/src/main/java/com/example/ui/screens/HomeMagneticBars.kt | KOTLIN_SOURCE | 15757 | EXTRACTED_IN_ZIP | 49323d1665189a31f40772ca4697f224fdd4c87fe96efbe935c125542c280b5a
+093 | HomeScreen.kt | app/src/main/java/com/example/ui/screens/HomeScreen.kt | KOTLIN_SOURCE | 45965 | EXTRACTED_IN_ZIP | 4f1b808cf48de074162b9adb6aaafb9813cfdd01df06cb082e2c6985eb602e09
+094 | HomeThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/HomeThemeAndIcons.kt | KOTLIN_SOURCE | 23775 | EXTRACTED_IN_ZIP | 309bbcafebc64d19ada92d6dc1e6a83dc2d65a873d13333a748d1d0aa0b0530f
+095 | IdentityScreens.kt | app/src/main/java/com/example/ui/screens/IdentityScreens.kt | KOTLIN_SOURCE | 60493 | EXTRACTED_IN_ZIP | 16f1c4fedfacdd018850a4798eed44493058f5bc6ded8767e14dce4d736a6fc9
+096 | MessagesBridgePayloadBuilder.kt | app/src/main/java/com/example/ui/screens/MessagesBridgePayloadBuilder.kt | KOTLIN_SOURCE | 18802 | EXTRACTED_IN_ZIP | 071a5bc23ca0457948248c3b4d2d8a2ae00c85bfd267763ede94c9132820546b
+097 | MessagesScreen.kt | app/src/main/java/com/example/ui/screens/MessagesScreen.kt | KOTLIN_SOURCE | 58310 | EXTRACTED_IN_ZIP | 3c0db043b8d427a65a3a3ca179e77a08829ca6515a688c4ad735b5623faac981
+098 | MessagesThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/MessagesThemeAndIcons.kt | KOTLIN_SOURCE | 5393 | EXTRACTED_IN_ZIP | 76afacd01a1d9416140b153bc677b698f602efe8008229e92a178617400fc7b8
+099 | MessagingRoyalTitles.kt | app/src/main/java/com/example/ui/screens/MessagingRoyalTitles.kt | KOTLIN_SOURCE | 49616 | EXTRACTED_IN_ZIP | 99bcdf87813824c8eb23e535d511e1095dd27b4cfe51bb3f6ad8c229db1294d9
+100 | NotificationsCenterScreen.kt | app/src/main/java/com/example/ui/screens/NotificationsCenterScreen.kt | KOTLIN_SOURCE | 21206 | EXTRACTED_IN_ZIP | 0c791a77fb5d9f2847c96590bd974316155bcfe9745292fe48c94a2a78f6b0a3
+101 | PrivacyAndSafetyScreen.kt | app/src/main/java/com/example/ui/screens/PrivacyAndSafetyScreen.kt | KOTLIN_SOURCE | 13402 | EXTRACTED_IN_ZIP | 862b7ae0fc9e81f13df97f99d851a143954de6bfb1392c4b926fc6362a9457ce
+102 | ProfileFamilyTreeExplorerDialog.kt | app/src/main/java/com/example/ui/screens/ProfileFamilyTreeExplorerDialog.kt | KOTLIN_SOURCE | 31707 | EXTRACTED_IN_ZIP | 734b7389e907a9f889ffb4b51d3286a61643d71eb6d193a62018f7316cb93b3a
+103 | ProfileFamilyTreeSection.kt | app/src/main/java/com/example/ui/screens/ProfileFamilyTreeSection.kt | KOTLIN_SOURCE | 74551 | EXTRACTED_IN_ZIP | a0554f8f8f7fdd559609449c69b5b9d5264a5dc0b96a88560558bba21e3f2615
+104 | ProfileHeroAndMediaSections.kt | app/src/main/java/com/example/ui/screens/ProfileHeroAndMediaSections.kt | KOTLIN_SOURCE | 72600 | EXTRACTED_IN_ZIP | de336ab8d0c3a525992fc4f5f6029974a5687e9bf7d3b4b4301ce11a174849fd
+105 | ProfileRoyalTitles.kt | app/src/main/java/com/example/ui/screens/ProfileRoyalTitles.kt | KOTLIN_SOURCE | 44809 | EXTRACTED_IN_ZIP | 4392a4fc42743e1cd12100873543a11e2a2fdff5692d9c6376343c9890d33b62
+106 | ProfileThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/ProfileThemeAndIcons.kt | KOTLIN_SOURCE | 65721 | EXTRACTED_IN_ZIP | f068b12be9823e621fd104d647daa815cf5a2260d0690cb163fe4139e7387148
+107 | RankingsBridgePayloadBuilder.kt | app/src/main/java/com/example/ui/screens/RankingsBridgePayloadBuilder.kt | KOTLIN_SOURCE | 25065 | EXTRACTED_IN_ZIP | c1be8f1c1310fbe3af9ef2a57fb7726808387d40ec1f6e306a8ecdd8c054a8c7
+108 | RankingsScreen.kt | app/src/main/java/com/example/ui/screens/RankingsScreen.kt | KOTLIN_SOURCE | 32332 | EXTRACTED_IN_ZIP | 79aea36a548b89ee31c579e2e425ffc213a65c7c2b6f6f0760424146d709d5ad
+109 | RedLineStoriesComponents.kt | app/src/main/java/com/example/ui/screens/RedLineStoriesComponents.kt | KOTLIN_SOURCE | 51517 | EXTRACTED_IN_ZIP | 4168840c417da216bc317e44f65478cddaacf87de680b9ab89be58634e67eaf8
+110 | RedLineVideoPlayerScreen.kt | app/src/main/java/com/example/ui/screens/RedLineVideoPlayerScreen.kt | KOTLIN_SOURCE | 67398 | EXTRACTED_IN_ZIP | 6d5d01a8c5ac5b9f9de25435e95813e7cfe99ed63b08128323b29ae7453087e2
+111 | RedLineVideoScreen.kt | app/src/main/java/com/example/ui/screens/RedLineVideoScreen.kt | KOTLIN_SOURCE | 43971 | EXTRACTED_IN_ZIP | 0663c2ab121df2ec7c03615622fc8fa90ab8d21bdc3ec1e18c7ca0cfcf411fef
+112 | ReelsBridgePayloadBuilder.kt | app/src/main/java/com/example/ui/screens/ReelsBridgePayloadBuilder.kt | KOTLIN_SOURCE | 26191 | EXTRACTED_IN_ZIP | b698b287273743ec50f5fccac6d88deec672ddaafcb825ec08ae8aa496108c44
+113 | ReelsStudioComponents.kt | app/src/main/java/com/example/ui/screens/ReelsStudioComponents.kt | KOTLIN_SOURCE | 35818 | EXTRACTED_IN_ZIP | 07a6f5c6f0f7b69f31f47dffbef36c5665fe23956a6806c1b50c49a0ad9c0018
+114 | ReelsStudioScreen.kt | app/src/main/java/com/example/ui/screens/ReelsStudioScreen.kt | KOTLIN_SOURCE | 29687 | EXTRACTED_IN_ZIP | c21440c3019996d46d775d443038a693aad5cf5f5c3e76004a33c07dff682cba
+115 | ReelsStudioThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/ReelsStudioThemeAndIcons.kt | KOTLIN_SOURCE | 37340 | EXTRACTED_IN_ZIP | b350f8bc6c22b87831a8ddfb447046c5b8d6a96b895bdc5c56d5ba9b30700c86
+116 | ReelsThemeAndIcons.kt | app/src/main/java/com/example/ui/screens/ReelsThemeAndIcons.kt | KOTLIN_SOURCE | 36067 | EXTRACTED_IN_ZIP | 4c1b9ce4fcb20a2f432e42499d95264511e8fbb668da26dea40a347f1b394e7c
+117 | ReelsWebViewBridge.kt | app/src/main/java/com/example/ui/screens/ReelsWebViewBridge.kt | KOTLIN_SOURCE | 26296 | EXTRACTED_IN_ZIP | 32e93472b5d82d8905984be74ec81189af696fe9b5e9520a1beae10d3762bf82
+118 | SocialProfileAndFollowScreen.kt | app/src/main/java/com/example/ui/screens/SocialProfileAndFollowScreen.kt | KOTLIN_SOURCE | 43760 | EXTRACTED_IN_ZIP | c646faf052b3e16ffda32efce9c49e74fa3cdde6909458284edc5bf6023af3ec
+119 | Color.kt | app/src/main/java/com/example/ui/theme/Color.kt | KOTLIN_SOURCE | 3192 | EXTRACTED_IN_ZIP | 42d55acbb05184e86f61d6bbd2b03a25b0f1269f28cc1432cb6e85d4a494c862
+120 | Theme.kt | app/src/main/java/com/example/ui/theme/Theme.kt | KOTLIN_SOURCE | 3240 | EXTRACTED_IN_ZIP | 0d3f45ecde330954f623fc4d2754a95024467b738a42fa75e54d8bc49350f9ae
+121 | Type.kt | app/src/main/java/com/example/ui/theme/Type.kt | KOTLIN_SOURCE | 4153 | EXTRACTED_IN_ZIP | 8efa2facc8a679059957215e23c6795bc5c66dd11d06026d5086d59166d48ed0
+122 | IdentityViewModel.kt | app/src/main/java/com/example/viewmodel/IdentityViewModel.kt | KOTLIN_SOURCE | 21056 | EXTRACTED_IN_ZIP | 3d3274721edcafd6f1a6a742ba49e1f5bf0008f9ad53c2a99ac3ae40eaad911d
+123 | MainViewModel.kt | app/src/main/java/com/example/viewmodel/MainViewModel.kt | KOTLIN_SOURCE | 85924 | EXTRACTED_IN_ZIP | 829193bd459659bf2215b254e62cb29342c085c0747af762d2c1db0b0996b2be
+124 | SocialViewModel.kt | app/src/main/java/com/example/viewmodel/SocialViewModel.kt | KOTLIN_SOURCE | 167116 | EXTRACTED_IN_ZIP | f33b661418060a8902d41e557b334bb483327cb283dd6e23e9b364acebe0a062
+125 | ic_launcher_background.xml | app/src/main/res/drawable/ic_launcher_background.xml | ANDROID_RESOURCE | 330 | EXTRACTED_IN_ZIP | efee5db5bfc91cb1add731f1eba42ef4a703d4889d5dd324c0797620918df113
+126 | ic_launcher_foreground.xml | app/src/main/res/drawable/ic_launcher_foreground.xml | ANDROID_RESOURCE | 290 | EXTRACTED_IN_ZIP | c49a9b2d811a167183d4027f90009b784efa03610385835d72889c46f20eb07a
+127 | logo_al_red_line_round.png | app/src/main/res/drawable/logo_al_red_line_round.png | ANDROID_RESOURCE | 2772492 | EXTRACTED_IN_ZIP | 81f52552913be31b62dab411d551bb7e1368d21776856af86786ce00326ebca3
+128 | logo_sd_genesis_round.jpg | app/src/main/res/drawable/logo_sd_genesis_round.jpg | ANDROID_RESOURCE | 56705 | EXTRACTED_IN_ZIP | 1e61094474982d9c399902c86b05a499ce24360ab8593cbbd6b62f15d9d8196c
+129 | cairo.ttf | app/src/main/res/font/cairo.ttf | FONT_RESOURCE | 33672 | EXTRACTED_IN_ZIP | 35c8dbf3a9392d941aab50eb998ef2edade086a2030357e5eb2d542ee36d6534
+130 | cinzel.ttf | app/src/main/res/font/cinzel.ttf | FONT_RESOURCE | 33628 | EXTRACTED_IN_ZIP | dc0f16db2c5ab26b92b1268bcaabdb3f02ab5dbd7d40fd014b7e95aca54919e3
+131 | inter.ttf | app/src/main/res/font/inter.ttf | FONT_RESOURCE | 66592 | EXTRACTED_IN_ZIP | db2007cac3f58427030755b0ff368cceef98dc503cf6d3d2aa366a4743f9749f
+132 | pt_sans.ttf | app/src/main/res/font/pt_sans.ttf | FONT_RESOURCE | 97896 | EXTRACTED_IN_ZIP | 1dc8e0e0ffc14cfe2e89ad8f5d1e82b0288af11af8a005ecbb42d5dede0d622d
+133 | spline_sans_mono.ttf | app/src/main/res/font/spline_sans_mono.ttf | FONT_RESOURCE | 24736 | EXTRACTED_IN_ZIP | 48c91c243a36e9362fed8821d0f23632a0aae9b8b21d97e1a63f1a86e74ecc44
+134 | titillium_web.ttf | app/src/main/res/font/titillium_web.ttf | FONT_RESOURCE | 30028 | EXTRACTED_IN_ZIP | 262181f0b36dace5b3572ba06360dfd60d05e1c7ac9752ef7e01312adf4b5d73
+135 | ic_launcher.xml | app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml | ANDROID_RESOURCE | 273 | EXTRACTED_IN_ZIP | 1c832bf194d8eecd439a92bcced0df144c9f566b934b3d7865e983d8ee8dbdeb
+136 | ic_launcher_round.xml | app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml | ANDROID_RESOURCE | 273 | EXTRACTED_IN_ZIP | 1c832bf194d8eecd439a92bcced0df144c9f566b934b3d7865e983d8ee8dbdeb
+137 | ic_launcher.png | app/src/main/res/mipmap-hdpi/ic_launcher.png | ANDROID_RESOURCE | 15052 | EXTRACTED_IN_ZIP | 0bbf2c892aadcac476d29a325151661a98b61afeae9212b655d9b272c4b2bfef
+138 | ic_launcher_round.png | app/src/main/res/mipmap-hdpi/ic_launcher_round.png | ANDROID_RESOURCE | 13361 | EXTRACTED_IN_ZIP | 68140427fc4a1d70939b20ae37e28804218942d3838161ceecc670b5ac72b25c
+139 | ic_launcher.png | app/src/main/res/mipmap-mdpi/ic_launcher.png | ANDROID_RESOURCE | 7232 | EXTRACTED_IN_ZIP | 6b4d3d41c0b66a75153df77292b902073702a5222f63c642ba5d4711f6f1e641
+140 | ic_launcher_round.png | app/src/main/res/mipmap-mdpi/ic_launcher_round.png | ANDROID_RESOURCE | 6597 | EXTRACTED_IN_ZIP | 761bb408b479838781089e1c2e099499540b5f63cea3fe1065e40844c0be313e
+141 | ic_launcher.png | app/src/main/res/mipmap-xhdpi/ic_launcher.png | ANDROID_RESOURCE | 25378 | EXTRACTED_IN_ZIP | 32fd73fafc052243afb69af3287760caa959542121bb7bf534ded0525638a095
+142 | ic_launcher_round.png | app/src/main/res/mipmap-xhdpi/ic_launcher_round.png | ANDROID_RESOURCE | 22119 | EXTRACTED_IN_ZIP | 68eedba2f00f3f5b3499720d65ac3e139f956f37c94326448a204a7a5d500d74
+143 | ic_launcher.png | app/src/main/res/mipmap-xxhdpi/ic_launcher.png | ANDROID_RESOURCE | 53317 | EXTRACTED_IN_ZIP | 1b420c1f9e6a9a5e8af20412df700bab74f376649d392fb9b5672a93d700f8d9
+144 | ic_launcher_round.png | app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png | ANDROID_RESOURCE | 45326 | EXTRACTED_IN_ZIP | 1425786dce79d987aac3610184981f62d36fa11c073293aef65faa4719cbf6d8
+145 | ic_launcher.png | app/src/main/res/mipmap-xxxhdpi/ic_launcher.png | ANDROID_RESOURCE | 89998 | EXTRACTED_IN_ZIP | 3afc33b2a998aed07649fa4d94c35928106d890212c81ac39210c59957ecf905
+146 | ic_launcher_round.png | app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png | ANDROID_RESOURCE | 75547 | EXTRACTED_IN_ZIP | 7b51bfc17c336889f93edbb9b11bb1b2399edf8de57bfc01dd554e46a3cdd4ac
+147 | colors.xml | app/src/main/res/values/colors.xml | ANDROID_RESOURCE | 379 | EXTRACTED_IN_ZIP | 57681038afd005dcd260eabdd6d16619709c4a3fe20324362ea00e093e85b5fd
+148 | firebase_applet_config.xml | app/src/main/res/values/firebase_applet_config.xml | FIREBASE_DB_AND_RULES | 205 | EXTRACTED_IN_ZIP | d53c60faae06d15edbab0b9844106d3415ba70d2447c8ad73fbca8e1fa9c4c83
+149 | strings.xml | app/src/main/res/values/strings.xml | ANDROID_RESOURCE | 1670 | EXTRACTED_IN_ZIP | f6559796bc410f67c27ae724c6861a828214d90f5073e6d42eb97453c61b9c1a
+150 | themes.xml | app/src/main/res/values/themes.xml | ANDROID_RESOURCE | 386 | EXTRACTED_IN_ZIP | 16680a623c1b24f9839540b2f4cf5edc68d3441e5e6de4aa3224edeb57cadde2
+151 | backup_rules.xml | app/src/main/res/xml/backup_rules.xml | ANDROID_RESOURCE | 479 | EXTRACTED_IN_ZIP | 173c90cbeb773e6a65b430581a85720dc5c7ddba17d543cfefe3d2aed9b9a7a4
+152 | data_extraction_rules.xml | app/src/main/res/xml/data_extraction_rules.xml | ANDROID_RESOURCE | 552 | EXTRACTED_IN_ZIP | 30ae995624fd57d839bf0d638900f8d2c17c703d6e7d6c8640708a8a7cac2402
+153 | file_paths.xml | app/src/main/res/xml/file_paths.xml | ANDROID_RESOURCE | 229 | EXTRACTED_IN_ZIP | e4bc0cd34008e5e0da98f91443f10c4773bd696b414c49e6bfa78918e9d81a17
+154 | AccountScreensTest.kt | app/src/test/java/com/example/AccountScreensTest.kt | TEST_CODE | 11469 | EXTRACTED_IN_ZIP | 3eb6e46a8fb708ec5fbcb0f0c7340178257eb52f18ce9ec53f972f82486d8d15
+155 | AchievementsRecognitionTest.kt | app/src/test/java/com/example/AchievementsRecognitionTest.kt | TEST_CODE | 10016 | EXTRACTED_IN_ZIP | 9b96d5e55ddd0f88cc10590159d035e8ed979ba24580ef97ff1131aa2a43add8
+156 | AuthScreenRedesignTest.kt | app/src/test/java/com/example/AuthScreenRedesignTest.kt | TEST_CODE | 15281 | EXTRACTED_IN_ZIP | abc38605121175f91ec4773105c9449b7a2530af09744b10fadf9dee39d93223
+157 | ChatScreenRedesignTest.kt | app/src/test/java/com/example/ChatScreenRedesignTest.kt | TEST_CODE | 23802 | EXTRACTED_IN_ZIP | cfd1a124a8f9041375caed34fc43446334c468fe4df078860cb5d7fc19361e1c
+158 | EcosystemScenario13StepTest.kt | app/src/test/java/com/example/EcosystemScenario13StepTest.kt | TEST_CODE | 20323 | EXTRACTED_IN_ZIP | 463fee47fcf736f9e42e2c56a7270b65a6cff68db208d149f7fa4c61791e1a7f
+159 | EntityIdentitySystemTest.kt | app/src/test/java/com/example/EntityIdentitySystemTest.kt | TEST_CODE | 13270 | EXTRACTED_IN_ZIP | 7626e3962251a4c5e91c6b0f539fb376f34d65b8d7704cd863cf64635ec74a90
+160 | ExampleRobolectricTest.kt | app/src/test/java/com/example/ExampleRobolectricTest.kt | TEST_CODE | 589 | EXTRACTED_IN_ZIP | b284a0f320cd564e3a28370f3e5af91a6198df5a14229aa2ecae00ac171d0e0b
+161 | ExampleUnitTest.kt | app/src/test/java/com/example/ExampleUnitTest.kt | TEST_CODE | 325 | EXTRACTED_IN_ZIP | 23f42e47e120caa28734bae3302e7277bbd805e597302f7cb79354641d441cdb
+162 | FullAuditMessagingAndMediaTest.kt | app/src/test/java/com/example/FullAuditMessagingAndMediaTest.kt | TEST_CODE | 24151 | EXTRACTED_IN_ZIP | 3660be8a64c1588c2cd419ca54767550968f86ff3e914017c3efcb928a4c10e5
+163 | GlobalRankingsEngineTest.kt | app/src/test/java/com/example/GlobalRankingsEngineTest.kt | TEST_CODE | 23214 | EXTRACTED_IN_ZIP | c9c7270afa6fd7f7e0bc2825fb8c352443de62f6b48dbe45026258b8ef9ed17a
+164 | GlobalSearchEngineTest.kt | app/src/test/java/com/example/GlobalSearchEngineTest.kt | TEST_CODE | 8642 | EXTRACTED_IN_ZIP | d561d087fa892d236b064e2c6e82b2d40983c17b0f6b74cef2768f2928634367
+165 | GoogleSignInAndAuditTest.kt | app/src/test/java/com/example/GoogleSignInAndAuditTest.kt | TEST_CODE | 10960 | EXTRACTED_IN_ZIP | 3955a4107d3594d6817712243ae42e5b3ada83356e886aa87e0dd1c8cb43cb69
+166 | HomeScreenRedesignTest.kt | app/src/test/java/com/example/HomeScreenRedesignTest.kt | TEST_CODE | 17165 | EXTRACTED_IN_ZIP | ff9540f7ceb74892698e302421d507ba335b9ae2393c77b14c2abfe87334e718
+167 | IdentitySystem13StepTest.kt | app/src/test/java/com/example/IdentitySystem13StepTest.kt | TEST_CODE | 14670 | EXTRACTED_IN_ZIP | 4cfb4c8407496d8ff02c84bd3b876167d8da421fc817f0ba34c5552c078bbae3
+168 | MessagesScreenRedesignTest.kt | app/src/test/java/com/example/MessagesScreenRedesignTest.kt | TEST_CODE | 16596 | EXTRACTED_IN_ZIP | a3f3ec3d48e6992042ecb4f3feb6d3522911771d9100d57085393177e4d00528
+169 | Phase10AdaptiveUiRobolectricTest.kt | app/src/test/java/com/example/Phase10AdaptiveUiRobolectricTest.kt | TEST_CODE | 4175 | EXTRACTED_IN_ZIP | 8b50e532ba120043e3ad70ad0e32d28b0d1c52efd5a894fd647536c05ed8a784
+170 | Phase10ComprehensiveQaTest.kt | app/src/test/java/com/example/Phase10ComprehensiveQaTest.kt | TEST_CODE | 12702 | EXTRACTED_IN_ZIP | 48da4d434f640a0db146efa384d3549b9d5d1d233d4aa63eca83c7bd4252785f
+171 | ProfileScreenRedesignTest.kt | app/src/test/java/com/example/ProfileScreenRedesignTest.kt | TEST_CODE | 23052 | EXTRACTED_IN_ZIP | a7d7c3faa992d4bc63ef0ea691c7250bcdd457aab61d0e90dbe773ab272c7d4d
+172 | QaComprehensiveAuditTest.kt | app/src/test/java/com/example/QaComprehensiveAuditTest.kt | TEST_CODE | 26144 | EXTRACTED_IN_ZIP | 8abe2a92e13bebfb370588d97655cc51a5ef081a3f3d1bd1088403fe4910dead
+173 | RankingsIntegrationTest.kt | app/src/test/java/com/example/RankingsIntegrationTest.kt | TEST_CODE | 12720 | EXTRACTED_IN_ZIP | ff8ca001afd3b4543c574ef85274a2e6aa6d8b9637c94982a9b5249d36d08de6
+174 | ReelsScreenRedesignTest.kt | app/src/test/java/com/example/ReelsScreenRedesignTest.kt | TEST_CODE | 21138 | EXTRACTED_IN_ZIP | 1322af9e45d32953fa52fbc8a3d18267da1c53f32071a712019772401bd687e1
+175 | ReelsStudioRedesignTest.kt | app/src/test/java/com/example/ReelsStudioRedesignTest.kt | TEST_CODE | 17406 | EXTRACTED_IN_ZIP | 59c755e511870255c832089df0f4e64ff654d7e1010d3652fae9dda45fc47661
+176 | SocialUpgradeComprehensiveTest.kt | app/src/test/java/com/example/SocialUpgradeComprehensiveTest.kt | TEST_CODE | 14096 | EXTRACTED_IN_ZIP | 50e5ef28ee45090df4385481a77ff6ed4906f54d2b96d43cfccd48677c804415
+177 | SpatiotemporalEngineTest.kt | app/src/test/java/com/example/SpatiotemporalEngineTest.kt | TEST_CODE | 20635 | EXTRACTED_IN_ZIP | b9935bff760760ddb7b6bcc36ff898a260479d49eb6ef9aa9a6edd11fbbdf7c7
+178 | TwoAccountMessagingFixTest.kt | app/src/test/java/com/example/TwoAccountMessagingFixTest.kt | TEST_CODE | 17443 | EXTRACTED_IN_ZIP | 34bab62a449703f3f658248cb1eef2366898bf30e2fa67caa8f82bdb94775c98
+179 | UnifiedCentralArchitectureTest.kt | app/src/test/java/com/example/UnifiedCentralArchitectureTest.kt | TEST_CODE | 11735 | EXTRACTED_IN_ZIP | 18d99372aeef4cb1aa686be4fbdbcafa0543c23927a21c5dae6623513907942f
+180 | UserAccountGovernanceTest.kt | app/src/test/java/com/example/UserAccountGovernanceTest.kt | TEST_CODE | 10896 | EXTRACTED_IN_ZIP | 7c71283323012f3d6d962d603f00d204655457ad4b5494b45d41cc393af72582
+181 | build.gradle.kts | build.gradle.kts | BUILD_CONFIG | 361 | EXTRACTED_IN_ZIP | aae50bb56871bbe6495e5fad0c011ae00ba6da06678ed4b5f7299bbf296a7f54
+182 | ADMIN_PANEL_ANDROID_PROMPT.md | docs/ADMIN_PANEL_ANDROID_PROMPT.md | DOCUMENTATION | 19707 | EXTRACTED_IN_ZIP | 799b12ea30ebd42dae960fa5e9b100c7af8044479f4294ce85224300ad5cb900
+183 | RELEASE_AND_DEPLOYMENT_GUIDE.md | docs/RELEASE_AND_DEPLOYMENT_GUIDE.md | DOCUMENTATION | 7982 | EXTRACTED_IN_ZIP | 0f83895bdebe5cc10b84397e9595ba0765169046700141d8dbafb4102ce8ca83
+184 | firebase-blueprint.json | firebase-blueprint.json | FIREBASE_DB_AND_RULES | 70155 | EXTRACTED_IN_ZIP | f88102c5a0e856ca914baf0ef3a829bbc0859bd2c7aad7f11c0cc910218e201c
+185 | firebase.json | firebase.json | FIREBASE_DB_AND_RULES | 239 | EXTRACTED_IN_ZIP | 01678cf6ea18177a746f89b579a133c9bfc9071ea8d4ec7b7271108ac73e0333
+186 | firestore.rules | firestore.rules | FIREBASE_DB_AND_RULES | 105959 | EXTRACTED_IN_ZIP | b44c75c4b472d6d3f3468694e403ca97e161e2bc9e0b45ef39d6e0c6c4520559
+187 | firestore.test.js | firestore.test.js | FIREBASE_DB_AND_RULES | 101280 | EXTRACTED_IN_ZIP | 49d88e379e0f6fd04458784ae16c0404120b58b754fb03718776b09c401fbdcc
+188 | gradle.properties | gradle.properties | BUILD_CONFIG | 1546 | EXTRACTED_IN_ZIP | f46953b0506c51c9af9d2bba4e41d36a11f6b2e4e76cc064b73a794a61b248a5
+189 | libs.versions.toml | gradle/libs.versions.toml | BUILD_CONFIG | 7279 | EXTRACTED_IN_ZIP | 1f52ab1e69ba41168cc51460ed77d250a4a65b700360e19a101ac721c519a04e
+190 | gradle-wrapper.jar | gradle/wrapper/gradle-wrapper.jar | BUILD_CONFIG | 46175 | EXTRACTED_IN_ZIP | b3a875ddc1f044746e1b1a55f645584505f4a10438c1afea9f15e92a7c42ec13
+191 | gradle-wrapper.properties | gradle/wrapper/gradle-wrapper.properties | BUILD_CONFIG | 252 | EXTRACTED_IN_ZIP | a180163249c7252412ddaee1c7adcf59f6494b1183136f690fbd9a3b8aaed00e
+192 | gradlew | gradlew | BUILD_CONFIG | 8618 | EXTRACTED_IN_ZIP | fb68debc1b1acf8ec55dc0d5e5495e1dedd0bd6b61f304bee61613eeb2bd9b92
+193 | ic_launcher_background.xml | legacy_logos_backup/launcher/drawable/ic_launcher_background.xml | LEGACY_LOGO_BACKUP | 847 | EXTRACTED_IN_ZIP | faa91af6e691b6c714c96270fdd81de8a50e3741ba27ec0648f5245b231323ae
+194 | ic_launcher_foreground.xml | legacy_logos_backup/launcher/drawable/ic_launcher_foreground.xml | LEGACY_LOGO_BACKUP | 1095 | EXTRACTED_IN_ZIP | f7466f8c216cb408d705e948e8935e55e4bed7d77e73be63b464168897571131
+195 | ic_launcher.xml | legacy_logos_backup/launcher/mipmap-anydpi-v26/ic_launcher.xml | LEGACY_LOGO_BACKUP | 344 | EXTRACTED_IN_ZIP | 6d0988175971f41bdc83eadb144af3d84c40052fa125e90edbe7d89227be4b25
+196 | ic_launcher_round.xml | legacy_logos_backup/launcher/mipmap-anydpi-v26/ic_launcher_round.xml | LEGACY_LOGO_BACKUP | 344 | EXTRACTED_IN_ZIP | 6d0988175971f41bdc83eadb144af3d84c40052fa125e90edbe7d89227be4b25
+197 | ic_launcher.png | legacy_logos_backup/launcher/mipmap-hdpi/ic_launcher.png | LEGACY_LOGO_BACKUP | 4816 | EXTRACTED_IN_ZIP | 5734b2c1bcc040575fe35ea9316fe96848d8169425e536dc9e0a6aa6638314f9
+198 | ic_launcher_round.png | legacy_logos_backup/launcher/mipmap-hdpi/ic_launcher_round.png | LEGACY_LOGO_BACKUP | 5594 | EXTRACTED_IN_ZIP | 33b71b36d3608ea0a0862bc19c83d58eddade04552196fc577d8e82474df33cd
+199 | ic_launcher.png | legacy_logos_backup/launcher/mipmap-mdpi/ic_launcher.png | LEGACY_LOGO_BACKUP | 3055 | EXTRACTED_IN_ZIP | 618156c72e5448ffe4047c9d6dbec473491f7e5b70e1e3f1341fc95e87390f3c
+200 | ic_launcher_round.png | legacy_logos_backup/launcher/mipmap-mdpi/ic_launcher_round.png | LEGACY_LOGO_BACKUP | 3582 | EXTRACTED_IN_ZIP | 4fa28b5fb917894c4d42452e34424b941f8165b2e20422341ed15f89610b3ded
+201 | ic_launcher.png | legacy_logos_backup/launcher/mipmap-xhdpi/ic_launcher.png | LEGACY_LOGO_BACKUP | 6461 | EXTRACTED_IN_ZIP | 59699bcdae083763ba0630dbd4eab7654b8aec8cad7e9a1ba78902de688309b6
+202 | ic_launcher_round.png | legacy_logos_backup/launcher/mipmap-xhdpi/ic_launcher_round.png | LEGACY_LOGO_BACKUP | 7583 | EXTRACTED_IN_ZIP | 8d22417e0124eb17638e399bd48ee9607d48bce999759d05ce19de1b9426c49e
+203 | ic_launcher.png | legacy_logos_backup/launcher/mipmap-xxhdpi/ic_launcher.png | LEGACY_LOGO_BACKUP | 9791 | EXTRACTED_IN_ZIP | 90d96cfed31dc6e602cbff7667e7ec3dc59e3eb7e5c6fc0d65bbb869a5a0f8d0
+204 | ic_launcher_round.png | legacy_logos_backup/launcher/mipmap-xxhdpi/ic_launcher_round.png | LEGACY_LOGO_BACKUP | 11682 | EXTRACTED_IN_ZIP | 66aa373cc036a745e060a8bf57b142210136146ae4a77dcc51719e88e18a93a5
+205 | ic_launcher.png | legacy_logos_backup/launcher/mipmap-xxxhdpi/ic_launcher.png | LEGACY_LOGO_BACKUP | 12983 | EXTRACTED_IN_ZIP | 4d0f3eea63048dc5c4a2e2df9412563b92a63030c2f7fc70de2c54f4fafd40ce
+206 | ic_launcher_round.png | legacy_logos_backup/launcher/mipmap-xxxhdpi/ic_launcher_round.png | LEGACY_LOGO_BACKUP | 15619 | EXTRACTED_IN_ZIP | 76d0bdb2080d37f7ae25a76254623c6430d03f2150fb678b34d83c32826b9ca7
+207 | logo_al_red_line_round.jpg | legacy_logos_backup/logo_al_red_line_round.jpg | LEGACY_LOGO_BACKUP | 115231 | EXTRACTED_IN_ZIP | e165e48b5226f3e7b03940b4644aa3e6bb2df401843e2500111fcaed2569776a
+208 | old_webview_logoB.jpg | legacy_logos_backup/old_webview_logoB.jpg | LEGACY_LOGO_BACKUP | 17965 | EXTRACTED_IN_ZIP | 530e96dab99d511f87a900157163d92b1357a1a6890a8c01df5427662a0aeae0
+209 | metadata.json | metadata.json | PROJECT_CONFIG | 257 | EXTRACTED_IN_ZIP | 77097773b7c08da8675fbff83e5f3b6faf4b064cf5785424a8186e1cc2e38147
+210 | AL_RED_LINE_Rankings_Full_fc545a43.html | public/assets/aistudio/AL_RED_LINE_Rankings_Full_fc545a43.html | WORKSPACE_DESIGN_ASSET | 256309 | EXTRACTED_IN_ZIP | fc545a43ed23181253370d0135a513685c66b5ffdc1866bbfe484eaa59455a0a
+211 | AccountScreens_f40c34fc.html | public/assets/aistudio/AccountScreens_f40c34fc.html | WORKSPACE_DESIGN_ASSET | 77724 | EXTRACTED_IN_ZIP | f40c34fc6533194c7711a485a1ff3ff5fce917d5ca6a56ec4e18756d1509b96c
+212 | ChatScreen_666a663c.html | public/assets/aistudio/ChatScreen_666a663c.html | WORKSPACE_DESIGN_ASSET | 71165 | EXTRACTED_IN_ZIP | 666a663c2bdd6b9f529ea142870105f7ecacc48041fe78d696b7abdb9b01d339
+213 | HomeScreen_d0dea478.html | public/assets/aistudio/HomeScreen_d0dea478.html | WORKSPACE_DESIGN_ASSET | 224289 | EXTRACTED_IN_ZIP | d0dea478079dc580414ae60564c81753a6c57b883d01d70a0c985c8078e4a181
+214 | HomeScreen_f0c32f14.html | public/assets/aistudio/HomeScreen_f0c32f14.html | WORKSPACE_DESIGN_ASSET | 177289 | EXTRACTED_IN_ZIP | f0c32f148dff7dc094f25f53d6e194ad45f348114e786d5f198f4256d989db6c
+215 | IMG-20260802-WA0005_1e610944.jpg | public/assets/aistudio/IMG-20260802-WA0005_1e610944.jpg | WORKSPACE_DESIGN_ASSET | 56705 | EXTRACTED_IN_ZIP | 1e61094474982d9c399902c86b05a499ce24360ab8593cbbd6b62f15d9d8196c
+216 | IMG-20261128-WA0007_e165e48b.jpg | public/assets/aistudio/IMG-20261128-WA0007_e165e48b.jpg | WORKSPACE_DESIGN_ASSET | 115231 | EXTRACTED_IN_ZIP | e165e48b5226f3e7b03940b4644aa3e6bb2df401843e2500111fcaed2569776a
+217 | MessagesScreen_a2555cf4.html | public/assets/aistudio/MessagesScreen_a2555cf4.html | WORKSPACE_DESIGN_ASSET | 75716 | EXTRACTED_IN_ZIP | a2555cf4bff41e6057272540bf9b91af94966949d6f73e52be73ace3c7054af9
+218 | MessagesScreen_d55f1ea1.html | public/assets/aistudio/MessagesScreen_d55f1ea1.html | WORKSPACE_DESIGN_ASSET | 97190 | EXTRACTED_IN_ZIP | d55f1ea1130a084a016cbbe22e590c64a7f541ba293c2b4540a98f95e84b0b94
+219 | ReelsScreen_601465e0.html | public/assets/aistudio/ReelsScreen_601465e0.html | WORKSPACE_DESIGN_ASSET | 158026 | EXTRACTED_IN_ZIP | 601465e0a908ed9802d5e5117d4ca8f8a75c73202c0b5d187cc512605ddd8fc0
+220 | al_red_line_design_system_9ec3cb84.md | public/assets/aistudio/al_red_line_design_system_9ec3cb84.md | WORKSPACE_DESIGN_ASSET | 8060 | EXTRACTED_IN_ZIP | 9ec3cb8461269f6ee751ef9358f4d85a10156ce76a484905550d2da6c4aeb242
+221 | al_red_line_explore_43a58032.html | public/assets/aistudio/al_red_line_explore_43a58032.html | WORKSPACE_DESIGN_ASSET | 21036 | EXTRACTED_IN_ZIP | 43a580322e76098b2e7afc04186b9a7b97a38870ea393e7a36484f9639529b7c
+222 | al_red_line_home_337fc30a.html | public/assets/aistudio/al_red_line_home_337fc30a.html | WORKSPACE_DESIGN_ASSET | 33908 | EXTRACTED_IN_ZIP | 337fc30ac4dca80d7bdf49f05aabfdf4dd9613c0656611b766cfb8d7268e7cb5
+223 | al_red_line_ranking_results_dcacfa7d.html | public/assets/aistudio/al_red_line_ranking_results_dcacfa7d.html | WORKSPACE_DESIGN_ASSET | 19382 | EXTRACTED_IN_ZIP | dcacfa7d53becb01eded7766b90bcc519b9b1a9456c68ceabc688726ea7e2628
+224 | al_red_line_spatial_ranking_1207c93d.html | public/assets/aistudio/al_red_line_spatial_ranking_1207c93d.html | WORKSPACE_DESIGN_ASSET | 18475 | EXTRACTED_IN_ZIP | 1207c93de14c59a968bb2565be692f230adbc6a36c921cd0c280af9d8987dc19
+225 | al_red_line_temporal_ranking_89b7c4a4.html | public/assets/aistudio/al_red_line_temporal_ranking_89b7c4a4.html | WORKSPACE_DESIGN_ASSET | 19053 | EXTRACTED_IN_ZIP | 89b7c4a40cacf303e34323dd3558593c54acfb8788ff3125512199d3da46696a
+226 | chat_899da63c.html | public/assets/aistudio/chat_899da63c.html | WORKSPACE_DESIGN_ASSET | 26265 | EXTRACTED_IN_ZIP | 899da63c4d6c9af1ec860f09ecf9d989ada6734d7708c64bcd1ca85fac451d4a
+227 | file_00000000ac9c820a8e6220edf3ddd71c_81f52552.png | public/assets/aistudio/file_00000000ac9c820a8e6220edf3ddd71c_81f52552.png | WORKSPACE_DESIGN_ASSET | 2772492 | EXTRACTED_IN_ZIP | 81f52552913be31b62dab411d551bb7e1368d21776856af86786ce00326ebca3
+228 | home_3c902173.html | public/assets/aistudio/home_3c902173.html | WORKSPACE_DESIGN_ASSET | 92774 | EXTRACTED_IN_ZIP | 3c902173462edf29a14f91edafc412838c078883569ef551c247167e0f93ef93
+229 | home_fa261465.html | public/assets/aistudio/home_fa261465.html | WORKSPACE_DESIGN_ASSET | 58431 | EXTRACTED_IN_ZIP | fa261465688296ac7b4a4cb7112b8a454a53459a00086c5f065914210cdce1ef
+230 | login_aa58862e.html | public/assets/aistudio/login_aa58862e.html | WORKSPACE_DESIGN_ASSET | 89669 | EXTRACTED_IN_ZIP | aa58862eea7b72e046bc0fdfaa18098dcc0fdd9910d97ae4cc2e01b9880a9e18
+231 | messages_2b355016.html | public/assets/aistudio/messages_2b355016.html | WORKSPACE_DESIGN_ASSET | 27592 | EXTRACTED_IN_ZIP | 2b355016f2903a640bfc1322b9e51d02bcd85b06277f6fb099bbbb7176ac0833
+232 | profile-template_61829673.html | public/assets/aistudio/profile-template_61829673.html | WORKSPACE_DESIGN_ASSET | 168843 | EXTRACTED_IN_ZIP | 61829673a8dcb8953537cc99761e49b615107abad77c99fb5189f11c2aeefb1c
+233 | profile_4b73e1e1.html | public/assets/aistudio/profile_4b73e1e1.html | WORKSPACE_DESIGN_ASSET | 36930 | EXTRACTED_IN_ZIP | 4b73e1e1e2365975cf7a06b4becdbd54ce5ac31e504a2818dfc96c51d804782f
+234 | reels-studio_21b88fdd.html | public/assets/aistudio/reels-studio_21b88fdd.html | WORKSPACE_DESIGN_ASSET | 44104 | EXTRACTED_IN_ZIP | 21b88fdd390d62f265afbd4373bdf5ff0d7005b6465bbda995270ce5d3377a70
+235 | reels_65a69837.html | public/assets/aistudio/reels_65a69837.html | WORKSPACE_DESIGN_ASSET | 40093 | EXTRACTED_IN_ZIP | 65a69837aadca87240371ee552b888833abe86a74ebb83985464ec3a2549fc91
+236 | settings.gradle.kts | settings.gradle.kts | BUILD_CONFIG | 551 | EXTRACTED_IN_ZIP | 6428e14b68cbbc0a2037ab65ee421170171bdad17b6a7b87848bcea1326ec45a
+
+--------------------------------------------------------------------------------
+EXCLUDED ITEMS LOG (NOT IN ZIP - DO NOT EXPECT INSIDE ARCHIVE)
+--------------------------------------------------------------------------------
+EXCLUDED | .aistudio/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE
+EXCLUDED | .build-outputs/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE
+EXCLUDED | .gradle/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE
+EXCLUDED | .kotlin/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE
+EXCLUDED | .qa_backup_messaging/ChatDetailScreen.kt | 85762 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/FirestoreSocialRepository.kt | 51777 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/MessagesBridgePayloadBuilder.kt | 18726 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/MessagesScreen.kt | 58539 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/SocialSecurityAndMediaEngine.kt | 19566 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/SocialViewModel.kt | 159636 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/firestore.rules | 105631 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | .qa_backup_messaging/firestore.test.js | 90776 bytes | EXCLUDED_TEMP_QA_BACKUP (pre-fix backup snapshot; excluded to prevent duplicate source files)
+EXCLUDED | build/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE
+EXCLUDED | debug.keystore | 2650 bytes | EXCLUDED_SENSITIVE_KEYSTORE (auto-generated debug signing keystore; excluded for security)
+EXCLUDED | debug.keystore.base64 | 3536 bytes | EXCLUDED_SENSITIVE_KEYSTORE (auto-generated debug signing keystore; excluded for security)
+EXCLUDED | app/build/ | 0 bytes | EXCLUDED_BUILD_OR_INTERNAL_CACHE

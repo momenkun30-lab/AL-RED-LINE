@@ -1,0 +1,2386 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Default Deny Everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn()
+        && 'email' in request.auth.token
+        && 'email_verified' in request.auth.token
+        && request.auth.token.email == 'sdgenesis1@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function getAdminRoleDoc() {
+      return get(/databases/$(database)/documents/admin_roles/$(request.auth.uid));
+    }
+
+    function hasActiveAdminRole(allowedRoles) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admin_roles/$(request.auth.uid))
+        && getAdminRoleDoc().data.active == true
+        && getAdminRoleDoc().data.role in allowedRoles;
+    }
+
+    function isAnySuperAdmin() {
+      return isSuperAdmin() || hasActiveAdminRole(['SUPER_ADMIN']);
+    }
+
+    function canManageSystem() {
+      return isAnySuperAdmin() || hasActiveAdminRole(['SYSTEM_ADMIN']);
+    }
+
+    function canManageRankings() {
+      return canManageSystem() || hasActiveAdminRole(['RANKING_ADMIN']);
+    }
+
+    function canManageVerifications() {
+      return canManageSystem() || hasActiveAdminRole(['VERIFICATION_ADMIN']);
+    }
+
+    function canModerateContent() {
+      return canManageSystem() || hasActiveAdminRole(['CONTENT_MODERATOR']);
+    }
+
+    function canSupportUsers() {
+      return canManageSystem() || hasActiveAdminRole(['USER_SUPPORT']);
+    }
+
+    function canViewAnalytics() {
+      return canManageSystem() || hasActiveAdminRole([
+        'RANKING_ADMIN', 'VERIFICATION_ADMIN', 'CONTENT_MODERATOR', 'USER_SUPPORT', 'ANALYST'
+      ]);
+    }
+
+    function isOwnerOrAdmin(userId) {
+      return isOwner(userId) || isAnySuperAdmin();
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_.-]+$');
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isBoundedStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is string);
+    }
+
+    function isNonEmptyStringList(arr, maxItems) {
+      return arr is list && arr.size() >= 1 && arr.size() <= maxItems && arr[0] is string;
+    }
+
+    function isValidEntityType(t) {
+      return t in [
+        'PERSON', 'COMPANY', 'INSTITUTION', 'SCHOOL', 'HOSPITAL',
+        'CAR', 'PHONE', 'PRODUCT', 'GAME_PLAYER', 'ANIMAL'
+      ];
+    }
+
+    function isValidVerificationStatus(s) {
+      return s in ['PENDING', 'APPROVED', 'REJECTED'];
+    }
+
+    function isValidLanguage(lang) {
+      return lang in ['AR', 'EN'];
+    }
+
+    function isValidSpatialBucket(b) {
+      return b in ['CITY', 'COUNTRY', 'CONTINENT', 'WORLD'];
+    }
+
+    function isValidTemporalBucket(b) {
+      return b in ['YEAR', 'DECADE', 'CENTURY', 'FULL_HISTORY'];
+    }
+
+    function isValidVerificationTier(t) {
+      return t in [
+        'UNVERIFIED',
+        'UNDER_REVIEW',
+        'PARTIALLY_VERIFIED',
+        'VERIFIED',
+        'INDEPENDENTLY_CERTIFIED'
+      ];
+    }
+
+    function isPubliclyVerifiedTier(t) {
+      return t in ['VERIFIED', 'INDEPENDENTLY_CERTIFIED'];
+    }
+
+    function isValidRecordStatus(s) {
+      return s in [
+        'STILL_STANDING',
+        'BROKEN',
+        'EXPIRED',
+        'NO_LONGER_ACHIEVABLE',
+        'BEST_IN_ERA'
+      ];
+    }
+
+    function isValidAccountRole(r) {
+      return r in [
+        'REGULAR_USER',
+        'PROFILE_OWNER',
+        'COMPANY_REPRESENTATIVE',
+        'INSTITUTION_REPRESENTATIVE',
+        'ENTITY_MANAGER',
+        'ACHIEVEMENT_AUDITOR',
+        'MODERATOR',
+        'SYSTEM_ADMIN'
+      ];
+    }
+
+    function isValidAuthProvider(p) {
+      return p in ['GOOGLE', 'EMAIL_LOCAL'];
+    }
+
+    function isValidEntityClaimType(t) {
+      return t in [
+        'CREATE_ENTITY_PROFILE',
+        'CLAIM_COMPANY_OWNERSHIP',
+        'VERIFY_SCHOOL_PROFILE',
+        'VERIFY_PERSONAL_IDENTITY'
+      ];
+    }
+
+    function isValidAnnouncementSeverity(s) {
+      return s in ['INFO', 'WARNING', 'CRITICAL'];
+    }
+
+    function isNonAdminAccountRole(r) {
+      return r in [
+        'REGULAR_USER',
+        'PROFILE_OWNER',
+        'COMPANY_REPRESENTATIVE',
+        'INSTITUTION_REPRESENTATIVE'
+      ];
+    }
+
+    function isValidPrivacyLevel(p) {
+      return p in ['EVERYONE', 'FOLLOWERS', 'NOBODY'];
+    }
+
+    function isValidConversationType(t) {
+      return t in ['DIRECT', 'GROUP'];
+    }
+
+    function isValidMessageType(t) {
+      return t in ['TEXT', 'IMAGE', 'VIDEO', 'VOICE', 'FILE', 'STICKER', 'LOCATION', 'SYSTEM'];
+    }
+
+    function isValidDeliveryStatus(s) {
+      return s in ['SENT', 'DELIVERED', 'READ'];
+    }
+
+    function isValidPostType(t) {
+      return t in ['TEXT', 'PHOTO', 'VIDEO', 'MIXED'];
+    }
+
+    function isValidPostVisibility(v) {
+      return v in ['PUBLIC', 'FOLLOWERS'];
+    }
+
+    function isValidVideoPrivacy(p) {
+      return p in ['PUBLIC', 'FOLLOWERS', 'PRIVATE'];
+    }
+
+    function isValidStoryMediaType(t) {
+      return t in ['IMAGE', 'PHOTO', 'VIDEO', 'TEXT_GRADIENT'];
+    }
+
+    function isValidStoryPrivacyMode(p) {
+      return p in [
+        'EVERYONE',
+        'FOLLOWERS',
+        'CLOSE_FOLLOWERS',
+        'SPECIFIC_USERS',
+        'HIDE_FROM_USERS',
+        'APPROVED_CLOSE_FOLLOWERS',
+        'SPECIFIC_PEOPLE',
+        'HIDE_FROM_SPECIFIC'
+      ];
+    }
+
+    function isValidFollowTargetType(t) {
+      return t in ['USER', 'ENTITY'];
+    }
+
+    function isValidFollowStatus(s) {
+      return s in ['ACTIVE', 'PENDING'];
+    }
+
+    function isValidNotificationType(t) {
+      return t in [
+        'NEW_FOLLOWER', 'POST_LIKE', 'POST_COMMENT', 'COMMENT_REPLY', 'POST_SHARE',
+        'NEW_MESSAGE', 'MESSAGE_REQUEST', 'POST_MENTION', 'COMMENT_MENTION',
+        'NEW_VIDEO', 'ACHIEVEMENT_RANKING_UPDATE', 'PROFILE_ENTITY_UPDATE',
+        'TITLE_GRANTED', 'RANKING_CHANGED', 'STORY_REPLY', 'STORY_REACTION'
+      ];
+    }
+
+    function isValidReportTargetType(t) {
+      return t in ['POST', 'VIDEO', 'STORY', 'COMMENT', 'MESSAGE', 'USER'];
+    }
+
+    function isValidReportReason(r) {
+      return r in [
+        'SPAM', 'HARASSMENT', 'IMPERSONATION', 'PHISHING_LINK',
+        'INAPPROPRIATE', 'MISINFORMATION', 'OTHER'
+      ];
+    }
+
+    function isValidReportStatus(s) {
+      return s in ['OPEN', 'REVIEWING', 'RESOLVED', 'DISMISSED'];
+    }
+
+    function isValidPublicProfileDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'displayName', 'username', 'realName', 'showRealName', 'bio',
+        'avatarBase64', 'coverBase64', 'verified', 'verifiedLabel',
+        'privateAccount', 'online', 'lastSeenAt', 'linkedEntityId', 'topAchievementSummary',
+        'topRankingSummary', 'showTitlesInPosts', 'showTitlesInStories', 'pinnedTitleIds',
+        'closeFollowerIds', 'interestCategories', 'privacyWhoCanMessage', 'privacyOnlineStatus',
+        'privacyLastSeen', 'privacyGroupAdd', 'allowMessageRequests', 'blockedUserIds',
+        'savedPostIds', 'savedVideoIds', 'followedEntityIds', 'notificationMutedTypes',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'displayName', 'username', 'bio', 'avatarBase64', 'verified', 'verifiedLabel',
+        'privateAccount', 'online', 'lastSeenAt', 'linkedEntityId', 'topAchievementSummary',
+        'topRankingSummary', 'privacyWhoCanMessage', 'privacyOnlineStatus', 'privacyLastSeen',
+        'privacyGroupAdd', 'allowMessageRequests', 'blockedUserIds', 'savedPostIds',
+        'savedVideoIds', 'followedEntityIds', 'notificationMutedTypes', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.displayName, 120)
+      && isBoundedString(data.username, 64)
+      && (!('realName' in data) || isBoundedString(data.realName, 120))
+      && (!('showRealName' in data) || data.showRealName is bool)
+      && isBoundedString(data.bio, 400)
+      && isBoundedString(data.avatarBase64, 350000)
+      && (!('coverBase64' in data) || isBoundedString(data.coverBase64, 420000))
+      && data.verified is bool
+      && isBoundedString(data.verifiedLabel, 80)
+      && data.privateAccount is bool
+      && data.online is bool
+      && isValidTimestamp(data.lastSeenAt)
+      && isBoundedString(data.linkedEntityId, 128)
+      && isBoundedString(data.topAchievementSummary, 220)
+      && isBoundedString(data.topRankingSummary, 220)
+      && (!('showTitlesInPosts' in data) || data.showTitlesInPosts is bool)
+      && (!('showTitlesInStories' in data) || data.showTitlesInStories is bool)
+      && (!('pinnedTitleIds' in data) || isBoundedStringList(data.pinnedTitleIds, 50))
+      && (!('closeFollowerIds' in data) || isBoundedStringList(data.closeFollowerIds, 200))
+      && (!('interestCategories' in data) || isBoundedStringList(data.interestCategories, 30))
+      && isValidPrivacyLevel(data.privacyWhoCanMessage)
+      && isValidPrivacyLevel(data.privacyOnlineStatus)
+      && isValidPrivacyLevel(data.privacyLastSeen)
+      && isValidPrivacyLevel(data.privacyGroupAdd)
+      && data.allowMessageRequests is bool
+      && isBoundedStringList(data.blockedUserIds, 200)
+      && isBoundedStringList(data.savedPostIds, 300)
+      && isBoundedStringList(data.savedVideoIds, 300)
+      && isBoundedStringList(data.followedEntityIds, 200)
+      && isBoundedStringList(data.notificationMutedTypes, 20)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidConversationDoc(data, conversationId) {
+      return data.keys().hasOnly([
+        'conversationId', 'type', 'title', 'avatarBase64', 'participantIds', 'adminIds',
+        'creatorId', 'lastMessagePreview', 'lastMessageSenderId', 'lastMessageType',
+        'lastMessageAt', 'unreadByUser', 'pinnedByUserIds', 'archivedByUserIds',
+        'mutedByUserIds', 'typingUserIds', 'messageRequestPendingFor',
+        'pinnedMessageId', 'pinnedMessagePreview', 'encrypted',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'conversationId', 'type', 'title', 'avatarBase64', 'participantIds', 'adminIds',
+        'creatorId', 'lastMessagePreview', 'lastMessageSenderId', 'lastMessageType',
+        'lastMessageAt', 'unreadByUser', 'pinnedByUserIds', 'archivedByUserIds',
+        'mutedByUserIds', 'typingUserIds', 'messageRequestPendingFor', 'encrypted',
+        'createdAt', 'updatedAt'
+      ])
+      && data.conversationId == conversationId
+      && isValidConversationType(data.type)
+      && isBoundedString(data.title, 120)
+      && isBoundedString(data.avatarBase64, 350000)
+      && isNonEmptyStringList(data.participantIds, 100)
+      && isBoundedStringList(data.adminIds, 50)
+      && isNonEmptyString(data.creatorId, 128)
+      && isBoundedString(data.lastMessagePreview, 400)
+      && isBoundedString(data.lastMessageSenderId, 128)
+      && isValidMessageType(data.lastMessageType)
+      && isValidTimestamp(data.lastMessageAt)
+      && data.unreadByUser is map
+      && isBoundedStringList(data.pinnedByUserIds, 100)
+      && isBoundedStringList(data.archivedByUserIds, 100)
+      && isBoundedStringList(data.mutedByUserIds, 100)
+      && isBoundedStringList(data.typingUserIds, 20)
+      && isBoundedStringList(data.messageRequestPendingFor, 10)
+      && (!('pinnedMessageId' in data) || isBoundedString(data.pinnedMessageId, 128))
+      && (!('pinnedMessagePreview' in data) || isBoundedString(data.pinnedMessagePreview, 240))
+      && data.encrypted is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidMessageDoc(data, conversationId) {
+      return data.keys().hasOnly([
+        'conversationId', 'participantIds', 'senderId', 'senderName', 'type',
+        'bodyCiphertext', 'encrypted', 'mediaBase64', 'mediaUrl', 'localFallbackPath', 'fileName',
+        'fileMimeType', 'mediaDurationSec', 'stickerId', 'latitude', 'longitude',
+        'locationLabel', 'replyToMessageId', 'replyToPreview',
+        'forwardedFromName', 'deliveryStatus', 'deliveredToUserIds', 'readByUserIds', 'edited', 'deleted',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'conversationId', 'participantIds', 'senderId', 'senderName', 'type',
+        'bodyCiphertext', 'encrypted', 'mediaBase64', 'mediaUrl', 'fileName',
+        'fileMimeType', 'mediaDurationSec', 'replyToMessageId', 'replyToPreview',
+        'forwardedFromName', 'deliveryStatus', 'readByUserIds', 'edited', 'deleted',
+        'createdAt', 'updatedAt'
+      ])
+      && data.conversationId == conversationId
+      && isNonEmptyStringList(data.participantIds, 100)
+      && isNonEmptyString(data.senderId, 128)
+      && isNonEmptyString(data.senderName, 120)
+      && isValidMessageType(data.type)
+      && isBoundedString(data.bodyCiphertext, 8000)
+      && data.encrypted is bool
+      && isBoundedString(data.mediaBase64, 480000)
+      && isBoundedString(data.mediaUrl, 2048)
+      && (!('localFallbackPath' in data) || isBoundedString(data.localFallbackPath, 500))
+      && isBoundedString(data.fileName, 200)
+      && isBoundedString(data.fileMimeType, 100)
+      && data.mediaDurationSec is int && data.mediaDurationSec >= 0 && data.mediaDurationSec <= 3600
+      && (!('stickerId' in data) || isBoundedString(data.stickerId, 80))
+      && (!('latitude' in data) || data.latitude == null || (data.latitude is number && data.latitude >= -90 && data.latitude <= 90))
+      && (!('longitude' in data) || data.longitude == null || (data.longitude is number && data.longitude >= -180 && data.longitude <= 180))
+      && (!('locationLabel' in data) || isBoundedString(data.locationLabel, 240))
+      && isBoundedString(data.replyToMessageId, 128)
+      && isBoundedString(data.replyToPreview, 220)
+      && isBoundedString(data.forwardedFromName, 120)
+      && isValidDeliveryStatus(data.deliveryStatus)
+      && (!('deliveredToUserIds' in data) || isBoundedStringList(data.deliveredToUserIds, 100))
+      && isBoundedStringList(data.readByUserIds, 100)
+      && data.edited is bool
+      && data.deleted is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialPostDoc(data) {
+      return data.keys().hasOnly([
+        'authorId', 'authorName', 'authorAvatarBase64', 'authorVerified', 'postType',
+        'textBody', 'imageBase64List', 'videoUrl', 'localFallbackPath', 'videoTitle', 'videoCoverBase64',
+        'videoDurationSec', 'category', 'hashtags', 'linkedEntityId', 'likedByUserIds',
+        'reactionsByUser', 'commentsCount', 'sharesCount', 'viewsCount', 'visibility',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'authorId', 'authorName', 'authorAvatarBase64', 'authorVerified', 'postType',
+        'textBody', 'imageBase64List', 'videoUrl', 'videoTitle', 'videoCoverBase64',
+        'videoDurationSec', 'category', 'hashtags', 'linkedEntityId', 'likedByUserIds',
+        'reactionsByUser', 'commentsCount', 'sharesCount', 'viewsCount', 'visibility',
+        'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.authorId, 128)
+      && isNonEmptyString(data.authorName, 120)
+      && isBoundedString(data.authorAvatarBase64, 350000)
+      && data.authorVerified is bool
+      && isValidPostType(data.postType)
+      && isBoundedString(data.textBody, 5000)
+      && isBoundedStringList(data.imageBase64List, 4)
+      && isBoundedString(data.videoUrl, 2048)
+      && (!('localFallbackPath' in data) || isBoundedString(data.localFallbackPath, 500))
+      && isBoundedString(data.videoTitle, 200)
+      && isBoundedString(data.videoCoverBase64, 350000)
+      && data.videoDurationSec is int && data.videoDurationSec >= 0 && data.videoDurationSec <= 14400
+      && isBoundedString(data.category, 80)
+      && isBoundedStringList(data.hashtags, 15)
+      && isBoundedString(data.linkedEntityId, 128)
+      && isBoundedStringList(data.likedByUserIds, 500)
+      && data.reactionsByUser is map
+      && data.commentsCount is int && data.commentsCount >= 0 && data.commentsCount <= 100000
+      && data.sharesCount is int && data.sharesCount >= 0 && data.sharesCount <= 100000
+      && data.viewsCount is int && data.viewsCount >= 0 && data.viewsCount <= 100000000
+      && isValidPostVisibility(data.visibility)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialCommentDoc(data, parentId) {
+      return data.keys().hasOnly([
+        'parentId', 'replyToCommentId', 'authorId', 'authorName', 'authorVerified',
+        'text', 'likedByUserIds', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'parentId', 'replyToCommentId', 'authorId', 'authorName', 'authorVerified',
+        'text', 'likedByUserIds', 'createdAt', 'updatedAt'
+      ])
+      && data.parentId == parentId
+      && isBoundedString(data.replyToCommentId, 128)
+      && isNonEmptyString(data.authorId, 128)
+      && isNonEmptyString(data.authorName, 120)
+      && data.authorVerified is bool
+      && isNonEmptyString(data.text, 1500)
+      && isBoundedStringList(data.likedByUserIds, 500)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialVideoDoc(data) {
+      return data.keys().hasOnly([
+        'creatorId', 'creatorName', 'creatorAvatarBase64', 'creatorVerified', 'title',
+        'description', 'category', 'hashtags', 'privacy', 'videoStreamUrl', 'localFallbackPath', 'coverBase64',
+        'durationSec', 'trimStartMs', 'trimEndMs', 'audioTrackTitle', 'isVertical',
+        'qualityLabels', 'likedByUserIds', 'viewsCount', 'commentsCount',
+        'sharesCount', 'watchTimeTotalSec', 'watchSessionsCount', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'creatorId', 'creatorName', 'creatorAvatarBase64', 'creatorVerified', 'title',
+        'description', 'category', 'hashtags', 'privacy', 'videoStreamUrl', 'coverBase64',
+        'durationSec', 'qualityLabels', 'likedByUserIds', 'viewsCount', 'commentsCount',
+        'sharesCount', 'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.creatorId, 128)
+      && isNonEmptyString(data.creatorName, 120)
+      && isBoundedString(data.creatorAvatarBase64, 350000)
+      && data.creatorVerified is bool
+      && isNonEmptyString(data.title, 180)
+      && isBoundedString(data.description, 2500)
+      && isNonEmptyString(data.category, 80)
+      && isBoundedStringList(data.hashtags, 15)
+      && isValidVideoPrivacy(data.privacy)
+      && isNonEmptyString(data.videoStreamUrl, 2048)
+      && (!('localFallbackPath' in data) || isBoundedString(data.localFallbackPath, 500))
+      && isBoundedString(data.coverBase64, 350000)
+      && data.durationSec is int && data.durationSec >= 0 && data.durationSec <= 14400
+      && (!('trimStartMs' in data) || (data.trimStartMs is int && data.trimStartMs >= 0 && data.trimStartMs <= 14400000))
+      && (!('trimEndMs' in data) || (data.trimEndMs is int && data.trimEndMs >= 0 && data.trimEndMs <= 14400000))
+      && (!('audioTrackTitle' in data) || isBoundedString(data.audioTrackTitle, 160))
+      && (!('isVertical' in data) || data.isVertical is bool)
+      && isBoundedStringList(data.qualityLabels, 6)
+      && isBoundedStringList(data.likedByUserIds, 500)
+      && data.viewsCount is int && data.viewsCount >= 0 && data.viewsCount <= 100000000
+      && data.commentsCount is int && data.commentsCount >= 0 && data.commentsCount <= 100000
+      && data.sharesCount is int && data.sharesCount >= 0 && data.sharesCount <= 100000
+      && (!('watchTimeTotalSec' in data) || (data.watchTimeTotalSec is int && data.watchTimeTotalSec >= 0 && data.watchTimeTotalSec <= 1000000000))
+      && (!('watchSessionsCount' in data) || (data.watchSessionsCount is int && data.watchSessionsCount >= 0 && data.watchSessionsCount <= 100000000))
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialStoryDoc(data) {
+      return data.keys().hasOnly([
+        'authorId', 'authorName', 'authorAvatarBase64', 'authorVerified',
+        'authorTopTitle', 'showTitleBadge', 'mediaType', 'mediaBase64', 'videoUrl', 'localFallbackPath',
+        'captionText', 'backgroundStyleId', 'stickers', 'linkUrl', 'linkLabel',
+        'privacyMode', 'allowedUserIds', 'hiddenUserIds', 'viewedByUserIds',
+        'reactionsByUser', 'expiresAtMillis', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'authorId', 'authorName', 'authorAvatarBase64', 'authorVerified',
+        'mediaType', 'mediaBase64', 'videoUrl', 'captionText', 'backgroundStyleId',
+        'stickers', 'linkUrl', 'linkLabel', 'privacyMode', 'allowedUserIds',
+        'hiddenUserIds', 'viewedByUserIds', 'reactionsByUser', 'expiresAtMillis',
+        'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.authorId, 128)
+      && isNonEmptyString(data.authorName, 120)
+      && isBoundedString(data.authorAvatarBase64, 350000)
+      && data.authorVerified is bool
+      && (!('authorTopTitle' in data) || isBoundedString(data.authorTopTitle, 180))
+      && (!('showTitleBadge' in data) || data.showTitleBadge is bool)
+      && isValidStoryMediaType(data.mediaType)
+      && isBoundedString(data.mediaBase64, 480000)
+      && isBoundedString(data.videoUrl, 2048)
+      && (!('localFallbackPath' in data) || isBoundedString(data.localFallbackPath, 500))
+      && isBoundedString(data.captionText, 600)
+      && isNonEmptyString(data.backgroundStyleId, 60)
+      && isBoundedStringList(data.stickers, 20)
+      && isBoundedString(data.linkUrl, 500)
+      && isBoundedString(data.linkLabel, 80)
+      && isValidStoryPrivacyMode(data.privacyMode)
+      && isBoundedStringList(data.allowedUserIds, 200)
+      && isBoundedStringList(data.hiddenUserIds, 200)
+      && isBoundedStringList(data.viewedByUserIds, 500)
+      && data.reactionsByUser is map
+      && data.expiresAtMillis is int && data.expiresAtMillis > 0
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialFollowDoc(data) {
+      return data.keys().hasOnly([
+        'followerId', 'followerName', 'targetId', 'targetType', 'targetName',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'followerId', 'followerName', 'targetId', 'targetType', 'targetName',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.followerId, 128)
+      && isNonEmptyString(data.followerName, 120)
+      && isNonEmptyString(data.targetId, 128)
+      && isValidFollowTargetType(data.targetType)
+      && isNonEmptyString(data.targetName, 160)
+      && isValidFollowStatus(data.status)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSocialNotificationDoc(data, recipientId) {
+      return data.keys().hasOnly([
+        'recipientId', 'actorId', 'actorName', 'type', 'titleAr', 'titleEn',
+        'bodyAr', 'bodyEn', 'targetRoute', 'targetId', 'read', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'recipientId', 'actorId', 'actorName', 'type', 'titleAr', 'titleEn',
+        'bodyAr', 'bodyEn', 'targetRoute', 'targetId', 'read', 'createdAt', 'updatedAt'
+      ])
+      && data.recipientId == recipientId
+      && isNonEmptyString(data.actorId, 128)
+      && isNonEmptyString(data.actorName, 120)
+      && isValidNotificationType(data.type)
+      && isNonEmptyString(data.titleAr, 180)
+      && isNonEmptyString(data.titleEn, 180)
+      && isNonEmptyString(data.bodyAr, 500)
+      && isNonEmptyString(data.bodyEn, 500)
+      && isBoundedString(data.targetRoute, 200)
+      && isBoundedString(data.targetId, 128)
+      && data.read is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidModerationReportDoc(data) {
+      return data.keys().hasOnly([
+        'reporterId', 'reporterName', 'targetType', 'targetId', 'targetOwnerId',
+        'reasonCode', 'details', 'evidenceSnapshot', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'reporterId', 'reporterName', 'targetType', 'targetId', 'targetOwnerId',
+        'reasonCode', 'details', 'evidenceSnapshot', 'status', 'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.reporterId, 128)
+      && isNonEmptyString(data.reporterName, 120)
+      && isValidReportTargetType(data.targetType)
+      && isNonEmptyString(data.targetId, 128)
+      && isBoundedString(data.targetOwnerId, 128)
+      && isValidReportReason(data.reasonCode)
+      && isBoundedString(data.details, 1000)
+      && isBoundedString(data.evidenceSnapshot, 800)
+      && isValidReportStatus(data.status)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidUserDirectoryDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'displayName', 'email', 'role', 'authProvider',
+        'emailVerified', 'suspended', 'suspendedReason',
+        'ownedEntityCount', 'lastActiveAt', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'displayName', 'email', 'role', 'authProvider',
+        'emailVerified', 'suspended', 'suspendedReason',
+        'ownedEntityCount', 'lastActiveAt', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.displayName, 120)
+      && isNonEmptyString(data.email, 160)
+      && isValidAccountRole(data.role)
+      && isValidAuthProvider(data.authProvider)
+      && data.emailVerified is bool
+      && data.suspended is bool
+      && isBoundedString(data.suspendedReason, 400)
+      && data.ownedEntityCount is int && data.ownedEntityCount >= 0 && data.ownedEntityCount <= 500
+      && isValidTimestamp(data.lastActiveAt)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSystemConfigDoc(data) {
+      return data.keys().hasOnly([
+        'maintenanceMode', 'maintenanceMessageAr', 'maintenanceMessageEn',
+        'allowNewEntitySubmissions', 'allowAchievementSubmissions', 'allowGlobalSearch',
+        'disabledCategoryIds', 'bannerMessageAr', 'bannerMessageEn', 'bannerActive',
+        'updatedByEmail', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'maintenanceMode', 'maintenanceMessageAr', 'maintenanceMessageEn',
+        'allowNewEntitySubmissions', 'allowAchievementSubmissions', 'allowGlobalSearch',
+        'disabledCategoryIds', 'bannerMessageAr', 'bannerMessageEn', 'bannerActive',
+        'updatedByEmail', 'updatedAt'
+      ])
+      && data.maintenanceMode is bool
+      && isBoundedString(data.maintenanceMessageAr, 600)
+      && isBoundedString(data.maintenanceMessageEn, 600)
+      && data.allowNewEntitySubmissions is bool
+      && data.allowAchievementSubmissions is bool
+      && data.allowGlobalSearch is bool
+      && isBoundedStringList(data.disabledCategoryIds, 30)
+      && isBoundedString(data.bannerMessageAr, 300)
+      && isBoundedString(data.bannerMessageEn, 300)
+      && data.bannerActive is bool
+      && isNonEmptyString(data.updatedByEmail, 160)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSystemAnnouncementDoc(data) {
+      return data.keys().hasOnly([
+        'titleAr', 'titleEn', 'bodyAr', 'bodyEn',
+        'severity', 'active', 'authorEmail', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'titleAr', 'titleEn', 'bodyAr', 'bodyEn',
+        'severity', 'active', 'authorEmail', 'createdAt', 'updatedAt'
+      ])
+      && isNonEmptyString(data.titleAr, 180)
+      && isNonEmptyString(data.titleEn, 180)
+      && isNonEmptyString(data.bodyAr, 1200)
+      && isNonEmptyString(data.bodyEn, 1200)
+      && isValidAnnouncementSeverity(data.severity)
+      && data.active is bool
+      && isNonEmptyString(data.authorEmail, 160)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidEntityDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'categoryId', 'entityType', 'classificationIds',
+        'geoNodeId', 'latitude', 'longitude', 'score',
+        'eventYear', 'eventMonth', 'eventDay', 'projected',
+        'nameAr', 'nameEn', 'initials',
+        'countryOrOriginAr', 'countryOrOriginEn',
+        'highlightAr', 'highlightEn',
+        'summaryAr', 'summaryEn',
+        'proofCode', 'proofAuthorityAr', 'proofAuthorityEn',
+        'verifiedDate', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'categoryId', 'entityType', 'classificationIds',
+        'geoNodeId', 'latitude', 'longitude', 'score',
+        'eventYear', 'eventMonth', 'eventDay', 'projected',
+        'nameAr', 'nameEn', 'initials',
+        'countryOrOriginAr', 'countryOrOriginEn',
+        'highlightAr', 'highlightEn',
+        'summaryAr', 'summaryEn',
+        'proofCode', 'proofAuthorityAr', 'proofAuthorityEn',
+        'verifiedDate', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.categoryId, 64)
+      && isValidEntityType(data.entityType)
+      && isBoundedStringList(data.classificationIds, 20)
+      && isNonEmptyString(data.geoNodeId, 64)
+      && data.latitude is number && data.latitude >= -90 && data.latitude <= 90
+      && data.longitude is number && data.longitude >= -180 && data.longitude <= 180
+      && data.score is number && data.score >= 0 && data.score <= 1000000
+      && data.eventYear is int && data.eventYear >= -5000 && data.eventYear <= 3000
+      && data.eventMonth is int && data.eventMonth >= 1 && data.eventMonth <= 12
+      && data.eventDay is int && data.eventDay >= 1 && data.eventDay <= 31
+      && data.projected is bool
+      && isNonEmptyString(data.nameAr, 160)
+      && isNonEmptyString(data.nameEn, 160)
+      && isNonEmptyString(data.initials, 8)
+      && isNonEmptyString(data.countryOrOriginAr, 160)
+      && isNonEmptyString(data.countryOrOriginEn, 160)
+      && isNonEmptyString(data.highlightAr, 240)
+      && isNonEmptyString(data.highlightEn, 240)
+      && isNonEmptyString(data.summaryAr, 1000)
+      && isNonEmptyString(data.summaryEn, 1000)
+      && isNonEmptyString(data.proofCode, 64)
+      && isNonEmptyString(data.proofAuthorityAr, 200)
+      && isNonEmptyString(data.proofAuthorityEn, 200)
+      && isNonEmptyString(data.verifiedDate, 32)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidClassificationDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'categoryId', 'entityType',
+        'titleAr', 'titleEn', 'metricLabelAr', 'metricLabelEn',
+        'active', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'categoryId', 'entityType',
+        'titleAr', 'titleEn', 'metricLabelAr', 'metricLabelEn',
+        'active', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.categoryId, 64)
+      && isValidEntityType(data.entityType)
+      && isNonEmptyString(data.titleAr, 160)
+      && isNonEmptyString(data.titleEn, 160)
+      && isNonEmptyString(data.metricLabelAr, 160)
+      && isNonEmptyString(data.metricLabelEn, 160)
+      && data.active is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVerificationRequestDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'applicantNameAr', 'applicantNameEn',
+        'titleAr', 'titleEn', 'categoryNameAr', 'categoryNameEn',
+        'spatialScopeAr', 'spatialScopeEn', 'temporalScopeAr', 'temporalScopeEn',
+        'documentReference', 'submittedDate', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'applicantNameAr', 'applicantNameEn',
+        'titleAr', 'titleEn', 'categoryNameAr', 'categoryNameEn',
+        'spatialScopeAr', 'spatialScopeEn', 'temporalScopeAr', 'temporalScopeEn',
+        'documentReference', 'submittedDate', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.applicantNameAr, 120)
+      && isNonEmptyString(data.applicantNameEn, 120)
+      && isNonEmptyString(data.titleAr, 200)
+      && isNonEmptyString(data.titleEn, 200)
+      && isNonEmptyString(data.categoryNameAr, 100)
+      && isNonEmptyString(data.categoryNameEn, 100)
+      && isNonEmptyString(data.spatialScopeAr, 120)
+      && isNonEmptyString(data.spatialScopeEn, 120)
+      && isNonEmptyString(data.temporalScopeAr, 120)
+      && isNonEmptyString(data.temporalScopeEn, 120)
+      && isNonEmptyString(data.documentReference, 80)
+      && isNonEmptyString(data.submittedDate, 32)
+      && isValidVerificationStatus(data.status)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidSettingsDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'language', 'followedEntityIds', 'seeded', 'phase5Seeded', 'phase6Seeded', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'language', 'followedEntityIds', 'seeded', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isValidLanguage(data.language)
+      && isBoundedStringList(data.followedEntityIds, 200)
+      && data.seeded is bool
+      && (!('phase5Seeded' in data) || data.phase5Seeded is bool)
+      && (!('phase6Seeded' in data) || data.phase6Seeded is bool)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAccountProfileDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'displayName', 'email', 'emailVerified', 'authProvider', 'role',
+        'bio', 'organization', 'locationLabel', 'avatarLocalPath',
+        'ownedEntityIds', 'linkedPersonalEntityId', 'notificationsEnabled',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'displayName', 'email', 'emailVerified', 'authProvider', 'role',
+        'bio', 'organization', 'locationLabel', 'avatarLocalPath',
+        'ownedEntityIds', 'notificationsEnabled',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.displayName, 120)
+      && isNonEmptyString(data.email, 160)
+      && data.emailVerified is bool
+      && isValidAuthProvider(data.authProvider)
+      && isValidAccountRole(data.role)
+      && isBoundedString(data.bio, 400)
+      && isBoundedString(data.organization, 160)
+      && isBoundedString(data.locationLabel, 160)
+      && isBoundedString(data.avatarLocalPath, 300)
+      && isBoundedStringList(data.ownedEntityIds, 50)
+      && (!('linkedPersonalEntityId' in data) || data.linkedPersonalEntityId == null || isValidId(data.linkedPersonalEntityId))
+      && data.notificationsEnabled is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidEntityClaimDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'claimType', 'targetEntityId', 'targetEntityNameAr', 'targetEntityNameEn',
+        'entityTypeId', 'requesterName', 'requesterRole', 'evidenceReference',
+        'justificationAr', 'justificationEn', 'status',
+        'reviewerNoteAr', 'reviewerNoteEn', 'submittedDate',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'claimType', 'targetEntityNameAr', 'targetEntityNameEn',
+        'entityTypeId', 'requesterName', 'requesterRole', 'evidenceReference',
+        'justificationAr', 'justificationEn', 'status',
+        'reviewerNoteAr', 'reviewerNoteEn', 'submittedDate',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isValidEntityClaimType(data.claimType)
+      && (!('targetEntityId' in data) || data.targetEntityId == null || isValidId(data.targetEntityId))
+      && isNonEmptyString(data.targetEntityNameAr, 160)
+      && isNonEmptyString(data.targetEntityNameEn, 160)
+      && isNonEmptyString(data.entityTypeId, 64)
+      && isNonEmptyString(data.requesterName, 120)
+      && isValidAccountRole(data.requesterRole)
+      && isNonEmptyString(data.evidenceReference, 160)
+      && isNonEmptyString(data.justificationAr, 800)
+      && isNonEmptyString(data.justificationEn, 800)
+      && isValidVerificationStatus(data.status)
+      && isBoundedString(data.reviewerNoteAr, 400)
+      && isBoundedString(data.reviewerNoteEn, 400)
+      && isNonEmptyString(data.submittedDate, 32)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidRecognizedAchievementDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'titleAr', 'titleEn', 'descriptionAr', 'descriptionEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'achievedDate', 'locationAr', 'locationEn', 'spatialBucket',
+        'domainId', 'domainLabelAr', 'domainLabelEn',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources', 'verificationTier',
+        'auditNoteAr', 'auditNoteEn', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'titleAr', 'titleEn', 'descriptionAr', 'descriptionEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'achievedDate', 'locationAr', 'locationEn', 'spatialBucket',
+        'domainId', 'domainLabelAr', 'domainLabelEn',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources', 'verificationTier',
+        'auditNoteAr', 'auditNoteEn', 'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.titleAr, 220)
+      && isNonEmptyString(data.titleEn, 220)
+      && isNonEmptyString(data.descriptionAr, 1200)
+      && isNonEmptyString(data.descriptionEn, 1200)
+      && isValidId(data.entityId)
+      && isNonEmptyString(data.entityNameAr, 160)
+      && isNonEmptyString(data.entityNameEn, 160)
+      && isNonEmptyString(data.achievedDate, 32)
+      && isNonEmptyString(data.locationAr, 160)
+      && isNonEmptyString(data.locationEn, 160)
+      && isValidSpatialBucket(data.spatialBucket)
+      && isNonEmptyString(data.domainId, 64)
+      && isNonEmptyString(data.domainLabelAr, 120)
+      && isNonEmptyString(data.domainLabelEn, 120)
+      && isNonEmptyString(data.temporalPeriodAr, 120)
+      && isNonEmptyString(data.temporalPeriodEn, 120)
+      && isValidTemporalBucket(data.temporalBucket)
+      && isBoundedStringList(data.evidenceDocuments, 20)
+      && isBoundedStringList(data.verificationSources, 20)
+      && isValidVerificationTier(data.verificationTier)
+      // Strict Gate: Cannot be marked VERIFIED or INDEPENDENTLY_CERTIFIED without evidence & sources
+      && (
+        !isPubliclyVerifiedTier(data.verificationTier)
+        || (isNonEmptyStringList(data.evidenceDocuments, 20) && isNonEmptyStringList(data.verificationSources, 20))
+      )
+      && isBoundedString(data.auditNoteAr, 400)
+      && isBoundedString(data.auditNoteEn, 400)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidHistoricalRecordDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'titleAr', 'titleEn', 'metricValueAr', 'metricValueEn',
+        'descriptionAr', 'descriptionEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'achievedDate', 'locationAr', 'locationEn', 'spatialBucket',
+        'domainId', 'domainLabelAr', 'domainLabelEn',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources', 'verificationTier',
+        'recordStatus', 'brokenByRecordId', 'statusNoteAr', 'statusNoteEn',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'titleAr', 'titleEn', 'metricValueAr', 'metricValueEn',
+        'descriptionAr', 'descriptionEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'achievedDate', 'locationAr', 'locationEn', 'spatialBucket',
+        'domainId', 'domainLabelAr', 'domainLabelEn',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources', 'verificationTier',
+        'recordStatus', 'statusNoteAr', 'statusNoteEn',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.titleAr, 220)
+      && isNonEmptyString(data.titleEn, 220)
+      && isNonEmptyString(data.metricValueAr, 160)
+      && isNonEmptyString(data.metricValueEn, 160)
+      && isNonEmptyString(data.descriptionAr, 1200)
+      && isNonEmptyString(data.descriptionEn, 1200)
+      && isValidId(data.entityId)
+      && isNonEmptyString(data.entityNameAr, 160)
+      && isNonEmptyString(data.entityNameEn, 160)
+      && isNonEmptyString(data.achievedDate, 32)
+      && isNonEmptyString(data.locationAr, 160)
+      && isNonEmptyString(data.locationEn, 160)
+      && isValidSpatialBucket(data.spatialBucket)
+      && isNonEmptyString(data.domainId, 64)
+      && isNonEmptyString(data.domainLabelAr, 120)
+      && isNonEmptyString(data.domainLabelEn, 120)
+      && isNonEmptyString(data.temporalPeriodAr, 120)
+      && isNonEmptyString(data.temporalPeriodEn, 120)
+      && isValidTemporalBucket(data.temporalBucket)
+      && isBoundedStringList(data.evidenceDocuments, 20)
+      && isBoundedStringList(data.verificationSources, 20)
+      && isValidVerificationTier(data.verificationTier)
+      && (
+        !isPubliclyVerifiedTier(data.verificationTier)
+        || (isNonEmptyStringList(data.evidenceDocuments, 20) && isNonEmptyStringList(data.verificationSources, 20))
+      )
+      && isValidRecordStatus(data.recordStatus)
+      && (!('brokenByRecordId' in data) || data.brokenByRecordId == null || isValidId(data.brokenByRecordId))
+      && isBoundedString(data.statusNoteAr, 400)
+      && isBoundedString(data.statusNoteEn, 400)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVerifiedTitleDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'titleAr', 'titleEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'classificationId', 'classificationLabelAr', 'classificationLabelEn',
+        'spatialScopeAr', 'spatialScopeEn', 'spatialBucket',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources', 'linkedAchievementId',
+        'verificationTier', 'awardedDate', 'active',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'titleAr', 'titleEn',
+        'entityId', 'entityNameAr', 'entityNameEn',
+        'classificationId', 'classificationLabelAr', 'classificationLabelEn',
+        'spatialScopeAr', 'spatialScopeEn', 'spatialBucket',
+        'temporalPeriodAr', 'temporalPeriodEn', 'temporalBucket',
+        'evidenceDocuments', 'verificationSources',
+        'verificationTier', 'awardedDate', 'active',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isNonEmptyString(data.titleAr, 220)
+      && isNonEmptyString(data.titleEn, 220)
+      && isValidId(data.entityId)
+      && isNonEmptyString(data.entityNameAr, 160)
+      && isNonEmptyString(data.entityNameEn, 160)
+      && isNonEmptyString(data.classificationId, 64)
+      && isNonEmptyString(data.classificationLabelAr, 180)
+      && isNonEmptyString(data.classificationLabelEn, 180)
+      && isNonEmptyString(data.spatialScopeAr, 160)
+      && isNonEmptyString(data.spatialScopeEn, 160)
+      && isValidSpatialBucket(data.spatialBucket)
+      && isNonEmptyString(data.temporalPeriodAr, 120)
+      && isNonEmptyString(data.temporalPeriodEn, 120)
+      && isValidTemporalBucket(data.temporalBucket)
+      // Anti-Cosmetic Title Gate: Titles MUST carry verified evidence & sources and tier >= VERIFIED
+      && isNonEmptyStringList(data.evidenceDocuments, 20)
+      && isNonEmptyStringList(data.verificationSources, 20)
+      && (!('linkedAchievementId' in data) || data.linkedAchievementId == null || isValidId(data.linkedAchievementId))
+      && isPubliclyVerifiedTier(data.verificationTier)
+      && isNonEmptyString(data.awardedDate, 32)
+      && data.active is bool
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    // Root User Directory: strictly isolated for regular users; full list/count & support for authorized staff
+    match /users/{userId} {
+      allow get: if isOwner(userId) || canSupportUsers() || canViewAnalytics();
+      allow list: if canSupportUsers() || canViewAnalytics();
+      allow create: if isValidId(userId)
+        && isValidUserDirectoryDoc(request.resource.data, userId)
+        && (
+          isAnySuperAdmin()
+          || (
+            isOwner(userId)
+            && request.resource.data.suspended == false
+            && request.resource.data.suspendedReason == ''
+            && request.resource.data.role == 'REGULAR_USER'
+          )
+        );
+      allow update: if isValidUserDirectoryDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (
+            isAnySuperAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'email', 'role', 'emailVerified',
+              'suspended', 'suspendedReason', 'ownedEntityCount',
+              'lastActiveAt', 'updatedAt'
+            ])
+          )
+          || (
+            canSupportUsers()
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'suspended', 'suspendedReason', 'updatedAt'
+            ])
+          )
+          || (
+            isOwner(userId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'emailVerified', 'ownedEntityCount',
+              'lastActiveAt', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // Global Remote Control Config (/system_config/global)
+    match /system_config/{configId} {
+      allow get: if canViewAnalytics() || (isSignedIn() && configId == 'global');
+      allow list: if canViewAnalytics();
+      allow create: if canManageSystem()
+        && isValidId(configId)
+        && isValidSystemConfigDoc(request.resource.data);
+      allow update: if canManageSystem()
+        && isValidSystemConfigDoc(request.resource.data);
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // Global Broadcast Announcements (/system_announcements/{announcementId})
+    match /system_announcements/{announcementId} {
+      allow get: if canViewAnalytics() || (isSignedIn() && resource.data.active == true);
+      allow list: if canViewAnalytics() || (isSignedIn() && resource.data.active == true);
+      allow create: if canManageSystem()
+        && isValidId(announcementId)
+        && isValidSystemAnnouncementDoc(request.resource.data);
+      allow update: if canManageSystem()
+        && isValidSystemAnnouncementDoc(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // Super-Admin Read-Only CollectionGroup Rules for Cross-User Governance Queues
+    match /{path=**}/entities/{entityId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/classifications/{classificationId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/verification_requests/{requestId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/account_profile/{profileId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/entity_claims/{claimId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/verified_achievements/{achievementId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/historical_records/{recordId} {
+      allow read: if isSuperAdmin();
+    }
+    match /{path=**}/verified_titles/{titleId} {
+      allow read: if isSuperAdmin();
+    }
+
+    match /users/{userId}/entities/{entityId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(entityId)
+        && isValidEntityDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidEntityDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'score', 'classificationIds', 'geoNodeId', 'latitude', 'longitude',
+          'eventYear', 'eventMonth', 'eventDay', 'projected',
+          'highlightAr', 'highlightEn', 'summaryAr', 'summaryEn', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/classifications/{classificationId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(classificationId)
+        && isValidClassificationDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidClassificationDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'titleAr', 'titleEn', 'metricLabelAr', 'metricLabelEn', 'active', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/verification_requests/{requestId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(requestId)
+        && isValidVerificationRequestDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidVerificationRequestDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/settings/{settingId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(settingId)
+        && isValidSettingsDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidSettingsDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'language', 'followedEntityIds', 'seeded', 'phase5Seeded', 'phase6Seeded', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/account_profile/{profileId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isValidId(profileId)
+        && isValidAccountProfileDoc(request.resource.data, userId)
+        && (
+          isSuperAdmin()
+          || (isOwner(userId) && isNonAdminAccountRole(request.resource.data.role))
+        );
+      allow update: if isValidAccountProfileDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (
+            isSuperAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'email', 'emailVerified', 'role',
+              'bio', 'organization', 'locationLabel', 'avatarLocalPath',
+              'ownedEntityIds', 'linkedPersonalEntityId', 'notificationsEnabled',
+              'updatedAt'
+            ])
+          )
+          || (
+            isOwner(userId)
+            && isNonAdminAccountRole(request.resource.data.role)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'email', 'emailVerified', 'role',
+              'bio', 'organization', 'locationLabel', 'avatarLocalPath',
+              'ownedEntityIds', 'linkedPersonalEntityId', 'notificationsEnabled',
+              'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    // ==================== SOCIAL NETWORK & MESSAGING COLLECTIONS ====================
+
+    // 1. Public Social Profiles & Messaging Privacy Settings
+    match /public_profiles/{userId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(userId)
+        && isValidPublicProfileDoc(request.resource.data, userId)
+        && (
+          canManageVerifications()
+          || (
+            isOwner(userId)
+            && request.resource.data.verified == false
+            && request.resource.data.verifiedLabel == ''
+          )
+        );
+      allow update: if isValidPublicProfileDoc(request.resource.data, userId)
+        && ((!('userId' in resource.data) && request.resource.data.userId == userId) || request.resource.data.userId == resource.data.userId)
+        && ((!('createdAt' in resource.data) && isValidTimestamp(request.resource.data.createdAt)) || request.resource.data.createdAt == resource.data.createdAt)
+        && (
+          canManageVerifications()
+          || (
+            isOwner(userId)
+            && (
+              (!('verified' in resource.data) && request.resource.data.verified == false && request.resource.data.verifiedLabel == '')
+              || (request.resource.data.verified == resource.data.verified && request.resource.data.verifiedLabel == resource.data.verifiedLabel)
+            )
+          )
+        );
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // 2. Encrypted Direct & Group Conversations (STRICT PRIVACY: Participants ONLY — ZERO routine admin read access!)
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn()
+        && (resource == null || (request.auth.uid in resource.data.participantIds));
+      allow list: if isSignedIn()
+        && (request.auth.uid in resource.data.participantIds);
+      allow create: if isSignedIn()
+        && isValidId(conversationId)
+        && isValidConversationDoc(request.resource.data, conversationId)
+        && request.resource.data.creatorId == request.auth.uid
+        && request.auth.uid in request.resource.data.participantIds
+        && (
+          request.resource.data.type != 'DIRECT'
+          || (
+            request.resource.data.participantIds.size() == 2
+            && request.resource.data.participantIds[0] != request.resource.data.participantIds[1]
+          )
+        );
+      allow update: if isSignedIn()
+        && isValidConversationDoc(request.resource.data, conversationId)
+        && (request.auth.uid in resource.data.participantIds)
+        && request.resource.data.conversationId == resource.data.conversationId
+        && request.resource.data.creatorId == resource.data.creatorId
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (resource.data.type == 'GROUP' && request.auth.uid in resource.data.adminIds)
+          || (
+            request.resource.data.participantIds == resource.data.participantIds
+            && request.resource.data.adminIds == resource.data.adminIds
+            && request.resource.data.title == resource.data.title
+            && request.resource.data.avatarBase64 == resource.data.avatarBase64
+          )
+        );
+      allow delete: if isSignedIn() && resource.data.type == 'GROUP' && request.auth.uid in resource.data.adminIds;
+    }
+
+    function isConversationParticipant(conversationId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/conversations/$(conversationId))
+        && request.auth.uid in get(/databases/$(database)/documents/conversations/$(conversationId)).data.participantIds;
+    }
+
+    match /conversations/{conversationId}/messages/{messageId} {
+      allow get: if isConversationParticipant(conversationId)
+        || (isSignedIn() && (request.auth.uid in resource.data.participantIds));
+      allow list: if isConversationParticipant(conversationId);
+      allow create: if isSignedIn()
+        && isValidId(messageId)
+        && isValidMessageDoc(request.resource.data, conversationId)
+        && request.resource.data.senderId == request.auth.uid
+        && request.auth.uid in request.resource.data.participantIds
+        && isConversationParticipant(conversationId);
+      allow update: if isSignedIn()
+        && isValidMessageDoc(request.resource.data, conversationId)
+        && request.auth.uid in resource.data.participantIds
+        && request.resource.data.conversationId == resource.data.conversationId
+        && request.resource.data.senderId == resource.data.senderId
+        && request.resource.data.participantIds == resource.data.participantIds
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (
+            request.auth.uid == resource.data.senderId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'bodyCiphertext', 'edited', 'deleted', 'mediaBase64', 'mediaUrl', 'localFallbackPath', 'fileName', 'updatedAt'
+            ])
+          )
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'deliveryStatus', 'deliveredToUserIds', 'readByUserIds', 'updatedAt'
+          ])
+        );
+      allow delete: if isSignedIn() && resource.data.senderId == request.auth.uid;
+    }
+
+    // 3. Community Posts & Nested Comments
+    match /social_posts/{postId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(postId)
+        && isValidSocialPostDoc(request.resource.data)
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialPostDoc(request.resource.data)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canModerateContent()
+          || request.auth.uid == resource.data.authorId
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'likedByUserIds', 'reactionsByUser', 'commentsCount', 'sharesCount', 'viewsCount', 'updatedAt'
+          ])
+        );
+      allow delete: if canModerateContent()
+        || (isSignedIn() && resource.data.authorId == request.auth.uid);
+    }
+
+    match /social_posts/{postId}/comments/{commentId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(commentId)
+        && isValidSocialCommentDoc(request.resource.data, postId)
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialCommentDoc(request.resource.data, postId)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canModerateContent()
+          || (
+            request.auth.uid == resource.data.authorId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'updatedAt'])
+          )
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedByUserIds', 'updatedAt'])
+        );
+      allow delete: if canModerateContent()
+        || (isSignedIn() && resource.data.authorId == request.auth.uid);
+    }
+
+    // 4. Standalone RED LINE VIDEO Platform & Nested Comments
+    match /social_videos/{videoId} {
+      allow get, list: if isSignedIn()
+        && (resource.data.privacy != 'PRIVATE' || resource.data.creatorId == request.auth.uid || canModerateContent());
+      allow create: if isSignedIn()
+        && isValidId(videoId)
+        && isValidSocialVideoDoc(request.resource.data)
+        && request.resource.data.creatorId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialVideoDoc(request.resource.data)
+        && request.resource.data.creatorId == resource.data.creatorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canModerateContent()
+          || request.auth.uid == resource.data.creatorId
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'likedByUserIds', 'viewsCount', 'commentsCount', 'sharesCount',
+            'watchTimeTotalSec', 'watchSessionsCount', 'updatedAt'
+          ])
+        );
+      allow delete: if canModerateContent()
+        || (isSignedIn() && resource.data.creatorId == request.auth.uid);
+    }
+
+    // 4b. RED LINE STORIES (24-Hour Ephemeral Stories + Owner Archive + 5 Privacy Modes)
+    match /social_stories/{storyId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(storyId)
+        && isValidSocialStoryDoc(request.resource.data)
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialStoryDoc(request.resource.data)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canModerateContent()
+          || request.auth.uid == resource.data.authorId
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'viewedByUserIds', 'reactionsByUser', 'updatedAt'
+          ])
+        );
+      allow delete: if canModerateContent()
+        || (isSignedIn() && resource.data.authorId == request.auth.uid);
+    }
+
+    match /social_videos/{videoId}/comments/{commentId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(commentId)
+        && isValidSocialCommentDoc(request.resource.data, videoId)
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialCommentDoc(request.resource.data, videoId)
+        && request.resource.data.authorId == resource.data.authorId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canModerateContent()
+          || (
+            request.auth.uid == resource.data.authorId
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'updatedAt'])
+          )
+          || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedByUserIds', 'updatedAt'])
+        );
+      allow delete: if canModerateContent()
+        || (isSignedIn() && resource.data.authorId == request.auth.uid);
+    }
+
+    // 5. Follow & Social Graph (Users + AL RED LINE Entities)
+    match /social_follows/{followId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(followId)
+        && isValidSocialFollowDoc(request.resource.data)
+        && request.resource.data.followerId == request.auth.uid;
+      allow update: if isSignedIn()
+        && isValidSocialFollowDoc(request.resource.data)
+        && request.resource.data.followerId == resource.data.followerId
+        && request.resource.data.targetId == resource.data.targetId
+        && request.resource.data.targetType == resource.data.targetType
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (request.auth.uid == resource.data.targetId || canSupportUsers())
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isSignedIn()
+        && (
+          request.auth.uid == resource.data.followerId
+          || request.auth.uid == resource.data.targetId
+          || canSupportUsers()
+        );
+    }
+
+    // 6. Real-Time Independent Notifications Center (All 12+ Types)
+    match /user_notifications/{userId}/items/{notificationId} {
+      allow get, list: if isOwner(userId) || canSupportUsers();
+      allow create: if isSignedIn()
+        && isValidId(notificationId)
+        && isValidSocialNotificationDoc(request.resource.data, userId)
+        && (
+          request.resource.data.actorId == request.auth.uid
+          || canManageSystem()
+          || canManageRankings()
+          || canManageVerifications()
+          || canSupportUsers()
+        );
+      allow update: if (isOwner(userId) || canSupportUsers())
+        && isValidSocialNotificationDoc(request.resource.data, userId)
+        && request.resource.data.recipientId == resource.data.recipientId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'updatedAt']);
+      allow delete: if isOwner(userId) || canManageSystem();
+    }
+
+    // 7. Moderation & Safety Reports (Regular Users Create-Only; Content Moderator / System Admin Review)
+    match /moderation_reports/{reportId} {
+      allow get, list: if canModerateContent() || canViewAnalytics();
+      allow create: if isSignedIn()
+        && isValidId(reportId)
+        && isValidModerationReportDoc(request.resource.data)
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'OPEN';
+      allow update: if canModerateContent()
+        && isValidModerationReportDoc(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    match /users/{userId}/entity_claims/{claimId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(claimId)
+        && isValidEntityClaimDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidEntityClaimDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'reviewerNoteAr', 'reviewerNoteEn', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/verified_achievements/{achievementId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(achievementId)
+        && isValidRecognizedAchievementDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidRecognizedAchievementDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'verificationTier', 'evidenceDocuments', 'verificationSources',
+          'auditNoteAr', 'auditNoteEn', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/historical_records/{recordId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(recordId)
+        && isValidHistoricalRecordDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidHistoricalRecordDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'recordStatus', 'brokenByRecordId', 'statusNoteAr', 'statusNoteEn',
+          'verificationTier', 'evidenceDocuments', 'verificationSources', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    match /users/{userId}/verified_titles/{titleId} {
+      allow get: if isOwnerOrAdmin(userId);
+      allow list: if isOwnerOrAdmin(userId);
+      allow create: if isOwnerOrAdmin(userId)
+        && isValidId(titleId)
+        && isValidVerifiedTitleDoc(request.resource.data, userId);
+      allow update: if isOwnerOrAdmin(userId)
+        && isValidVerifiedTitleDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'active', 'verificationTier', 'evidenceDocuments', 'verificationSources', 'updatedAt'
+        ]);
+      allow delete: if isOwnerOrAdmin(userId);
+    }
+
+    // =========================================================================
+    // AL RED LINE IDENTITY — GLOBAL MULTI-DOMAIN DIGITAL IDENTITY SYSTEM (12)
+    // =========================================================================
+
+    function isValidDomainExcellenceLevel(level) {
+      return level in [
+        'LOCAL_ACHIEVER',
+        'NATIONAL_ACHIEVER',
+        'CONTINENTAL_ACHIEVER',
+        'GLOBAL_ACHIEVER',
+        'HISTORICAL_ICON'
+      ];
+    }
+
+    function isValidTitlePeriodType(t) {
+      return t in [
+        'CURRENT',
+        'HISTORICAL',
+        'ANNUAL',
+        'SEASONAL',
+        'CONTINENTAL',
+        'GLOBAL',
+        'LIFETIME'
+      ];
+    }
+
+    function isValidOverallStatusCode(code) {
+      return code in [
+        'INCOMPLETE',
+        'EMERGING_SPECIALIST',
+        'ESTABLISHED_MULTI_DOMAIN',
+        'DISTINGUISHED_GLOBAL',
+        'HISTORIC_FIGURE'
+      ];
+    }
+
+    function isValidVerificationLayerType(layer) {
+      return layer in [
+        'ACCOUNT_VERIFICATION',
+        'PERSON_IDENTITY_VERIFICATION',
+        'ACHIEVEMENT_VERIFICATION',
+        'TITLE_ENDORSEMENT',
+        'DOMAIN_EXCELLENCE_LEVEL'
+      ];
+    }
+
+    function isValidVerificationCaseKind(kind) {
+      return kind in ['VERIFICATION_REQUEST', 'APPEAL', 'REVOCATION_REVIEW'];
+    }
+
+    function isValidVerificationCaseStatus(st) {
+      return st in ['PENDING', 'UNDER_REVIEW', 'APPROVED', 'REJECTED', 'REVOKED'];
+    }
+
+    function isValidIdentityEventType(ev) {
+      return ev in [
+        'IDENTITY_CREATED',
+        'ACHIEVEMENT_VERIFIED',
+        'TITLE_GRANTED',
+        'TITLE_ARCHIVED_HISTORICAL',
+        'DOMAIN_LEVEL_UPDATED',
+        'OVERALL_STATUS_RECALCULATED',
+        'APPEAL_SUBMITTED',
+        'APPEAL_RESOLVED',
+        'ACHIEVEMENT_REVOKED',
+        'TITLE_REVOKED'
+      ];
+    }
+
+    function isValidIdentityProfileDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'identityNumber', 'displayName', 'username', 'avatarBase64', 'bio',
+        'identityCreatedAt', 'accountVerified', 'personIdentityVerified',
+        'verifiedAchievementsCount', 'titlesCount', 'activeDomainsCount',
+        'overallStatusCode', 'overallStatusLabelAr', 'overallStatusLabelEn',
+        'primaryTitleTextAr', 'primaryTitleTextEn', 'primaryTitleDomainId',
+        'showPrimaryTitleGlobally', 'qrVerificationHash', 'createdAt', 'updatedAt'
+      ])
+        && data.userId == userId
+        && isNonEmptyString(data.identityNumber, 48)
+        && isNonEmptyString(data.displayName, 120)
+        && isNonEmptyString(data.username, 64)
+        && isBoundedString(data.avatarBase64, 150000)
+        && isBoundedString(data.bio, 500)
+        && isValidTimestamp(data.identityCreatedAt)
+        && data.accountVerified is bool
+        && data.personIdentityVerified is bool
+        && data.verifiedAchievementsCount is int && data.verifiedAchievementsCount >= 0
+        && data.titlesCount is int && data.titlesCount >= 0
+        && data.activeDomainsCount is int && data.activeDomainsCount >= 0
+        && isValidOverallStatusCode(data.overallStatusCode)
+        && isNonEmptyString(data.overallStatusLabelAr, 120)
+        && isNonEmptyString(data.overallStatusLabelEn, 120)
+        && isBoundedString(data.primaryTitleTextAr, 160)
+        && isBoundedString(data.primaryTitleTextEn, 160)
+        && isBoundedString(data.primaryTitleDomainId, 64)
+        && data.showPrimaryTitleGlobally is bool
+        && isNonEmptyString(data.qrVerificationHash, 128)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidIdentityDomainDoc(data, domainId) {
+      return data.keys().hasOnly([
+        'domainId', 'nameAr', 'nameEn', 'descriptionAr', 'descriptionEn',
+        'iconKey', 'accentHex', 'active', 'createdAt', 'updatedAt'
+      ])
+        && data.domainId == domainId
+        && isNonEmptyString(data.nameAr, 100)
+        && isNonEmptyString(data.nameEn, 100)
+        && isBoundedString(data.descriptionAr, 400)
+        && isBoundedString(data.descriptionEn, 400)
+        && isNonEmptyString(data.iconKey, 48)
+        && isNonEmptyString(data.accentHex, 16)
+        && data.active is bool
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDomainCategoryDoc(data, categoryId) {
+      return data.keys().hasOnly([
+        'categoryId', 'domainId', 'nameAr', 'nameEn', 'linkedClassificationId',
+        'createdAt', 'updatedAt'
+      ])
+        && data.categoryId == categoryId
+        && isValidId(data.domainId)
+        && isNonEmptyString(data.nameAr, 100)
+        && isNonEmptyString(data.nameEn, 100)
+        && isBoundedString(data.linkedClassificationId, 128)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDomainLevelDoc(data, levelId) {
+      return data.keys().hasOnly([
+        'levelId', 'userId', 'domainId', 'levelCode', 'verifiedCount',
+        'bestRank', 'bestSpatialScope', 'evidenceSummary', 'createdAt', 'updatedAt'
+      ])
+        && data.levelId == levelId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isValidDomainExcellenceLevel(data.levelCode)
+        && data.verifiedCount is int && data.verifiedCount >= 0
+        && data.bestRank is int && data.bestRank >= 0
+        && isValidSpatialBucket(data.bestSpatialScope)
+        && isBoundedString(data.evidenceSummary, 400)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAchievementRecordDoc(data, recordId) {
+      return data.keys().hasOnly([
+        'recordId', 'userId', 'domainId', 'categoryId', 'titleAr', 'titleEn',
+        'rankingId', 'claimedRank', 'spatialScope', 'spatialLabel',
+        'temporalScope', 'temporalLabel', 'evidenceUrls', 'independentSources',
+        'status', 'reviewerNote', 'createdAt', 'updatedAt'
+      ])
+        && data.recordId == recordId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isBoundedString(data.categoryId, 128)
+        && isNonEmptyString(data.titleAr, 180)
+        && isNonEmptyString(data.titleEn, 180)
+        && isBoundedString(data.rankingId, 128)
+        && data.claimedRank is int && data.claimedRank >= 1
+        && isValidSpatialBucket(data.spatialScope)
+        && isNonEmptyString(data.spatialLabel, 120)
+        && isValidTemporalBucket(data.temporalScope)
+        && isNonEmptyString(data.temporalLabel, 120)
+        && isNonEmptyStringList(data.evidenceUrls, 10)
+        && isBoundedStringList(data.independentSources, 10)
+        && isValidVerificationCaseStatus(data.status)
+        && isBoundedString(data.reviewerNote, 500)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidVerifiedAchievementDoc(data, achievementId) {
+      return data.keys().hasOnly([
+        'achievementId', 'userId', 'domainId', 'categoryId', 'titleAr', 'titleEn',
+        'rankingId', 'rankPosition', 'spatialScope', 'spatialLabel',
+        'temporalScope', 'temporalLabel', 'achievedDateIso', 'evidenceDocs',
+        'independentSources', 'approvingAuthority', 'reliabilityScore',
+        'revoked', 'revocationReason', 'createdAt', 'updatedAt'
+      ])
+        && data.achievementId == achievementId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isBoundedString(data.categoryId, 128)
+        && isNonEmptyString(data.titleAr, 180)
+        && isNonEmptyString(data.titleEn, 180)
+        && isNonEmptyString(data.rankingId, 128)
+        && data.rankPosition is int && data.rankPosition >= 1
+        && isValidSpatialBucket(data.spatialScope)
+        && isNonEmptyString(data.spatialLabel, 120)
+        && isValidTemporalBucket(data.temporalScope)
+        && isNonEmptyString(data.temporalLabel, 120)
+        && isNonEmptyString(data.achievedDateIso, 32)
+        && isNonEmptyStringList(data.evidenceDocs, 10)
+        && isNonEmptyStringList(data.independentSources, 10)
+        && isNonEmptyString(data.approvingAuthority, 120)
+        && data.reliabilityScore is int && data.reliabilityScore >= 1 && data.reliabilityScore <= 100
+        && data.revoked is bool
+        && isBoundedString(data.revocationReason, 400)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAchievementTitleDoc(data, titleId) {
+      return data.keys().hasOnly([
+        'titleId', 'userId', 'domainId', 'achievementId', 'rankingId', 'rankPosition',
+        'labelAr', 'labelEn', 'periodType', 'spatialScope', 'spatialLabel',
+        'temporalLabel', 'earnedDateIso', 'approvingAuthority', 'evidenceDocs',
+        'isCurrent', 'revoked', 'createdAt', 'updatedAt'
+      ])
+        && data.titleId == titleId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isValidId(data.achievementId)
+        && isNonEmptyString(data.rankingId, 128)
+        && data.rankPosition is int && data.rankPosition >= 1
+        && isNonEmptyString(data.labelAr, 180)
+        && isNonEmptyString(data.labelEn, 180)
+        && isValidTitlePeriodType(data.periodType)
+        && isValidSpatialBucket(data.spatialScope)
+        && isNonEmptyString(data.spatialLabel, 120)
+        && isNonEmptyString(data.temporalLabel, 120)
+        && isNonEmptyString(data.earnedDateIso, 32)
+        && isNonEmptyString(data.approvingAuthority, 120)
+        && isNonEmptyStringList(data.evidenceDocs, 10)
+        && data.isCurrent is bool
+        && data.revoked is bool
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidRankingAwardDoc(data, awardId) {
+      return data.keys().hasOnly([
+        'awardId', 'userId', 'domainId', 'rankingId', 'rankingTitle', 'rankPosition',
+        'spatialScope', 'temporalLabel', 'generatedTitleId', 'awardedBy',
+        'createdAt', 'updatedAt'
+      ])
+        && data.awardId == awardId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isNonEmptyString(data.rankingId, 128)
+        && isNonEmptyString(data.rankingTitle, 180)
+        && data.rankPosition is int && data.rankPosition >= 1
+        && isValidSpatialBucket(data.spatialScope)
+        && isNonEmptyString(data.temporalLabel, 120)
+        && isValidId(data.generatedTitleId)
+        && isNonEmptyString(data.awardedBy, 120)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidIdentityHistoryDoc(data, eventId) {
+      return data.keys().hasOnly([
+        'eventId', 'userId', 'domainId', 'eventType', 'summaryAr', 'summaryEn',
+        'relatedRecordId', 'actorId', 'createdAt'
+      ])
+        && data.eventId == eventId
+        && isValidId(data.userId)
+        && isBoundedString(data.domainId, 64)
+        && isValidIdentityEventType(data.eventType)
+        && isNonEmptyString(data.summaryAr, 300)
+        && isNonEmptyString(data.summaryEn, 300)
+        && isBoundedString(data.relatedRecordId, 128)
+        && isValidId(data.actorId)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidIdentityVerificationDoc(data, verificationId) {
+      return data.keys().hasOnly([
+        'verificationId', 'userId', 'layerType', 'caseKind', 'targetRecordId', 'domainId',
+        'statement', 'evidenceDocs', 'status', 'decisionNote', 'createdAt', 'updatedAt'
+      ])
+        && data.verificationId == verificationId
+        && isValidId(data.userId)
+        && isValidVerificationLayerType(data.layerType)
+        && isValidVerificationCaseKind(data.caseKind)
+        && isBoundedString(data.targetRecordId, 128)
+        && isBoundedString(data.domainId, 64)
+        && isNonEmptyString(data.statement, 800)
+        && isNonEmptyStringList(data.evidenceDocs, 10)
+        && isValidVerificationCaseStatus(data.status)
+        && isBoundedString(data.decisionNote, 500)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidIdentityBadgeDoc(data, badgeId) {
+      return data.keys().hasOnly([
+        'badgeId', 'userId', 'domainId', 'badgeCode', 'labelAr', 'labelEn',
+        'accentHex', 'createdAt', 'updatedAt'
+      ])
+        && data.badgeId == badgeId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && isNonEmptyString(data.badgeCode, 64)
+        && isNonEmptyString(data.labelAr, 120)
+        && isNonEmptyString(data.labelEn, 120)
+        && isNonEmptyString(data.accentHex, 16)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidIdentityDomainStatDoc(data, statId) {
+      return data.keys().hasOnly([
+        'statId', 'userId', 'domainId', 'verifiedAchievementsCount',
+        'currentTitlesCount', 'historicalTitlesCount', 'bestRank',
+        'activeYearsCount', 'averageReliability', 'createdAt', 'updatedAt'
+      ])
+        && data.statId == statId
+        && isValidId(data.userId)
+        && isValidId(data.domainId)
+        && data.verifiedAchievementsCount is int && data.verifiedAchievementsCount >= 0
+        && data.currentTitlesCount is int && data.currentTitlesCount >= 0
+        && data.historicalTitlesCount is int && data.historicalTitlesCount >= 0
+        && data.bestRank is int && data.bestRank >= 0
+        && data.activeYearsCount is int && data.activeYearsCount >= 0
+        && data.averageReliability is int && data.averageReliability >= 0 && data.averageReliability <= 100
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    // 1. identity_profiles: Owner can create authentic unverified card & edit bio/visibility; Verification Admin verifies
+    match /identity_profiles/{userId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(userId)
+        && isValidIdentityProfileDoc(request.resource.data, userId)
+        && (
+          canManageVerifications()
+          || (
+            isOwner(userId)
+            && request.resource.data.accountVerified == false
+            && request.resource.data.personIdentityVerified == false
+            && request.resource.data.verifiedAchievementsCount == 0
+            && request.resource.data.titlesCount == 0
+            && request.resource.data.activeDomainsCount == 0
+            && request.resource.data.overallStatusCode == 'INCOMPLETE'
+            && request.resource.data.primaryTitleTextAr == ''
+            && request.resource.data.primaryTitleTextEn == ''
+          )
+        );
+      allow update: if isValidIdentityProfileDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.identityNumber == resource.data.identityNumber
+        && request.resource.data.identityCreatedAt == resource.data.identityCreatedAt
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          canManageVerifications()
+          || (
+            isOwner(userId)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'displayName', 'username', 'avatarBase64', 'bio',
+              'showPrimaryTitleGlobally', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // 2. identity_domains: Readable by all signed-in users; extensible by Ranking/System Admin
+    match /identity_domains/{domainId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageRankings()
+        && isValidId(domainId)
+        && isValidIdentityDomainDoc(request.resource.data, domainId);
+      allow update: if canManageRankings()
+        && isValidIdentityDomainDoc(request.resource.data, domainId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 3. domain_categories: Readable by all signed-in users; managed by Ranking/System Admin
+    match /domain_categories/{categoryId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageRankings()
+        && isValidId(categoryId)
+        && isValidDomainCategoryDoc(request.resource.data, categoryId);
+      allow update: if canManageRankings()
+        && isValidDomainCategoryDoc(request.resource.data, categoryId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 4. domain_levels: Strictly Verification Admin granted (zero self-elevation across domains!)
+    match /domain_levels/{levelId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageVerifications()
+        && isValidId(levelId)
+        && isValidDomainLevelDoc(request.resource.data, levelId);
+      allow update: if canManageVerifications()
+        && isValidDomainLevelDoc(request.resource.data, levelId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.domainId == resource.data.domainId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 5. achievement_records: Owners submit PENDING claims with proof; Verification Admin reviews
+    match /achievement_records/{recordId} {
+      allow get, list: if isSignedIn() && (resource.data.userId == request.auth.uid || canManageVerifications() || canViewAnalytics());
+      allow create: if isValidId(recordId)
+        && isValidAchievementRecordDoc(request.resource.data, recordId)
+        && (
+          canManageVerifications()
+          || (
+            isOwner(request.resource.data.userId)
+            && request.resource.data.status == 'PENDING'
+            && request.resource.data.reviewerNote == ''
+          )
+        );
+      allow update: if canManageVerifications()
+        && isValidAchievementRecordDoc(request.resource.data, recordId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 6. verified_achievements: Strictly Verification Admin endorsed; never deleted
+    match /verified_achievements/{achievementId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageVerifications()
+        && isValidId(achievementId)
+        && isValidVerifiedAchievementDoc(request.resource.data, achievementId);
+      allow update: if canManageVerifications()
+        && isValidVerifiedAchievementDoc(request.resource.data, achievementId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.domainId == resource.data.domainId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false; // Never erase history — use revoked = true + audit log!
+    }
+
+    // 7. achievement_titles: Strictly Verification Admin endorsed; never deleted (past titles stay HISTORICAL!)
+    match /achievement_titles/{titleId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageVerifications()
+        && isValidId(titleId)
+        && isValidAchievementTitleDoc(request.resource.data, titleId);
+      allow update: if canManageVerifications()
+        && isValidAchievementTitleDoc(request.resource.data, titleId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.domainId == resource.data.domainId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false; // Titles are preserved historically — never deleted!
+    }
+
+    // 8. ranking_awards: Generated from official live rankings by Ranking or Verification Admin
+    match /ranking_awards/{awardId} {
+      allow get, list: if isSignedIn();
+      allow create: if (canManageRankings() || canManageVerifications())
+        && isValidId(awardId)
+        && isValidRankingAwardDoc(request.resource.data, awardId);
+      allow update: if (canManageRankings() || canManageVerifications())
+        && isValidRankingAwardDoc(request.resource.data, awardId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    // 9. identity_history: Strictly append-only immutable audit log (NO update, NO delete!)
+    match /identity_history/{eventId} {
+      allow get, list: if isSignedIn();
+      allow create: if isValidId(eventId)
+        && isValidIdentityHistoryDoc(request.resource.data, eventId)
+        && (
+          canManageVerifications()
+          || canManageRankings()
+          || (
+            isOwner(request.resource.data.userId)
+            && request.resource.data.actorId == request.auth.uid
+            && request.resource.data.eventType in ['IDENTITY_CREATED', 'APPEAL_SUBMITTED']
+          )
+        );
+      allow update, delete: if false;
+    }
+
+    // 10. identity_verifications: Owners file PENDING verification/appeals; Verification Admin resolves
+    match /identity_verifications/{verificationId} {
+      allow get, list: if isSignedIn() && (resource.data.userId == request.auth.uid || canManageVerifications() || canViewAnalytics());
+      allow create: if isValidId(verificationId)
+        && isValidIdentityVerificationDoc(request.resource.data, verificationId)
+        && (
+          canManageVerifications()
+          || (
+            isOwner(request.resource.data.userId)
+            && request.resource.data.status == 'PENDING'
+            && request.resource.data.decisionNote == ''
+          )
+        );
+      allow update: if canManageVerifications()
+        && isValidIdentityVerificationDoc(request.resource.data, verificationId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 11. identity_badges: Strictly Verification Admin granted based on verified domain achievements
+    match /identity_badges/{badgeId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageVerifications()
+        && isValidId(badgeId)
+        && isValidIdentityBadgeDoc(request.resource.data, badgeId);
+      allow update: if canManageVerifications()
+        && isValidIdentityBadgeDoc(request.resource.data, badgeId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 12. identity_domain_statistics: Strictly Verification Admin maintained per-domain stats
+    match /identity_domain_statistics/{statId} {
+      allow get, list: if isSignedIn();
+      allow create: if canManageVerifications()
+        && isValidId(statId)
+        && isValidIdentityDomainStatDoc(request.resource.data, statId);
+      allow update: if canManageVerifications()
+        && isValidIdentityDomainStatDoc(request.resource.data, statId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // =========================================================================
+    // UNIFIED CENTRAL PLATFORM & 7-ROLE ADMIN PANEL BRIDGE (6 COLLECTIONS)
+    // =========================================================================
+
+    function isValidAdminStaffRole(role) {
+      return role in [
+        'SUPER_ADMIN',
+        'SYSTEM_ADMIN',
+        'RANKING_ADMIN',
+        'VERIFICATION_ADMIN',
+        'CONTENT_MODERATOR',
+        'USER_SUPPORT',
+        'ANALYST'
+      ];
+    }
+
+    function isValidPublishedRankingStatus(s) {
+      return s in ['DRAFT', 'PENDING_REVIEW', 'PUBLISHED', 'ARCHIVED'];
+    }
+
+    function isValidGlobalEntityType(t) {
+      return t in [
+        'PERSON', 'COMPANY', 'INSTITUTION', 'SCHOOL', 'UNIVERSITY',
+        'HOSPITAL', 'SPORTS_TEAM', 'CAR', 'PHONE', 'PRODUCT', 'GAME_PLAYER', 'ANIMAL', 'VIDEO'
+      ];
+    }
+
+    function isValidSystemServiceStatus(s) {
+      return s in ['OPERATIONAL', 'DEGRADED', 'MAINTENANCE'];
+    }
+
+    function isValidBackupStatus(s) {
+      return s in ['COMPLETED', 'IN_PROGRESS', 'FAILED'];
+    }
+
+    function isValidAdminRoleDoc(data, uid) {
+      return data.keys().hasOnly([
+        'userId', 'email', 'displayName', 'role', 'active',
+        'assignedBy', 'notes', 'createdAt', 'updatedAt'
+      ])
+        && data.userId == uid
+        && isNonEmptyString(data.email, 160)
+        && isNonEmptyString(data.displayName, 120)
+        && isValidAdminStaffRole(data.role)
+        && data.active is bool
+        && isNonEmptyString(data.assignedBy, 160)
+        && isBoundedString(data.notes, 400)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidPublishedRankingDoc(data, rankingId) {
+      return data.keys().hasOnly([
+        'rankingId', 'titleAr', 'titleEn', 'descriptionAr', 'descriptionEn',
+        'domainId', 'entityType', 'spatialScope', 'spatialRegion',
+        'temporalScope', 'temporalPeriod', 'capacityLimit', 'status',
+        'entries', 'createdBy', 'approvedBy', 'publishedAt', 'createdAt', 'updatedAt'
+      ])
+        && data.rankingId == rankingId
+        && isNonEmptyString(data.titleAr, 200)
+        && isNonEmptyString(data.titleEn, 200)
+        && isBoundedString(data.descriptionAr, 1200)
+        && isBoundedString(data.descriptionEn, 1200)
+        && isValidId(data.domainId)
+        && isValidGlobalEntityType(data.entityType)
+        && isValidSpatialBucket(data.spatialScope)
+        && isNonEmptyString(data.spatialRegion, 140)
+        && isValidTemporalBucket(data.temporalScope)
+        && isNonEmptyString(data.temporalPeriod, 120)
+        && data.capacityLimit is int && data.capacityLimit >= 1 && data.capacityLimit <= 1000
+        && isValidPublishedRankingStatus(data.status)
+        && data.entries is list && data.entries.size() <= 100
+        && isNonEmptyString(data.createdBy, 160)
+        && isBoundedString(data.approvedBy, 160)
+        && (!('publishedAt' in data) || data.publishedAt == null || isValidTimestamp(data.publishedAt))
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidGlobalEntityDoc(data, entityId) {
+      return data.keys().hasOnly([
+        'entityId', 'entityType', 'domainId', 'nameAr', 'nameEn',
+        'countryOrOriginAr', 'countryOrOriginEn', 'summaryAr', 'summaryEn',
+        'avatarBase64', 'verified', 'active', 'linkedUserId', 'proofAuthority',
+        'createdBy', 'createdAt', 'updatedAt'
+      ])
+        && data.entityId == entityId
+        && isValidGlobalEntityType(data.entityType)
+        && isValidId(data.domainId)
+        && isNonEmptyString(data.nameAr, 180)
+        && isNonEmptyString(data.nameEn, 180)
+        && isNonEmptyString(data.countryOrOriginAr, 160)
+        && isNonEmptyString(data.countryOrOriginEn, 160)
+        && isBoundedString(data.summaryAr, 1200)
+        && isBoundedString(data.summaryEn, 1200)
+        && isBoundedString(data.avatarBase64, 250000)
+        && data.verified is bool
+        && data.active is bool
+        && isBoundedString(data.linkedUserId, 128)
+        && isBoundedString(data.proofAuthority, 200)
+        && isNonEmptyString(data.createdBy, 160)
+        && isValidTimestamp(data.createdAt)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidAdminAuditLogDoc(data, logId) {
+      return data.keys().hasOnly([
+        'logId', 'actorId', 'actorEmail', 'actorRole', 'actionType',
+        'targetCollection', 'targetId', 'summaryAr', 'summaryEn', 'severity', 'createdAt'
+      ])
+        && data.logId == logId
+        && isValidId(data.actorId)
+        && isNonEmptyString(data.actorEmail, 160)
+        && isValidAdminStaffRole(data.actorRole)
+        && isNonEmptyString(data.actionType, 80)
+        && isNonEmptyString(data.targetCollection, 80)
+        && isBoundedString(data.targetId, 128)
+        && isNonEmptyString(data.summaryAr, 400)
+        && isNonEmptyString(data.summaryEn, 400)
+        && isValidAnnouncementSeverity(data.severity)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    function isValidSystemHealthDoc(data, serviceId) {
+      return data.keys().hasOnly([
+        'serviceId', 'serviceNameAr', 'serviceNameEn', 'status',
+        'latencyMs', 'uptimePercent', 'activeJobsCount', 'notes', 'updatedBy', 'updatedAt'
+      ])
+        && data.serviceId == serviceId
+        && isNonEmptyString(data.serviceNameAr, 140)
+        && isNonEmptyString(data.serviceNameEn, 140)
+        && isValidSystemServiceStatus(data.status)
+        && data.latencyMs is int && data.latencyMs >= 0 && data.latencyMs <= 60000
+        && data.uptimePercent is number && data.uptimePercent >= 0 && data.uptimePercent <= 100
+        && data.activeJobsCount is int && data.activeJobsCount >= 0
+        && isBoundedString(data.notes, 400)
+        && isNonEmptyString(data.updatedBy, 160)
+        && isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDatabaseBackupDoc(data, backupId) {
+      return data.keys().hasOnly([
+        'backupId', 'label', 'collectionsIncluded', 'recordCountEstimate',
+        'status', 'triggeredBy', 'createdAt'
+      ])
+        && data.backupId == backupId
+        && isNonEmptyString(data.label, 160)
+        && isNonEmptyStringList(data.collectionsIncluded, 40)
+        && data.recordCountEstimate is int && data.recordCountEstimate >= 0
+        && isValidBackupStatus(data.status)
+        && isNonEmptyString(data.triggeredBy, 160)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    // 1. /admin_roles/{uid}: Server-side 7-role RBAC directory (SUPER_ADMIN exclusive writes!)
+    match /admin_roles/{uid} {
+      allow get: if isOwner(uid) || canManageSystem();
+      allow list: if canManageSystem();
+      allow create: if isAnySuperAdmin()
+        && isValidId(uid)
+        && isValidAdminRoleDoc(request.resource.data, uid);
+      allow update: if isAnySuperAdmin()
+        && isValidAdminRoleDoc(request.resource.data, uid)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // 2. /published_rankings/{rankingId}: User App reads PUBLISHED only; Ranking Admin creates/publishes
+    match /published_rankings/{rankingId} {
+      allow get, list: if canManageRankings()
+        || canViewAnalytics()
+        || (isSignedIn() && resource.data.status == 'PUBLISHED');
+      allow create: if canManageRankings()
+        && isValidId(rankingId)
+        && isValidPublishedRankingDoc(request.resource.data, rankingId);
+      allow update: if canManageRankings()
+        && isValidPublishedRankingDoc(request.resource.data, rankingId)
+        && request.resource.data.rankingId == resource.data.rankingId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 3. /global_entities/{entityId}: User App reads active entities; Ranking Admin manages catalog
+    match /global_entities/{entityId} {
+      allow get, list: if canManageRankings()
+        || canViewAnalytics()
+        || (isSignedIn() && resource.data.active == true);
+      allow create: if canManageRankings()
+        && isValidId(entityId)
+        && isValidGlobalEntityDoc(request.resource.data, entityId);
+      allow update: if canManageRankings()
+        && isValidGlobalEntityDoc(request.resource.data, entityId)
+        && request.resource.data.entityId == resource.data.entityId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if canManageSystem();
+    }
+
+    // 4. /admin_audit_logs/{logId}: Strictly append-only immutable admin action trail
+    match /admin_audit_logs/{logId} {
+      allow get, list: if canViewAnalytics();
+      allow create: if canViewAnalytics()
+        && isValidId(logId)
+        && isValidAdminAuditLogDoc(request.resource.data, logId)
+        && request.resource.data.actorId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // 5. /system_health/{serviceId}: Decoupled Backend Core engine telemetry
+    match /system_health/{serviceId} {
+      allow get, list: if canViewAnalytics();
+      allow create: if canManageSystem()
+        && isValidId(serviceId)
+        && isValidSystemHealthDoc(request.resource.data, serviceId);
+      allow update: if canManageSystem()
+        && isValidSystemHealthDoc(request.resource.data, serviceId);
+      allow delete: if isAnySuperAdmin();
+    }
+
+    // 6. /database_backups/{backupId}: Immutable backup snapshot manifests
+    match /database_backups/{backupId} {
+      allow get, list: if canManageSystem();
+      allow create: if canManageSystem()
+        && isValidId(backupId)
+        && isValidDatabaseBackupDoc(request.resource.data, backupId);
+      allow update, delete: if false;
+    }
+
+    // 7. /user_family_trees/{userId}: User family tree, close friends (max 5), pet, and place shortcuts
+    function isValidUserFamilyTreeDoc(data, userId) {
+      return data.keys().hasOnly([
+        'userId', 'familyId', 'familyNameAr', 'familyNameEn', 'payloadJson',
+        'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasAll([
+        'userId', 'familyId', 'familyNameAr', 'familyNameEn', 'payloadJson',
+        'createdAt', 'updatedAt'
+      ])
+      && data.userId == userId
+      && isBoundedString(data.familyId, 128)
+      && isBoundedString(data.familyNameAr, 120)
+      && isBoundedString(data.familyNameEn, 120)
+      && isBoundedString(data.payloadJson, 250000)
+      && isValidTimestamp(data.createdAt)
+      && isValidTimestamp(data.updatedAt);
+    }
+
+    match /user_family_trees/{userId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserFamilyTreeDoc(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUserFamilyTreeDoc(request.resource.data, userId)
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isOwner(userId) || isAnySuperAdmin();
+    }
+
+    // 8. /title_hearts/{heartId}: Unified single-counter title hearts keyed strictly by "{titleId}__{userId}"
+    function isValidTitleOrRankingKey(val) {
+      return val is string && val.size() >= 1 && val.size() <= 140 && val.matches('^[a-zA-Z0-9_.:-]+$');
+    }
+
+    function isValidHolderType(val) {
+      return val in ['', 'person', 'entity', 'family', 'video'];
+    }
+
+    function isValidTitleHeartDoc(data, heartId) {
+      return data.keys().hasOnly(['titleId', 'userId', 'holderId', 'holderType', 'createdAt'])
+        && data.keys().hasAll(['titleId', 'userId', 'holderId', 'holderType', 'createdAt'])
+        && isValidTitleOrRankingKey(data.titleId)
+        && isOwner(data.userId)
+        && heartId == (data.titleId + '__' + request.auth.uid)
+        && isBoundedString(data.holderId, 140)
+        && isValidHolderType(data.holderType)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    match /title_hearts/{heartId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidTitleHeartDoc(request.resource.data, heartId);
+      allow update: if false;
+      allow delete: if isOwner(resource.data.userId) || isAnySuperAdmin();
+    }
+
+    // 9. /ranking_table_hearts/{heartId}: Independent ranking table hearts keyed strictly by "{rankingId}__{userId}"
+    function isValidRankingTableHeartDoc(data, heartId) {
+      return data.keys().hasOnly(['rankingId', 'userId', 'createdAt'])
+        && data.keys().hasAll(['rankingId', 'userId', 'createdAt'])
+        && isValidTitleOrRankingKey(data.rankingId)
+        && isOwner(data.userId)
+        && heartId == (data.rankingId + '__' + request.auth.uid)
+        && isValidTimestamp(data.createdAt);
+    }
+
+    match /ranking_table_hearts/{heartId} {
+      allow get, list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidRankingTableHeartDoc(request.resource.data, heartId);
+      allow update: if false;
+      allow delete: if isOwner(resource.data.userId) || isAnySuperAdmin();
+    }
+  }
+}

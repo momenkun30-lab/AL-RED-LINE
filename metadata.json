@@ -1,0 +1,6 @@
+{
+  "name": "AL RED LINE",
+  "description": "Global spatiotemporal entity ranking and historical verification platform (Phase 1 UI/UX Design Prototype).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
